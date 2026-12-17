@@ -1,0 +1,17 @@
+# Keep only the workflow, its docs and tests under version control.
+*
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/LICENSE
+!/skills/
+!/skills/jianying-anime-edit/
+!/skills/jianying-anime-edit/SKILL.md
+!/skills/jianying-anime-edit/agents/
+!/skills/jianying-anime-edit/agents/openai.yaml
+!/skills/jianying-anime-edit/references/
+!/skills/jianying-anime-edit/references/*.md
+!/skills/jianying-anime-edit/scripts/
+!/skills/jianying-anime-edit/scripts/*.py
+!/tests/
+!/tests/test_*.py
