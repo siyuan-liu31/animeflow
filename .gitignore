@@ -15,3 +15,8 @@
 !/skills/jianying-anime-edit/scripts/*.py
 !/tests/
 !/tests/test_*.py
+
+# Only the approved, silent README preview belongs in Git.
+!/docs/
+!/docs/showcase/
+!/docs/showcase/showcase.webp

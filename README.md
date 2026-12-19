@@ -1,12 +1,24 @@
 # 漫剪 Skill · Jianying Anime Edit
 
-用一条参考视频和自己的素材库，让 Codex 帮你拆解镜头节奏、选择替代画面、安排动作衔接，并复查剪映时间线。
+**用自己的素材剪出参考片的节奏。** 让 Codex 拆出每个切点，按动作选镜，先交一版能看出色调和卡点的粗剪。
 
-比如，参考片连续切换了几个向右跑的人，第三镜只停一瞬。把每一镜都剪成同样长，短拍就会消失。这个 Skill 会引导 Codex 先标出每镜的实际时长，再看跑向、眼线和摆臂能否接上。换成另一套素材库，选镜依据仍然适用。
+[安装 Skill](#安装) · [先试剪 8 秒](#使用示例) · [审片流程](#审片流程) · [工具参数](skills/jianying-anime-edit/references/tools.md) · [更新记录](CHANGELOG.md)
 
-[安装](#安装) · [使用示例](#使用示例) · [剪辑方法](skills/jianying-anime-edit/references/edit.md) · [工具参数](skills/jianying-anime-edit/references/tools.md) · [更新记录](CHANGELOG.md)
+![成片选段，三组人物镜头并排静音播放](docs/showcase/showcase.webp)
+
+*成片《心动定格》选段 · 三个时间段并排预览 · 静音*
+
+**想看同一镜头精修前后的差别？** 去 [VCut Studio 看回头补帧和眼睛超分对比](https://github.com/siyuan-liu31/vcut-studio#画质对比)。需要从自己的硬盘找镜头时，按[安装说明](https://github.com/siyuan-liu31/vcut-studio#安装-vcut)装好命令行工具，建立本地素材库。
+
+## 审片流程
+
+1. **先看粗剪。** 在样片中确认选角、画面顺序、声音、卡点、变速、滤镜和调色。提出修改后先看新版粗剪。
+2. **确认后精修。** 按通过版回取未叠滤镜、调色、字幕或特效的入选镜头。需要两步时先用 SVFI 补帧，按曲线选帧，再用 Topaz 超分。
+3. **核对成片。** 回填时间线，恢复通过的滤镜和调色，添加字幕及特效。对照粗剪核对动作、切点和音画同步。
 
 ## 安装
+
+本 Skill 可单独安装。剪映、SVFI 和 Topaz 按用途另行准备。
 
 ### 用 GitHub CLI 安装到当前项目
 
@@ -28,7 +40,7 @@ gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --
 
 把文件名和路径替换成自己的。第一次使用时可以只试剪一小段。
 
-> 用 $jianying-anime-edit 分析我附上的参考片，从「素材」目录选不同角色，先试剪开头 8 秒。保留原片的长短拍，换人时对齐眼睛位置和跑步方向。先给我看无字幕版和切点表。
+> 用 $jianying-anime-edit 分析参考片，从「素材」目录挑不同角色，先试剪开头 8 秒。保留长短拍，换人时对齐视线和跑步方向。带上滤镜和调色，给我看无字幕粗剪和切点表，等我确认。
 
 已有版本也可以局部返修。
 
@@ -57,4 +69,4 @@ python3 -m unittest discover -s tests -v
 
 ## 许可证
 
-[MIT](LICENSE)。请自行准备有权使用的素材。
+代码和 Skill 采用 [MIT](LICENSE)。README 中的静音预览仅获授权用于非商用展示，不在 MIT 授权范围内。请自行准备有权使用的素材。
