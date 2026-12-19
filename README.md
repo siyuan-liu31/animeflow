@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+**[下载 AnimeFlow v0.1.0 技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.1.0/animeflow-0.1.0-skill.zip)** · [版本说明与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.1.0)
+
+解压后，把整个 `jianying-anime-edit` 文件夹放进项目的 `.agents/skills/`，再新开 Codex 会话。
+
 **用自己的素材剪出参考片的节奏。** 让 Codex 拆出每个切点，按动作选镜，先交一版能看出色调和卡点的粗剪。
 
 [安装 Skill](#安装) · [先试剪 8 秒](#使用示例) · [审片流程](#审片流程) · [工具参数](skills/jianying-anime-edit/references/tools.md) · [更新记录](CHANGELOG.md)

@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+**[AnimeFlow v0.1.0 スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.1.0/animeflow-0.1.0-skill.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.1.0)
+
+展開した `jianying-anime-edit` フォルダーをプロジェクトの `.agents/skills/` に丸ごとコピーし、Codex で新しいセッションを開きます。
+
 **参考動画のリズムに合わせて、手持ちの素材を編集。** Codex がカットの位置を調べ、動きのつながるショットを選びます。最初のラフカットからフィルターとカラーグレーディングを反映するので、色味とテンポを一緒に確認できます。
 
 [インストール](#インストール) · [冒頭8秒を試す](#使用例) · [確認の流れ](#確認の流れ) · [ツールの設定（中国語）](skills/jianying-anime-edit/references/tools.md) · [更新履歴（中国語）](CHANGELOG.md)

@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+**[AnimeFlow v0.1.0 스킬 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.1.0/animeflow-0.1.0-skill.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.1.0)
+
+압축을 풀고 `jianying-anime-edit` 폴더 전체를 프로젝트의 `.agents/skills/`에 복사한 다음 새 Codex 세션을 여세요.
+
 **내 영상으로 레퍼런스의 리듬을 살려 보세요.** Codex가 컷 전환 시점을 찾고 동작이 자연스럽게 이어지는 장면을 고릅니다. 첫 가편집본부터 필터와 색보정을 적용해 색감과 박자를 함께 확인할 수 있습니다.
 
 [설치](#설치) · [첫 8초 편집하기](#사용-예시) · [검토 과정](#검토-과정) · [도구 설정 안내 중국어판](skills/jianying-anime-edit/references/tools.md) · [변경 기록 중국어판](CHANGELOG.md)

@@ -2,6 +2,10 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+**[Download the AnimeFlow v0.1.0 skill](https://github.com/siyuan-liu31/animeflow/releases/download/v0.1.0/animeflow-0.1.0-skill.zip)** · [Release notes and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.1.0)
+
+Extract the archive, copy the entire `jianying-anime-edit` folder into your project’s `.agents/skills/` directory, then start a new Codex session.
+
 **Cut your own footage to the rhythm of a reference video.** Codex identifies cuts, matches shots by movement, and gives you a rough cut with filters and color grading so you can judge the look and timing together.
 
 [Install](#installation) · [Try an 8-second edit](#examples) · [Review workflow](#review-workflow) · [Tool options in Chinese](skills/jianying-anime-edit/references/tools.md) · [Changelog in Chinese](CHANGELOG.md)
