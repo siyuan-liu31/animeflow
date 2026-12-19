@@ -1,4 +1,4 @@
-# Jianying Anime Edit · Codex 用アニメ編集スキル
+# AnimeFlow · Codex 用アニメ編集スキル
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -27,14 +27,14 @@
 対象プロジェクトの Git リポジトリ内で実行します。`gh skill` に対応した GitHub CLI が必要です。
 
 ```sh
-gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --scope project
+gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scope project
 ```
 
 すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。GitHub CLI で導入したスキルは `gh skill update jianying-anime-edit` で更新できます。
 
 ### 手動で導入する
 
-1. [ソースコードの ZIP](https://github.com/siyuan-liu31/manjian-skill/archive/refs/heads/main.zip) をダウンロードして展開します。
+1. [ソースコードの ZIP](https://github.com/siyuan-liu31/animeflow/archive/refs/heads/main.zip) をダウンロードして展開します。
 2. スクリプトや参考資料を含む `skills/jianying-anime-edit` フォルダーを丸ごと、対象プロジェクトの `.agents/skills/` にコピーします。
 3. `.agents/skills/jianying-anime-edit/SKILL.md` があることを確認し、そのプロジェクトで Codex の新しいセッションを開きます。
 
@@ -67,7 +67,7 @@ gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --
 python3 -m unittest discover -s tests -v
 ```
 
-[Issue を作成](https://github.com/siyuan-liu31/manjian-skill/issues)する際は、フレームレート、対象区間、期待した結果と実際の挙動をお知らせください。架空のファイル名を使った最小限の例を添え、非公開の素材、ディレクトリ一覧、アカウント情報、下書き一式の投稿はお控えください。
+[Issue を作成](https://github.com/siyuan-liu31/animeflow/issues)する際は、フレームレート、対象区間、期待した結果と実際の挙動をお知らせください。架空のファイル名を使った最小限の例を添え、非公開の素材、ディレクトリ一覧、アカウント情報、下書き一式の投稿はお控えください。
 
 ## ライセンス
 

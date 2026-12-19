@@ -1,4 +1,4 @@
 interface:
-  display_name: "剪映漫剪 · 对标原片节奏"
+  display_name: "AnimeFlow"
   short_description: "逐镜分析参考片，用自有素材匹配变速、运镜、动作接剪和卡点"
   default_prompt: "用 $jianying-anime-edit 对照这条参考片，基于我的素材剪出同节奏的新版本，保留旧稿并交付剪映草稿和同步对照。"

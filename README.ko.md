@@ -1,4 +1,4 @@
-# Jianying Anime Edit · Codex용 애니메이션 편집 스킬
+# AnimeFlow · Codex용 애니메이션 편집 스킬
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -27,14 +27,14 @@
 대상 프로젝트의 Git 저장소에서 실행하세요. `gh skill`을 지원하는 GitHub CLI가 필요합니다.
 
 ```sh
-gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --scope project
+gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scope project
 ```
 
 모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다.
 
 ### 수동으로 설치하기
 
-1. [소스 코드 ZIP](https://github.com/siyuan-liu31/manjian-skill/archive/refs/heads/main.zip)을 내려받아 압축을 풉니다.
+1. [소스 코드 ZIP](https://github.com/siyuan-liu31/animeflow/archive/refs/heads/main.zip)을 내려받아 압축을 풉니다.
 2. 스크립트와 참고 문서를 포함한 `skills/jianying-anime-edit` 폴더 전체를 대상 프로젝트의 `.agents/skills/`에 복사합니다.
 3. `.agents/skills/jianying-anime-edit/SKILL.md` 파일이 있는지 확인하고 해당 프로젝트에서 새 Codex 세션을 엽니다.
 
@@ -67,7 +67,7 @@ gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --
 python3 -m unittest discover -s tests -v
 ```
 
-[이슈를 등록할 때](https://github.com/siyuan-liu31/manjian-skill/issues)는 프레임 레이트, 시간 구간, 예상한 결과와 실제 동작을 적어 주세요. 가상의 파일 이름으로 간단한 재현 예시를 만들고 개인 영상, 폴더 목록, 계정 정보, 프로젝트 전체 파일은 공개하지 마세요.
+[이슈를 등록할 때](https://github.com/siyuan-liu31/animeflow/issues)는 프레임 레이트, 시간 구간, 예상한 결과와 실제 동작을 적어 주세요. 가상의 파일 이름으로 간단한 재현 예시를 만들고 개인 영상, 폴더 목록, 계정 정보, 프로젝트 전체 파일은 공개하지 마세요.
 
 ## 라이선스
 

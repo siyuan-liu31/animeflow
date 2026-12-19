@@ -1,4 +1,4 @@
-# 漫剪 Skill · Jianying Anime Edit
+# AnimeFlow · Codex 漫剪工作流
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -27,14 +27,14 @@
 在目标项目的 Git 仓库里运行。需要支持 `gh skill` 的 GitHub CLI。
 
 ```sh
-gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --scope project
+gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scope project
 ```
 
 如需在本机所有项目中使用，将 `--scope project` 改为 `--scope user`。用 GitHub CLI 安装后，可运行 `gh skill update jianying-anime-edit` 获取更新。
 
 ### 手动安装
 
-1. [下载源代码 ZIP](https://github.com/siyuan-liu31/manjian-skill/archive/refs/heads/main.zip) 并解压。
+1. [下载源代码 ZIP](https://github.com/siyuan-liu31/animeflow/archive/refs/heads/main.zip) 并解压。
 2. 把 `skills/jianying-anime-edit` 整个目录复制到目标项目的 `.agents/skills/`。保留其中的脚本和参考页。
 3. 确认 `.agents/skills/jianying-anime-edit/SKILL.md` 存在，在目标项目中新开 Codex 会话。
 
@@ -67,7 +67,7 @@ gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --
 python3 -m unittest discover -s tests -v
 ```
 
-欢迎提交 [Issue](https://github.com/siyuan-liu31/manjian-skill/issues)。反馈剪辑问题时，请给出帧率、时间段、预期效果和实际表现。请用模拟文件名和最小示例，避免上传私人素材、目录清单、账号信息或完整草稿。
+欢迎提交 [Issue](https://github.com/siyuan-liu31/animeflow/issues)。反馈剪辑问题时，请给出帧率、时间段、预期效果和实际表现。请用模拟文件名和最小示例，避免上传私人素材、目录清单、账号信息或完整草稿。
 
 ## 许可证
 

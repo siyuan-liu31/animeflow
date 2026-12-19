@@ -1,4 +1,4 @@
-# Jianying Anime Edit for Codex
+# AnimeFlow · Anime Video Editing Skill for Codex
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -27,14 +27,14 @@ You can install the skill on its own. Install Jianying, SVFI, and Topaz separate
 Run this inside the target project's Git repository. Your GitHub CLI must support `gh skill`.
 
 ```sh
-gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --scope project
+gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scope project
 ```
 
 To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it.
 
 ### Install manually
 
-1. [Download the source ZIP](https://github.com/siyuan-liu31/manjian-skill/archive/refs/heads/main.zip) and extract it.
+1. [Download the source ZIP](https://github.com/siyuan-liu31/animeflow/archive/refs/heads/main.zip) and extract it.
 2. Copy the entire `skills/jianying-anime-edit` folder into your project's `.agents/skills/` directory. Keep the scripts and reference files together.
 3. Check that `.agents/skills/jianying-anime-edit/SKILL.md` exists, then start a new Codex session in that project.
 
@@ -67,7 +67,7 @@ Run the following from the repository root. Tests cover custom columns, duplicat
 python3 -m unittest discover -s tests -v
 ```
 
-[Open an issue](https://github.com/siyuan-liu31/manjian-skill/issues) with the frame rate, time range, expected result, and what happened. Use made-up filenames and a minimal example. Keep private footage, directory listings, account details, and complete drafts out of public reports.
+[Open an issue](https://github.com/siyuan-liu31/animeflow/issues) with the frame rate, time range, expected result, and what happened. Use made-up filenames and a minimal example. Keep private footage, directory listings, account details, and complete drafts out of public reports.
 
 ## License
 
