@@ -1,0 +1,74 @@
+# Jianying Anime Edit for Codex
+
+[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+**Cut your own footage to the rhythm of a reference video.** Codex identifies cuts, matches shots by movement, and gives you a rough cut with filters and color grading so you can judge the look and timing together.
+
+[Install](#installation) · [Try an 8-second edit](#examples) · [Review workflow](#review-workflow) · [Tool options in Chinese](skills/jianying-anime-edit/references/tools.md) · [Changelog in Chinese](CHANGELOG.md)
+
+![Three excerpts from the finished edit playing side by side without sound](docs/showcase/showcase.webp)
+
+*Three excerpts from the finished edit 《心动定格》, shown side by side without audio.*
+
+**What changes after refinement?** [Compare the head turn and eye detail in VCut Studio](https://github.com/siyuan-liu31/vcut-studio/blob/main/README.en.md#before-and-after). To search your own footage by tag or screenshot, [install VCut](https://github.com/siyuan-liu31/vcut-studio/blob/main/README.en.md#build-from-source) and index a local folder.
+
+## Review workflow
+
+1. **Review the rough cut.** Check the characters, shot order, sound, cuts on the beat, speed ramps, filters, and color grade. If you request changes, you get a revised rough cut before processing begins.
+2. **Approve the cut before refinement.** Codex returns to the selected source shots without filters, grading, subtitles, or effects. When both steps are needed, it interpolates frames with SVFI, selects frames along the approved speed curve, then upscales them with Topaz.
+3. **Check the final edit.** Codex puts the processed shots back on the timeline, reapplies the approved look, and adds subtitles and effects. It compares the action, cut points, and audio sync against the approved version.
+
+## Installation
+
+You can install the skill on its own. Install Jianying, SVFI, and Topaz separately if you use those features. The skill instructions and reference notes are in Chinese.
+
+### Install with GitHub CLI
+
+Run this inside the target project's Git repository. Your GitHub CLI must support `gh skill`.
+
+```sh
+gh skill install siyuan-liu31/manjian-skill jianying-anime-edit --agent codex --scope project
+```
+
+To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it.
+
+### Install manually
+
+1. [Download the source ZIP](https://github.com/siyuan-liu31/manjian-skill/archive/refs/heads/main.zip) and extract it.
+2. Copy the entire `skills/jianying-anime-edit` folder into your project's `.agents/skills/` directory. Keep the scripts and reference files together.
+3. Check that `.agents/skills/jianying-anime-edit/SKILL.md` exists, then start a new Codex session in that project.
+
+## Examples
+
+Replace the folder and file names with your own. Start with a short test edit.
+
+> Use $jianying-anime-edit to analyze my reference video. Pick different characters from the Footage folder and cut the first 8 seconds. Keep the mix of short and long shots. Match eyelines and running direction across cuts. Apply filters and color grading. Show me a rough cut without subtitles and a list of cut points, then wait for my approval.
+
+To revise part of an existing edit, specify what you want to keep from each version.
+
+> Use $jianying-anime-edit to compare versions 2 and 3. Keep the camera movement from version 2 and the smoother turn from version 3. Only change seconds 12–16. Preserve the earlier versions and check that later cuts still land on the beat.
+
+## Tools and requirements
+
+| Task | Tool and scope |
+| --- | --- |
+| Analyze shots, speed ramps, and transitions | The [skill instructions](skills/jianying-anime-edit/SKILL.md) guide Codex through the footage and cut points. Analysis and export depend on the media tools available on your machine. |
+| Find footage | [inventory.py](skills/jianying-anime-edit/scripts/inventory.py) reads folders or CSV, TSV, JSON, and JSONL inventories with custom column mappings. It searches paths and existing tags. Check the footage to confirm characters and actions. |
+| Validate the timeline | [timeline.py](skills/jianying-anime-edit/scripts/timeline.py) turns approved frame numbers into a cut list. It can check compatible Jianying draft ZIPs and constant-frame-rate videos. |
+| Create a Jianying draft | Install Jianying locally and use a compatible draft tool such as `cutcli`. This repository includes no editor, rendering engine, or footage library. |
+
+Both scripts use the Python 3.10+ standard library. Media probing and output timestamp checks also require `ffprobe`. The offline tests need no footage.
+
+## Tests and feedback
+
+Run the following from the repository root. Tests cover custom columns, duplicate filenames, missing files, fractional frame rates, cut drift, and missing draft assets.
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+[Open an issue](https://github.com/siyuan-liu31/manjian-skill/issues) with the frame rate, time range, expected result, and what happened. Use made-up filenames and a minimal example. Keep private footage, directory listings, account details, and complete drafts out of public reports.
+
+## License
+
+The code and skill use the [MIT License](LICENSE). The silent preview is licensed for noncommercial display only and is excluded from the MIT License. Use footage you have permission to edit.
