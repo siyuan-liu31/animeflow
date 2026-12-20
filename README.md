@@ -2,7 +2,9 @@
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-按作品里最重要的时间线选模块。三个 Skill 可分别安装，已有的漫剪命令继续有效。
+**从一段参考片开始，先看动作和卡点，再决定哪些镜头值得精修到 4K。** 已有解说稿或录音，也可以单独安装对应的 Skill。
+
+**[下载 v0.3.0 三合一技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/animeflow-0.3.0-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.3.0)
 
 | 想做什么 | 入口 | 交付示例 |
 | --- | --- | --- |
@@ -10,15 +12,11 @@
 | 讲清人物选择、新番或多季剧情 | [`$anime-recap`](skills/anime-recap/SKILL.md) | 完整口播、原声留位、可回查分镜与字幕 |
 | 按已有音轨剪出故事 | [`$anime-mv`](skills/anime-mv/SKILL.md) | 动作落点、歌词时间、镜头表与节奏返修 |
 
+> 用 $jianying-anime-edit 对照这段参考片，把开门、回头、奔跑三个动作接起来。保留回头前的停顿，先给我看调色后的粗剪。
+
 > 用 $anime-recap 把这两季整理成一次回顾。先讲主角为什么入学，把他改变主意的那句话留给原声，标出出处。
 
 > 用 $anime-mv 按我给的录音和镜头剪一支 MV。副歌保留转身的完整动作，检查第二次转身前的闪帧。
-
-**[下载 AnimeFlow v0.2.0 三合一技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.2.0/animeflow-0.2.0-skills.zip)** · [版本说明与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.2.0)
-
-解压后从 `skills/` 选择所需模块，将完整文件夹复制到项目的 `.agents/skills/`，再新开 Codex 会话。更新前先备份本地修改。
-
-[联合检查](docs/llm-wiki.md)需要保留解压后的 `shared/` 和 `skills/` 目录结构。提取内封文本字幕需要 `ffmpeg`。
 
 ## 漫剪示例
 
@@ -30,17 +28,17 @@
 
 *成片《心动定格》选段 · 三个时间段并排预览 · 静音*
 
-**想看同一镜头精修前后的差别？** 去 [VCut Studio 看回头补帧和眼睛超分对比](https://github.com/siyuan-liu31/vcut-studio#画质对比)。需要从自己的硬盘找镜头时，按[安装说明](https://github.com/siyuan-liu31/vcut-studio#安装-vcut)装好命令行工具，建立本地素材库。
+**放大看眼线，慢放看转身。** [对比原片、2 倍和 4K](https://github.com/siyuan-liu31/vcut-studio/tree/v0.5.0/docs/benchmarks/anime-4k)，看看 3D 发丝、低帧率转身和快速遮挡的差异。评测附三段静音视频和 18 次计时。
 
 ## 审片流程
 
 1. **先看粗剪。** 在样片中确认选角、画面顺序、声音、卡点、变速、滤镜和调色。提出修改后先看新版粗剪。
-2. **确认后精修。** 按通过版回取未叠滤镜、调色、字幕或特效的入选镜头。需要两步时先用 SVFI 补帧，按曲线选帧，再用 Topaz 超分。
+2. **确认后精修。** 按通过版回取未叠滤镜、调色、字幕或特效的入选镜头。需要两步时先在源尺寸用 RIFE 4.26 补帧，按通过的速度曲线选帧，再用 AnimeVideo V3 超分到 4K。
 3. **核对成片。** 回填时间线，恢复通过的滤镜和调色，添加字幕及特效。对照粗剪核对动作、切点和音画同步。
 
 ## 安装
 
-本 Skill 可单独安装。剪映、SVFI 和 Topaz 按用途另行准备。
+选下面任一种方式安装。只做拆片和剪辑规划时可以跳过模型安装。剪映工程操作需要另备剪映及对应连接器。[联合检查](docs/llm-wiki.md)需保留解压目录中 `shared/` 和 `skills/` 的相对位置。提取内封文本字幕还需 FFmpeg。
 
 ### 用 GitHub CLI 安装到当前项目
 
@@ -52,19 +50,49 @@
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-如需在本机所有项目中使用，将 `--scope project` 改为 `--scope user`。用 GitHub CLI 安装后，可运行 `gh skill update jianying-anime-edit` 获取更新。
+如需跨项目使用，将 `--scope project` 改为 `--scope user`。装完后新开 Codex 会话。
+
+**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定本版时，首次安装命令末尾加 `--pin v0.3.0`。
 
 ### 手动安装
 
-1. [下载源代码 ZIP](https://github.com/siyuan-liu31/animeflow/archive/refs/heads/main.zip) 并解压。
-2. 把 `skills/jianying-anime-edit` 整个目录复制到目标项目的 `.agents/skills/`。保留其中的脚本和参考页。
-3. 确认 `.agents/skills/jianying-anime-edit/SKILL.md` 存在，在目标项目中新开 Codex 会话。
+1. [下载三合一 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/animeflow-0.3.0-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/SHA256SUMS) 核对后解压。
+2. 将 `skills/` 下需要的模块文件夹完整复制到项目的 `.agents/skills/`。手动升级先备份旧目录，保留个人修改，再换入新目录。
+3. 例如漫剪入口应为 `.agents/skills/jianying-anime-edit/SKILL.md`。在项目中新开 Codex 会话，用下面的示例试剪。
+
+## 本地 4K 精修
+
+精修时回到审核通过的原始选段。安装 [VCut Studio v0.5.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.5.0) 并将 `vcut` 加入 PATH。已有模型先运行前两行检查，返回 `{"ready":["anime"]}` 即可复用。首次配置按[模型安装指南](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.0/docs/anime.md)准备 FFmpeg、Python 环境和两个模型。技能包不含引擎或权重。
+
+用自己的静音短片替换 `input.mp4`。第三行预览 3D 镜头的处理计划。
+
+```sh
+vcut version
+vcut deps anime
+vcut enhance input.mp4 output.mp4 --engine anime --style 3d
+```
+
+只在授权输出静音文件、核对路径和规格后，在第三行末尾加 `--run`。输出为静音 MP4。输入含音轨时，确认允许静音后在预检和执行时都加 `--mute`，保留原声供回填。
+
+| 镜头 | 参数 | 默认混合比例 |
+| --- | --- | ---: |
+| 2D 动漫 | `--style 2d` | 100% |
+| 3D 动漫 | `--style 3d` | 70% |
+| 类型不明 | 省略 `--style` | 70% |
+
+70% 表示同一帧的模型输出占 70%，常规放大画面占 30%。例如加 `--strength 50`，让两路画面各占一半。横屏输出 3840 × 2160，竖屏输出 2160 × 3840，等比适配，必要时补边。
+
+**有变速曲线时请分步处理。** 先用 `interpolate`，在剪辑工具中按曲线选帧，再用 `upscale`。两步都指定 `--engine anime`。详见[完整命令与验收方法](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)。
 
 ## 使用示例
 
 把文件名和路径替换成自己的。第一次使用时可以只试剪一小段。
 
 > 用 $jianying-anime-edit 分析参考片，从「素材」目录挑不同角色，先试剪开头 8 秒。保留长短拍，换人时对齐视线和跑步方向。带上滤镜和调色，给我看无字幕粗剪和切点表，等我确认。
+
+确认粗剪后，再指定需要精修的镜头。
+
+> 用 $jianying-anime-edit 精修已通过的第二版。只处理转身和对话两镜，2D 用 100%，3D 用 70%。先补帧再按原曲线选帧，输出 4K 并回填原声和调色。保留旧时间线，给我看前后对比和耗时。
 
 已有版本也可以局部返修。
 

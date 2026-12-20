@@ -8,7 +8,7 @@
 - [`$anime-recap`](skills/anime-recap/SKILL.md)은 신작 소개와 여러 시즌의 줄거리 해설에 대본, 원음, 자막을 연결합니다.
 - [`$anime-mv`](skills/anime-mv/SKILL.md)는 보유한 음원에 동작과 가사 자막을 맞춥니다.
 
-**[AnimeFlow v0.2.0 스킬 3종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.2.0/animeflow-0.2.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.2.0)
+**[AnimeFlow v0.3.0 스킬 3종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/animeflow-0.3.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.3.0)
 
 압축을 푼 뒤 `skills/`에서 필요한 폴더를 통째로 프로젝트의 `.agents/skills/`에 복사하고 새 Codex 세션을 여세요. 업데이트 전에 로컬 변경 사항을 백업하세요.
 
@@ -24,17 +24,17 @@
 
 *완성작 《心动定格》의 서로 다른 세 구간을 나란히 배치했습니다. 소리는 포함하지 않았습니다.*
 
-**후반 작업으로 얼마나 달라질까요?** [VCut Studio의 전후 비교](https://github.com/siyuan-liu31/vcut-studio/blob/main/README.ko.md#화질-비교)에서 돌아보는 동작과 눈매의 선을 확인하세요. 태그나 스크린샷으로 내 영상을 찾으려면 [VCut을 설치](https://github.com/siyuan-liu31/vcut-studio/blob/main/README.ko.md#소스에서-빌드)하고 로컬 폴더의 색인을 만드세요.
+[같은 장면의 원본, 2배, 4K 영상을 비교하세요. 슬로 모션, 가림 구간의 잔상과 18회 측정 결과도 확인할 수 있습니다.](https://github.com/siyuan-liu31/vcut-studio/tree/v0.5.0/docs/benchmarks/anime-4k)
 
 ## 검토 과정
 
 1. **가편집본을 확인합니다.** 등장인물, 장면 순서, 소리, 박자에 맞춘 컷 전환, 속도 변화, 필터와 색감을 검토합니다. 수정을 요청하면 먼저 새 가편집본을 받습니다.
-2. **승인 후 장면별로 후반 작업을 합니다.** 선택한 원본에서 필터, 색보정, 자막, 효과를 적용하기 전의 영상을 가져옵니다. 두 작업이 모두 필요하다면 SVFI로 프레임을 보간한 뒤 승인한 속도 곡선에 따라 프레임을 골라 Topaz로 업스케일합니다.
+2. **승인한 장면을 다듬습니다.** 색보정, 자막, 효과를 적용하기 전의 원본을 사용합니다. 두 작업이 모두 필요하면 원본 해상도에서 RIFE 4.26으로 프레임을 보간하고, 승인한 속도 곡선에 맞춰 프레임을 고른 뒤 AnimeVideo V3로 4K까지 확대합니다.
 3. **완성본을 대조합니다.** 처리한 장면을 타임라인에 다시 넣고 승인한 필터와 색보정을 복원한 뒤 자막과 효과를 추가합니다. 가편집본과 비교해 동작 타이밍, 컷 전환 시점, 영상과 소리의 동기화를 확인합니다.
 
 ## 설치
 
-스킬만 따로 설치할 수 있습니다. 剪映(Jianying), SVFI, Topaz는 필요한 기능에 따라 별도로 준비하세요. 스킬 지침과 참고 문서는 중국어로 작성되어 있습니다.
+필요한 스킬만 설치할 수 있습니다. 지침과 참고 문서는 중국어입니다. 장면을 기획할 때는 모델이 필요 없습니다. 剪映을 사용할 경우 별도로 설치하세요.
 
 ### GitHub CLI로 설치하기
 
@@ -46,13 +46,29 @@
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다.
+모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다. 이전 버전 고정을 해제하고 업데이트하려면 `gh skill update jianying-anime-edit --unpin`을 사용하세요. 새로 설치할 때 이 버전으로 고정하려면 `--pin v0.3.0`을 추가하세요.
 
 ### 수동으로 설치하기
 
-1. [소스 코드 ZIP](https://github.com/siyuan-liu31/animeflow/archive/refs/heads/main.zip)을 내려받아 압축을 풉니다.
+1. [스킬 패키지 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/animeflow-0.3.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/SHA256SUMS)
 2. 스크립트와 참고 문서를 포함한 `skills/jianying-anime-edit` 폴더 전체를 대상 프로젝트의 `.agents/skills/`에 복사합니다.
 3. `.agents/skills/jianying-anime-edit/SKILL.md` 파일이 있는지 확인하고 해당 프로젝트에서 새 Codex 세션을 엽니다.
+
+### 로컬 4K 후반 작업(선택)
+
+[VCut Studio v0.5.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.5.0) · [모델 설치](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.0/docs/anime.md) · [단계별 명령](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)
+
+VCut을 PATH에 추가한 뒤 기존 모델을 먼저 확인하세요. 스킬 ZIP에는 모델이 없습니다. 마지막 줄은 무음 3D 장면의 처리 계획을 보여 줍니다. 확인 후 `--run`을 추가하세요. 오디오가 있으면 `--mute`를 명시하고 편집에 쓸 원본 오디오를 보관하세요.
+
+```sh
+vcut version
+vcut deps anime
+vcut enhance input.mp4 output.mp4 --engine anime --style 3d
+```
+
+2D는 `--style 2d`로 모델 출력 100%를 사용합니다. 3D와 유형 미지정 시 모델 출력 70%에 일반 확대 영상 30%를 섞습니다. 속도 변화가 있으면 `interpolate` 후 편집기에서 프레임을 선택하고 `upscale`을 실행하세요. 두 명령 모두 `--engine anime`를 지정합니다.
+
+> $jianying-anime-edit 승인한 장면만 4K로 다듬어 주세요. 기존 타이밍, 오디오, 색보정을 유지하고 비교 영상과 처리 시간을 보여 주세요.
 
 ## 사용 예시
 

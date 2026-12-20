@@ -14,6 +14,51 @@ python3 scripts/inventory.py "$LIST" --root "$MEDIA" --map path=视频位置 --m
 - `status=ok` 表示路径存在，使用 `--probe` 时还需探测成功。完整清单会标记缺失及越界的条目，`--match` 仅筛选有效路径。入出点原样保留，先分清它们是整集追溯时间还是剪辑文件内偏移。切好的片段从自身零点读。
 - 库存不足时优先保留落点和动作阶段，换同方向、相似尺度的其他主体，或用对应的手部、脚步、环境运动接续。若与明确的角色、素材范围或不重复要求冲突，标出缺口，不能暗中放宽约束。
 
+## 用 VCut 精修到 4K
+
+先确认用户已通过当前粗剪，按通过版回取未叠调色、字幕或特效的单镜头。独立做画质测试时使用指定测试片段，另存结果。VCut 只处理传入的视频，不会自动读取剪映速度曲线或回填时间线。
+
+### 安装与复用
+
+1. 已有 [VCut Studio v0.5.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.5.0) 或支持动漫引擎的后续版本时，先执行下面的检查。仅安装 AnimeFlow 不会安装 VCut、模型或剪映。示例假设 `vcut` 在 PATH 上。从 VCut 解压目录执行时，macOS 和 Linux 可用 `./vcut`，Windows PowerShell 可用 `.\vcut.exe`。
+2. 已有模型时复用原目录。默认位置是用户主目录下的 `.local/share/vcut/anime`。自定义时将 `VCUT_ANIME_HOME` 指向含 `anime.pth`、`r426/flownet.pkl` 和 `r426/IFNet_HDv3.py` 的绝对目录。若解释器在别处，另将 `VCUT_ANIME_PYTHON` 设为 Python 可执行文件的绝对路径。
+3. 首次安装或检查报缺项时，按 [VCut 分平台安装指南](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.0/docs/anime.md) 准备 FFmpeg、ffprobe、Python 环境和上游模型文件。离线安装器 `tools/install_anime.py` 位于 **VCut 安装包**。只补齐缺项，再执行检查。不得用旧引擎替代或自行上传素材。
+
+```sh
+vcut version
+vcut help enhance
+vcut deps anime
+```
+
+确认帮助中有 `--engine anime`，依赖检查返回 `{"ready":["anime"]}`。先预检单镜头，核对 `plan.Stages`、`Strength`、`ContentWidth`、`ContentHeight` 和 `Frames`。输入使用方形像素、偶数宽高、无旋转的逐行 SDR 视频。输出选择尚不存在的 MP4 路径。
+
+### 直出或分步处理
+
+**只处理一段无需重新选帧的 3D 镜头**时，使用下面两行。第一行只预检。确认静音交付已获授权后，才执行带 `--run` 的第二行。输入带音轨时，两行还需加 `--mute`，保留原声轨供剪辑时回填。
+
+```sh
+vcut enhance input.mp4 output.mp4 --engine anime --style 3d
+vcut enhance input.mp4 output.mp4 --engine anime --style 3d --run
+```
+
+**有变速曲线的 2D 镜头**分两步。先预检下列补帧命令，确认后加 `--run` 生成 `smooth.mp4`。
+
+```sh
+vcut interpolate input.mp4 smooth.mp4 --engine anime --style 2d
+```
+
+在剪辑工具中按通过版速度曲线，把成片帧映射到源时间，选取补帧后的对应画面。按目标时间线帧率另存为恒帧率的 `selected.mp4`，保留映射表。核对动作起点、峰值和切点后，再预检超分，确认后同样加 `--run`。
+
+```sh
+vcut upscale selected.mp4 output.mp4 --engine anime --style 2d
+```
+
+- 两步都要指定 `--engine anime`。省略时沿用旧引擎。只修清晰度可对已选的恒帧率镜头单独执行 `upscale`。仅补帧使用 `interpolate`，目标帧率必须高于输入。
+- `--style 2d` 默认 100%，`--style 3d` 和省略风格时默认 70%。需要另选比例时，给 `enhance` 或 `upscale` 加 `--strength 50` 等整数值，范围 0 到 100。0 跳过超分模型。
+- 一般补至 60 fps，约 23.976 或 29.97 fps 的输入默认补至 60000/1001。组合命令对已有约 60 fps 或更高帧率的输入默认保留帧率。需要另设帧率时在补帧或组合命令中用 `--fps`。高帧率文件内仍可能有重复画面，先看人物动作。硬切分开处理。
+- 横屏画布 3840 × 2160，竖屏 2160 × 3840，等比适配，居中补边。752 × 560 的有效画面为 2900 × 2160。640 × 360 经模型原生 4 倍放大到 2560 × 1440 后，还需要 Lanczos 缩放到 4K。已满足目标尺寸时不会再次超分。
+- 核对 `result` 和 `metrics`，记录实际推理设备、处理帧数及耗时。`elapsedSeconds` 含启动和加载。预热测试见[三路对照与计时](https://github.com/siyuan-liu31/vcut-studio/tree/v0.5.0/docs/benchmarks/anime-4k)。按原速与慢速复查眼线、发丝、手指和遮挡。出错查看回执中 `work` 目录的 `anime.log`。
+
 ## 输出与校验
 
 默认按 VCut 的使用说明操作。本地探测用 `vcut media probe 文件`，找剪映工程用 `vcut project list --query 名称`。仅在唯一匹配或已确认 ID 时选中，并保留工程类型。先用短段核对时间基、关键帧、字幕与路径。创作提交前按 `vcut notice` 告知并核对任务、素材发送及费用授权。状态不明时查询原任务，不重复提交或自动改用 cutcli。明确要求导出时再导出，保留旧版本。

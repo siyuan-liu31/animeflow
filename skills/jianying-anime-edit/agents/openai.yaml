@@ -1,4 +1,4 @@
 interface:
   display_name: "AnimeFlow · 漫剪"
-  short_description: "逐镜分析参考片，用自有素材匹配变速、运镜、动作接剪和卡点"
+  short_description: "对照参考片剪出动作与节奏，粗剪通过后用 VCut 补帧和 4K 超分"
   default_prompt: "用 $jianying-anime-edit 对照这条参考片，基于我的素材剪出同节奏的新版本，保留旧稿并交付剪映草稿和同步对照。"
