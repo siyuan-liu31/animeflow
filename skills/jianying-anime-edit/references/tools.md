@@ -16,7 +16,7 @@ python3 scripts/inventory.py "$LIST" --root "$MEDIA" --map path=视频位置 --m
 
 ## 输出与校验
 
-用本机 `cutcli --help` 确认命令，核对 `cutcli draft list` 的结果。多版本并存时先确认目标软件的草稿根目录，必要时仅对当前命令设置 `CUT_DRAFTS_DIR`。建立新版本，先用短段验证实际时间基、关键帧、字幕与路径，完成后查 `cutcli draft info` 并按需求用 `cutcli draft zip` 打包。不要把生成的 ZIP 回写到项目源码目录。
+默认按 VCut 的使用说明操作。本地探测用 `vcut media probe 文件`，找剪映工程用 `vcut project list --query 名称`。仅在唯一匹配或已确认 ID 时选中，并保留工程类型。先用短段核对时间基、关键帧、字幕与路径。创作提交前按 `vcut notice` 告知并核对任务、素材发送及费用授权。状态不明时查询原任务，不重复提交或自动改用 cutcli。明确要求导出时再导出，保留旧版本。
 
 ### 同一项目内保留各版时间线
 

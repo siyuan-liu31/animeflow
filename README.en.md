@@ -1,10 +1,20 @@
-# AnimeFlow · Anime Video Editing Skill for Codex
+# AnimeFlow · Anime edits, recaps and music videos
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**[Download the AnimeFlow v0.1.0 skill](https://github.com/siyuan-liu31/animeflow/releases/download/v0.1.0/animeflow-0.1.0-skill.zip)** · [Release notes and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.1.0)
+Choose the main timeline. Each skill works independently.
 
-Extract the archive, copy the entire `jianying-anime-edit` folder into your project’s `.agents/skills/` directory, then start a new Codex session.
+- [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md) matches reference cuts and motion.
+- [`$anime-recap`](skills/anime-recap/SKILL.md) maps narration and dialogue to scenes, from trailers to multi-season recaps.
+- [`$anime-mv`](skills/anime-mv/SKILL.md) syncs footage and lyric cues to an existing recording.
+
+**[Download AnimeFlow v0.2.0 · All three skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.2.0/animeflow-0.2.0-skills.zip)** · [Release notes and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.2.0)
+
+Extract the ZIP and copy the complete folders you want from `skills/` into your project’s `.agents/skills/`. Back up local edits before updating. Start a new Codex session.
+
+Keep `shared/` and `skills/` together for [timeline and caption checks](docs/llm-wiki.md). Extracting embedded text subtitles requires `ffmpeg`.
+
+## Reference edit example
 
 **Cut your own footage to the rhythm of a reference video.** Codex identifies cuts, matches shots by movement, and gives you a rough cut with filters and color grading so you can judge the look and timing together.
 
@@ -30,8 +40,10 @@ You can install the skill on its own. Install Jianying, SVFI, and Topaz separate
 
 Run this inside the target project's Git repository. Your GitHub CLI must support `gh skill`.
 
+This installs all three skills. For a single skill, replace `--all` with `jianying-anime-edit`, `anime-recap` or `anime-mv`.
+
 ```sh
-gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scope project
+gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
 To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it.
@@ -59,7 +71,7 @@ To revise part of an existing edit, specify what you want to keep from each vers
 | Analyze shots, speed ramps, and transitions | The [skill instructions](skills/jianying-anime-edit/SKILL.md) guide Codex through the footage and cut points. Analysis and export depend on the media tools available on your machine. |
 | Find footage | [inventory.py](skills/jianying-anime-edit/scripts/inventory.py) reads folders or CSV, TSV, JSON, and JSONL inventories with custom column mappings. It searches paths and existing tags. Check the footage to confirm characters and actions. |
 | Validate the timeline | [timeline.py](skills/jianying-anime-edit/scripts/timeline.py) turns approved frame numbers into a cut list. It can check compatible Jianying draft ZIPs and constant-frame-rate videos. |
-| Create a Jianying draft | Install Jianying locally and use a compatible draft tool such as `cutcli`. This repository includes no editor, rendering engine, or footage library. |
+| Create a Jianying draft | Use VCut for Jianying projects by default. This repository includes no editor, rendering engine, or footage library. |
 
 Both scripts use the Python 3.10+ standard library. Media probing and output timestamp checks also require `ffprobe`. The offline tests need no footage.
 

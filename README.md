@@ -1,10 +1,26 @@
-# AnimeFlow · Codex 漫剪工作流
+# AnimeFlow · 动漫剪辑、剧情解说与 MV
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**[下载 AnimeFlow v0.1.0 技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.1.0/animeflow-0.1.0-skill.zip)** · [版本说明与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.1.0)
+按作品里最重要的时间线选模块。三个 Skill 可分别安装，已有的漫剪命令继续有效。
 
-解压后，把整个 `jianying-anime-edit` 文件夹放进项目的 `.agents/skills/`，再新开 Codex 会话。
+| 想做什么 | 入口 | 交付示例 |
+| --- | --- | --- |
+| 对齐参考片的运镜和卡点 | [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md) | 切点表、调色粗剪、审核后的精修版 |
+| 讲清人物选择、新番或多季剧情 | [`$anime-recap`](skills/anime-recap/SKILL.md) | 完整口播、原声留位、可回查分镜与字幕 |
+| 按已有音轨剪出故事 | [`$anime-mv`](skills/anime-mv/SKILL.md) | 动作落点、歌词时间、镜头表与节奏返修 |
+
+> 用 $anime-recap 把这两季整理成一次回顾。先讲主角为什么入学，把他改变主意的那句话留给原声，标出出处。
+
+> 用 $anime-mv 按我给的录音和镜头剪一支 MV。副歌保留转身的完整动作，检查第二次转身前的闪帧。
+
+**[下载 AnimeFlow v0.2.0 三合一技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.2.0/animeflow-0.2.0-skills.zip)** · [版本说明与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.2.0)
+
+解压后从 `skills/` 选择所需模块，将完整文件夹复制到项目的 `.agents/skills/`，再新开 Codex 会话。更新前先备份本地修改。
+
+[联合检查](docs/llm-wiki.md)需要保留解压后的 `shared/` 和 `skills/` 目录结构。提取内封文本字幕需要 `ffmpeg`。
+
+## 漫剪示例
 
 **用自己的素材剪出参考片的节奏。** 让 Codex 拆出每个切点，按动作选镜，先交一版能看出色调和卡点的粗剪。
 
@@ -30,8 +46,10 @@
 
 在目标项目的 Git 仓库里运行。需要支持 `gh skill` 的 GitHub CLI。
 
+运行下列命令可安装全部三个模块。单独安装时，将 `--all` 换成 `jianying-anime-edit`、`anime-recap` 或 `anime-mv`。
+
 ```sh
-gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scope project
+gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
 如需在本机所有项目中使用，将 `--scope project` 改为 `--scope user`。用 GitHub CLI 安装后，可运行 `gh skill update jianying-anime-edit` 获取更新。
@@ -59,7 +77,7 @@ gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scop
 | 拆分镜头、规划变速与转场 | [Skill 工作流](skills/jianying-anime-edit/SKILL.md) 引导 Codex 观察画面并定位切点。实际分析和导出取决于本机可用的媒体工具。 |
 | 查找素材 | [inventory.py](skills/jianying-anime-edit/scripts/inventory.py) 读取文件夹或 CSV、TSV、JSON、JSONL 清单。可映射自定义列名。脚本只查路径和已有标签，角色与动作需要看画面确认。 |
 | 校验时间线 | [timeline.py](skills/jianying-anime-edit/scripts/timeline.py) 接收已经确认的帧号，输出切点表，并可检查符合条件的剪映草稿 ZIP 和恒帧率视频。 |
-| 剪映草稿 | 需要本地剪映环境及对应的草稿工具，例如 `cutcli`。本仓库不附带剪映、剪辑引擎或素材库。 |
+| 剪映草稿 | 默认通过 VCut 操作剪映工程。本仓库不附带剪映、剪辑引擎或素材库。 |
 
 两个脚本使用 Python 3.10+ 标准库。探测媒体信息和检查成片时间戳时还需 `ffprobe`。仅做下方测试无需准备视频。
 

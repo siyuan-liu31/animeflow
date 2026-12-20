@@ -1,10 +1,20 @@
-# AnimeFlow · Codex 用アニメ編集スキル
+# AnimeFlow · アニメ編集、あらすじ解説、MV 制作
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**[AnimeFlow v0.1.0 スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.1.0/animeflow-0.1.0-skill.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.1.0)
+目的に応じて各スキルを個別に導入できます。
 
-展開した `jianying-anime-edit` フォルダーをプロジェクトの `.agents/skills/` に丸ごとコピーし、Codex で新しいセッションを開きます。
+- [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md) は参考映像のカットと動きに合わせます。
+- [`$anime-recap`](skills/anime-recap/SKILL.md) は新番組の紹介や複数シーズンの振り返りに、台本、原音、字幕を対応させます。
+- [`$anime-mv`](skills/anime-mv/SKILL.md) は手持ちの音源に映像の動きと歌詞の表示を合わせます。
+
+**[AnimeFlow v0.2.0 の全3スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.2.0/animeflow-0.2.0-skills.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.2.0)
+
+解凍後、`skills/` から必要なフォルダーを丸ごとプロジェクトの `.agents/skills/` にコピーし、Codex で新しいセッションを開きます。更新前にローカルの変更をバックアップしてください。
+
+[字幕と時間の検証](docs/llm-wiki.md)には、展開した `shared/` と `skills/` を同じ階層に残してください。内蔵テキスト字幕の抽出には `ffmpeg` が必要です。
+
+## 参考映像を使った編集例
 
 **参考動画のリズムに合わせて、手持ちの素材を編集。** Codex がカットの位置を調べ、動きのつながるショットを選びます。最初のラフカットからフィルターとカラーグレーディングを反映するので、色味とテンポを一緒に確認できます。
 
@@ -30,8 +40,10 @@
 
 対象プロジェクトの Git リポジトリ内で実行します。`gh skill` に対応した GitHub CLI が必要です。
 
+以下のコマンドで3つすべてを導入できます。個別に導入するには `--all` を `jianying-anime-edit`、`anime-recap`、`anime-mv` のいずれかに置き換えてください。
+
 ```sh
-gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scope project
+gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
 すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。GitHub CLI で導入したスキルは `gh skill update jianying-anime-edit` で更新できます。
@@ -59,7 +71,7 @@ gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scop
 | カット分析、速度変化、トランジションの設計 | [スキルの手順](skills/jianying-anime-edit/SKILL.md)に沿って Codex が映像とカット位置を確認します。分析や書き出しの範囲はローカル環境のツールによって異なります。 |
 | 素材の検索 | [inventory.py](skills/jianying-anime-edit/scripts/inventory.py) はフォルダーや CSV、TSV、JSON、JSONL の一覧を読み込みます。独自の列名にも対応しています。検索対象はパスと既存のタグです。人物や動作は映像で確認します。 |
 | タイムラインの検証 | [timeline.py](skills/jianying-anime-edit/scripts/timeline.py) は確定したフレーム番号からカット表を作成し、対応する剪映の下書き ZIP と固定フレームレートの動画を検証できます。 |
-| 剪映の下書き作成 | ローカル環境に剪映と `cutcli` などの対応ツールが必要です。編集ソフト、レンダリングエンジン、素材ライブラリは同梱していません。 |
+| 剪映の下書き作成 | 剪映のプロジェクトには標準で VCut を使います。編集ソフト、レンダリングエンジン、素材ライブラリは同梱していません。 |
 
 両スクリプトは Python 3.10 以降の標準ライブラリを使います。メディア情報の取得と書き出した動画のタイムスタンプ検証には `ffprobe` も必要です。以下のテストには動画素材は不要です。
 

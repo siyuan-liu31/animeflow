@@ -1,10 +1,20 @@
-# AnimeFlow · Codex용 애니메이션 편집 스킬
+# AnimeFlow · 애니메이션 편집, 줄거리 해설과 MV 제작
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**[AnimeFlow v0.1.0 스킬 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.1.0/animeflow-0.1.0-skill.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.1.0)
+작업에 맞는 스킬을 개별 설치할 수 있습니다.
 
-압축을 풀고 `jianying-anime-edit` 폴더 전체를 프로젝트의 `.agents/skills/`에 복사한 다음 새 Codex 세션을 여세요.
+- [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md)는 레퍼런스의 컷과 동작에 맞춰 편집합니다.
+- [`$anime-recap`](skills/anime-recap/SKILL.md)은 신작 소개와 여러 시즌의 줄거리 해설에 대본, 원음, 자막을 연결합니다.
+- [`$anime-mv`](skills/anime-mv/SKILL.md)는 보유한 음원에 동작과 가사 자막을 맞춥니다.
+
+**[AnimeFlow v0.2.0 스킬 3종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.2.0/animeflow-0.2.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.2.0)
+
+압축을 푼 뒤 `skills/`에서 필요한 폴더를 통째로 프로젝트의 `.agents/skills/`에 복사하고 새 Codex 세션을 여세요. 업데이트 전에 로컬 변경 사항을 백업하세요.
+
+[타임라인과 자막 검증](docs/llm-wiki.md)을 사용하려면 `shared/`와 `skills/`를 같은 위치에 두세요. 내장 텍스트 자막을 추출하려면 `ffmpeg`가 필요합니다.
+
+## 레퍼런스 편집 예시
 
 **내 영상으로 레퍼런스의 리듬을 살려 보세요.** Codex가 컷 전환 시점을 찾고 동작이 자연스럽게 이어지는 장면을 고릅니다. 첫 가편집본부터 필터와 색보정을 적용해 색감과 박자를 함께 확인할 수 있습니다.
 
@@ -30,8 +40,10 @@
 
 대상 프로젝트의 Git 저장소에서 실행하세요. `gh skill`을 지원하는 GitHub CLI가 필요합니다.
 
+아래 명령으로 세 가지 스킬을 모두 설치합니다. 하나만 설치하려면 `--all` 대신 `jianying-anime-edit`, `anime-recap`, `anime-mv` 중 하나를 입력하세요.
+
 ```sh
-gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scope project
+gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
 모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다.
@@ -59,7 +71,7 @@ gh skill install siyuan-liu31/animeflow jianying-anime-edit --agent codex --scop
 | 장면 분석, 속도 변화 및 전환 설계 | Codex가 [스킬 지침](skills/jianying-anime-edit/SKILL.md)에 따라 화면과 컷 전환 시점을 확인합니다. 분석과 내보내기 기능은 로컬 환경에서 사용할 수 있는 도구에 따라 달라집니다. |
 | 소재 검색 | [inventory.py](skills/jianying-anime-edit/scripts/inventory.py)는 폴더와 CSV, TSV, JSON, JSONL 목록을 읽고 사용자 지정 열 이름을 지원합니다. 경로와 기존 태그를 검색하므로 인물과 동작은 영상으로 확인하세요. |
 | 타임라인 검증 | [timeline.py](skills/jianying-anime-edit/scripts/timeline.py)는 확정된 프레임 번호로 컷 전환 시점 목록을 만들고 지원되는 Jianying 프로젝트 ZIP과 고정 프레임 레이트 영상을 검사합니다. |
-| Jianying 프로젝트 작성 | 로컬에 Jianying과 `cutcli` 같은 호환 도구가 필요합니다. 편집 프로그램, 렌더링 엔진, 영상 라이브러리는 포함되어 있지 않습니다. |
+| Jianying 프로젝트 작성 | Jianying 프로젝트에는 기본적으로 VCut을 사용합니다. 편집 프로그램, 렌더링 엔진, 영상 라이브러리는 포함되어 있지 않습니다. |
 
 두 스크립트는 Python 3.10 이상의 표준 라이브러리를 사용합니다. 미디어 정보 조회와 완성본 타임스탬프 검사에는 `ffprobe`도 필요합니다. 아래 테스트에는 영상 파일이 필요하지 않습니다.
 
