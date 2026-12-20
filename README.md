@@ -82,7 +82,7 @@ vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 
 70% 表示同一帧的模型输出占 70%，常规放大画面占 30%。例如加 `--strength 50`，让两路画面各占一半。横屏输出 3840 × 2160，竖屏输出 2160 × 3840，等比适配，必要时补边。
 
-**有变速曲线时请分步处理。** 先用 `interpolate`，在剪辑工具中按曲线选帧，再用 `upscale`。两步都指定 `--engine anime`。详见[完整命令与验收方法](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)。
+**有变速曲线时先核对版本。** v0.5.0 先用 `interpolate`，在剪辑工具中按曲线选帧，再用 `upscale`。若 `vcut help interpolate` 已列出 `--curve`，可用 0.5.2 源码版先预览再复用 CSV 直出 4K。两步都指定 `--engine anime`，预合成镜头按 1 倍速回填。详见[完整命令与验收方法](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)。
 
 ## 使用示例
 
@@ -97,6 +97,8 @@ vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 已有版本也可以局部返修。
 
 > 用 $jianying-anime-edit 对比两个版本。第二版的运镜更好，第三版的转身更连贯。只改 12 到 16 秒，保留旧稿，检查后面的卡点有没有漂移。
+
+源码版的解说模块还提供[底部字幕预检和顶部标注检查](skills/anime-recap/references/delivery.md#字幕复用与顶部安全区)。离线字幕副本不会自动写入剪映。以上新增说明尚未包含在 v0.3.0 下载包中。
 
 ## 包含哪些工具
 

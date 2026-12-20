@@ -66,7 +66,7 @@ vcut deps anime
 vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 ```
 
-2D는 `--style 2d`로 모델 출력 100%를 사용합니다. 3D와 유형 미지정 시 모델 출력 70%에 일반 확대 영상 30%를 섞습니다. 속도 변화가 있으면 `interpolate` 후 편집기에서 프레임을 선택하고 `upscale`을 실행하세요. 두 명령 모두 `--engine anime`를 지정합니다.
+2D는 `--style 2d`로 모델 출력 100%를 사용합니다. 3D와 유형 미지정 시 모델 출력 70%에 일반 확대 영상 30%를 섞습니다. 속도 변화가 있으면 `interpolate` 후 편집기에서 프레임을 선택하고 `upscale`을 실행하세요. 두 명령 모두 `--engine anime`를 지정합니다. VCut 0.5.2 소스 빌드에서 `vcut help interpolate`에 `--curve`가 표시되면 미리보기 CSV를 같은 원본에 적용해 4K로 출력할 수 있습니다. 결과 영상은 1배속으로 배치하세요.
 
 > $jianying-anime-edit 승인한 장면만 4K로 다듬어 주세요. 기존 타이밍, 오디오, 색보정을 유지하고 비교 영상과 처리 시간을 보여 주세요.
 

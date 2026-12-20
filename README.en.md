@@ -66,7 +66,7 @@ vcut deps anime
 vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 ```
 
-Use `--style 2d` for 100% model output. 3D and unspecified styles default to 70% model output and 30% conventional resizing. For speed ramps, use `interpolate`, select frames in your editor, then run `upscale`. Pass `--engine anime` to both commands.
+Use `--style 2d` for 100% model output. 3D and unspecified styles default to 70% model output and 30% conventional resizing. For speed ramps, use `interpolate`, select frames in your editor, then run `upscale`. Pass `--engine anime` to both commands. With VCut 0.5.2 source builds, check `vcut help interpolate` for `--curve`. You can reuse the preview CSV to render the same source at 4K. Place the rendered shot at 1× speed.
 
 > $jianying-anime-edit After approval, refine the selected shots to 4K. Keep the original timing, audio and grade. Show me the comparison and render times.
 

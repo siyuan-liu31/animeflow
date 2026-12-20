@@ -41,19 +41,32 @@ vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 vcut enhance input.mp4 output.mp4 --engine anime --style 3d --run
 ```
 
-**有变速曲线的 2D 镜头**分两步。先预检下列补帧命令，确认后加 `--run` 生成 `smooth.mp4`。
+**有变速曲线时**先用 `vcut help interpolate` 查当前版本。先定镜头长度、动作起点、峰值、停顿和切点。保留干净原片，按镜头拆开。流畅素材按曲线直接选帧，2D 动作合并冗余重复帧时保留原时间，不能先把所有素材统一隔帧抽掉。
+
+确认帮助中有 `--curve` 后，可用 VCut 0.5.2 源码版在粗剪通过后按原曲线精修。v0.5.0 安装包请按下方旧版流程操作。示例使用 60 fps，替换为实际时间线帧率。先用第一行预检，确认静音输出后加 `--run`。生成并审看原尺寸预览后，第二行才能读取第一步导出的映射表。保持相同的裁切起点、风格和输出帧率，再预检并按授权加 `--run`。两条命令都从 `input.mp4` 开始。已有合格的原尺寸选帧视频可直接用 `upscale`，不再变速。
 
 ```sh
-vcut interpolate input.mp4 smooth.mp4 --engine anime --style 2d
+vcut interpolate input.mp4 selected.mp4 --engine anime --style 2d --fps 60 --curve points.csv
+vcut enhance input.mp4 output.mp4 --engine anime --style 2d --fps 60 --curve selected.mp4.curve.csv
 ```
 
-在剪辑工具中按通过版速度曲线，把成片帧映射到源时间，选取补帧后的对应画面。按目标时间线帧率另存为恒帧率的 `selected.mp4`，保留映射表。核对动作起点、峰值和切点后，再预检超分，确认后同样加 `--run`。
+以下 points.csv 需要至少 24 帧的源镜头。共输出 26 帧，输出帧 8 至 11 固定取源帧 12。
 
-```sh
-vcut upscale selected.mp4 output.mp4 --engine anime --style 2d
+```csv
+output_frame,source_frame
+0,0
+8,12
+11,12
+25,23
 ```
 
-- 两步都要指定 `--engine anime`。省略时沿用旧引擎。只修清晰度可对已选的恒帧率镜头单独执行 `upscale`。仅补帧使用 `interpolate`，目标帧率必须高于输入。
+- 每镜单独使用 UTF-8 两列 CSV，表头 `output_frame,source_frame` 或 `output_frame,source_seconds`。从当前裁切片段起点算，成片帧从 0 严格递增，末点也输出。源位置可重复定格，不倒退。已通过逐帧表完整保留，稀疏控制点按单调曲线插值。原表若用成片全局帧号或整集源帧，先减去各自起点，核对时间基，不能直接照搬。
+- 仅在没有已定曲线且允许新选方案时，用 `--curve fast-slow`、`slow-fast` 或 `fast-slow-fast` 配合 `--frames` 固定镜头长度。匀速单独用 `--speed`。同帧率也能变速。不要把自动预设当作按参考片复刻的动作曲线。
+- 核对逐帧表、实际视频帧数、动作落点和画面衔接。保留 `.mp4.curve.csv`。变速已合成到视频，剪映里按 1 倍速回填。保留已通过的时间线音轨，另行核对变速后的同步点。需要剪映原生可拖动曲线时另行核验，不能再套一次速度。
+- 旧版可分开用 `interpolate`、剪辑工具按曲线选帧、`upscale`。两条 VCut 命令都显式指定 `--engine anime`。不变速只做补帧时目标帧率必须高于输入。
+
+### 输出与强度
+
 - `--style 2d` 默认 100%，`--style 3d` 和省略风格时默认 70%。需要另选比例时，给 `enhance` 或 `upscale` 加 `--strength 50` 等整数值，范围 0 到 100。0 跳过超分模型。
 - 一般补至 60 fps，约 23.976 或 29.97 fps 的输入默认补至 60000/1001。组合命令对已有约 60 fps 或更高帧率的输入默认保留帧率。需要另设帧率时在补帧或组合命令中用 `--fps`。高帧率文件内仍可能有重复画面，先看人物动作。硬切分开处理。
 - 横屏画布 3840 × 2160，竖屏 2160 × 3840，等比适配，居中补边。752 × 560 的有效画面为 2900 × 2160。640 × 360 经模型原生 4 倍放大到 2560 × 1440 后，还需要 Lanczos 缩放到 4K。已满足目标尺寸时不会再次超分。

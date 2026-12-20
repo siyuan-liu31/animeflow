@@ -12,11 +12,13 @@
 
 动漫解说的版本管理见[同工程追加版本](../skills/anime-recap/references/delivery.md#同工程追加版本)。已授权的本地追加依赖使用者环境中已验证的脚本。VCut 负责查询、暂存和媒体验证，客户端内的新时间线需要单独核验。
 
-## v0.3.0 漫剪精修
+## 漫剪精修与字幕预检
 
-[画面判断与混合强度](../skills/jianying-anime-edit/references/edit.md#补帧与超分)和[安装与命令](../skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)随漫剪模块单独分发。AnimeFlow 负责审核顺序、选帧与验收说明。VCut Studio v0.5.0 的 `--engine anime` 在本地执行 RIFE 4.26 补帧与 AnimeVideo V3 超分。模型和运行环境另装。剪辑工具负责按变速曲线选帧及音轨回填。不要将直出命令用作剪映时间线回填命令。
+[画面判断与混合强度](../skills/jianying-anime-edit/references/edit.md#补帧与超分)和[安装与命令](../skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)随漫剪模块单独分发。AnimeFlow 负责审核顺序、选帧与验收说明。VCut Studio v0.5.0 的 `--engine anime` 在本地执行 RIFE 4.26 补帧与 AnimeVideo V3 超分。模型和运行环境另装。VCut 0.5.2 起可按逐帧表或控制点变速、抽帧、补帧并输出映射表。分镜按 1 倍速回填，音轨另行保留。不要将直出命令用作剪映时间线回填命令。
 
 交付检查时，先看预检的计划与实际有效尺寸，再核对执行回执和 ffprobe。对 2D、3D 和未知风格分别确认 100%、70%、70%。检验安装包时在独立目录安装，确认单独复制漫剪模块依然能打开全部相对链接。联合检查需要保留共享脚本和模块的目录关系。
+
+[底部字幕预检](../skills/anime-recap/references/delivery.md#用-vcut-预检底部字幕)需要 VCut 支持 captions presets 和 apply。顶部标注单独检查。旧版走编辑器流程。模块不依赖其他本地 Skill 或个人配置。
 
 ## 混合任务
 
