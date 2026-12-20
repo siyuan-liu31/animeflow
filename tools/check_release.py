@@ -16,6 +16,7 @@ ALLOWED = {
 for name, files in {
     "anime-recap": ["references/delivery.md", "references/story.md", "scripts/retime_subtitles.py"],
     "anime-mv": ["references/continuity.md", "references/markers.md", "scripts/markers_to_plan.py"],
+    "anime-news-daily": ["references/editorial.md", "references/delivery.md"],
     "jianying-anime-edit": ["references/edit.md", "references/tools.md", "scripts/inventory.py",
                            "scripts/timeline.py"],
 }.items():
@@ -27,7 +28,7 @@ PATTERNS = {
     "credential": r"(?:gh[pousr]_|github_pat_|sk-)[a-zA-Z0-9_-]{16,}|AKIA[A-Z0-9]{16}",
     "secret value": r"""(?i)(?:api[_-]?key|token|secret|password|authorization|cookie)[\"']?\s*[:=]\s*[\"']?[^\s\"']{8,}""",
     "auth header": r"(?i)\b(?:bearer|basic)\s+[a-z0-9._~+/-]{8,}=*",
-    "private link": r"(?i)(?:[?&](?:projectId|access_token|signature|x-amz-signature)=|liblib\.tv/canvas)",
+    "private link": r"(?i)(?:[?&](?:projectId|access_token|signature|x-amz-signature)=|(?:liblib\.tv|libtv\.com)/canvas)",
 }
 
 

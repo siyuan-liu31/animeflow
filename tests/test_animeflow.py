@@ -1,7 +1,9 @@
 """Synthetic local fixtures for module hand-off and release checks."""
 import json
 from pathlib import Path
+import re
 import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -74,11 +76,28 @@ class Workflow(unittest.TestCase):
             self.invoke(MARKERS,"m.json","out.json",ok=False)
             self.assertFalse((self.work / "out.json").exists())
 
+    def test_daily_news_skill_installs_without_other_skills(self):
+        source = ROOT / "skills/anime-news-daily"
+        install = (self.work / ".agents/skills/anime-news-daily").resolve()
+        shutil.copytree(source, install)
+        references = set()
+        for document in install.rglob("*.md"):
+            for target in re.findall(r"\]\(([^)]+)\)", document.read_text(encoding="utf-8")):
+                href = target.split("#", 1)[0]
+                if "://" in href or not href:
+                    continue
+                destination = (document.parent / href).resolve()
+                self.assertTrue(destination.is_relative_to(install), target)
+                self.assertTrue(destination.is_file(), target)
+                references.add(destination.relative_to(install).as_posix())
+        self.assertEqual(references, {"references/editorial.md", "references/delivery.md"})
+
     def test_release_filters(self):
         release = runpy.run_path(str(ROOT/"tools/check_release.py"))
         check = release["inspect"]
         for sample in ["/"+"Users/example/demo", "gh"+"p_"+"x"*32, "api_"+"key="+"abc"*9,
-                       "?"+"projectId="+"demo", "x\x00y", "Authorization"+": Bearer "+"x"*24]:
+                       "?"+"projectId="+"demo", "https://www.libtv."+"com/canvas",
+                       "x\x00y", "Authorization"+": Bearer "+"x"*24]:
             self.assertTrue(check("README.md",sample.encode()),sample)
         self.assertTrue(check(release["PREVIEW"],b"changed"))
         self.assertFalse(check("README.md",b"Portable guide"))

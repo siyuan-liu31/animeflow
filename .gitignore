@@ -23,6 +23,13 @@
 !/skills/anime-mv/references/markers.md
 !/skills/anime-mv/scripts/
 !/skills/anime-mv/scripts/markers_to_plan.py
+!/skills/anime-news-daily/
+!/skills/anime-news-daily/SKILL.md
+!/skills/anime-news-daily/agents/
+!/skills/anime-news-daily/agents/openai.yaml
+!/skills/anime-news-daily/references/
+!/skills/anime-news-daily/references/delivery.md
+!/skills/anime-news-daily/references/editorial.md
 !/skills/anime-recap/
 !/skills/anime-recap/SKILL.md
 !/skills/anime-recap/agents/

@@ -6,9 +6,10 @@ Choose the main timeline. Each skill works independently.
 
 - [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md) matches reference cuts and motion.
 - [`$anime-recap`](skills/anime-recap/SKILL.md) maps narration and dialogue to scenes, from trailers to multi-season recaps.
+- [`$anime-news-daily`](skills/anime-news-daily/SKILL.md) checks official anime announcements and prepares a daily script, captions, and a video handoff.
 - [`$anime-mv`](skills/anime-mv/SKILL.md) syncs footage and lyric cues to an existing recording.
 
-**[Download AnimeFlow v0.4.0 · All three skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip)** · [Release notes and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.4.0)
+**[Download AnimeFlow v0.5.0 · All four skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip)** · [Release notes and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.5.0)
 
 **New in v0.4.0 · [Save and reuse a local color style](#local-color-styles)**
 
@@ -42,18 +43,18 @@ Install only the skills you need. The instructions are in Chinese. Shot planning
 
 Run this inside the target project's Git repository. Your GitHub CLI must support `gh skill`.
 
-This installs all three skills. For a single skill, replace `--all` with `jianying-anime-edit`, `anime-recap` or `anime-mv`.
+This installs all skills available in the repository source. For one skill, replace `--all` with its name, such as `anime-news-daily`. Try it in a separate Git project if you already have a customized skill with the same name.
 
 ```sh
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin a fresh install, append `--pin v0.4.0`.
+To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin this version, append `--pin v0.5.0`.
 
 ### Install manually
 
-1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/SHA256SUMS)
-2. Copy the entire `skills/jianying-anime-edit` folder into your project's `.agents/skills/` directory. Keep the scripts and reference files together.
+1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/SHA256SUMS)
+2. Copy the entire skill folder from the ZIP or repository source into your project's `.agents/skills/` directory. Use `skills/anime-news-daily` for daily anime news. Keep the scripts and reference files together.
 3. Check that `.agents/skills/jianying-anime-edit/SKILL.md` exists, then start a new Codex session in that project.
 
 ## Local color styles

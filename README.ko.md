@@ -6,9 +6,10 @@
 
 - [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md)는 레퍼런스의 컷과 동작에 맞춰 편집합니다.
 - [`$anime-recap`](skills/anime-recap/SKILL.md)은 신작 소개와 여러 시즌의 줄거리 해설에 대본, 원음, 자막을 연결합니다.
+- [`$anime-news-daily`](skills/anime-news-daily/SKILL.md)는 애니메이션 공식 발표를 확인하고 일일 소식의 대본, 자막과 영상 전달을 준비합니다.
 - [`$anime-mv`](skills/anime-mv/SKILL.md)는 보유한 음원에 동작과 가사 자막을 맞춥니다.
 
-**[AnimeFlow v0.4.0 스킬 3종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.4.0)
+**[AnimeFlow v0.5.0 스킬 4종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.5.0)
 
 **v0.4.0 · [색상 스타일 저장 및 재사용](#색상-스타일)**
 
@@ -42,18 +43,18 @@
 
 대상 프로젝트의 Git 저장소에서 실행하세요. `gh skill`을 지원하는 GitHub CLI가 필요합니다.
 
-아래 명령으로 세 가지 스킬을 모두 설치합니다. 하나만 설치하려면 `--all` 대신 `jianying-anime-edit`, `anime-recap`, `anime-mv` 중 하나를 입력하세요.
+아래 명령으로 저장소 소스의 모든 스킬을 설치합니다. 하나만 설치하려면 `--all` 대신 `anime-news-daily`와 같은 스킬 이름을 입력하세요. 같은 이름의 개인 스킬이 있으면 별도의 Git 프로젝트에서 시험하세요.
 
 ```sh
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다. 이전 버전 고정을 해제하고 업데이트하려면 `gh skill update jianying-anime-edit --unpin`을 사용하세요. 새로 설치할 때 이 버전으로 고정하려면 `--pin v0.4.0`을 추가하세요.
+모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다. 이전 버전 고정을 해제하고 업데이트하려면 `gh skill update jianying-anime-edit --unpin`을 사용하세요. 이 버전으로 고정하려면 `--pin v0.5.0`을 추가하세요.
 
 ### 수동으로 설치하기
 
-1. [스킬 패키지 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/SHA256SUMS)
-2. 스크립트와 참고 문서를 포함한 `skills/jianying-anime-edit` 폴더 전체를 대상 프로젝트의 `.agents/skills/`에 복사합니다.
+1. [스킬 패키지 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/SHA256SUMS)
+2. ZIP 또는 저장소 소스에서 필요한 스킬 폴더 전체를 대상 프로젝트의 `.agents/skills/`에 복사합니다. 일일 애니메이션 소식에는 `skills/anime-news-daily`를 사용합니다.
 3. `.agents/skills/jianying-anime-edit/SKILL.md` 파일이 있는지 확인하고 해당 프로젝트에서 새 Codex 세션을 엽니다.
 
 ## 색상 스타일

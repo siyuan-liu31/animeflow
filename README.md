@@ -1,10 +1,10 @@
-# AnimeFlow · 动漫剪辑、剧情解说与 MV
+# AnimeFlow · 动漫剪辑、剧情解说、资讯与 MV
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 **从一段参考片开始，先看动作和卡点，再决定哪些镜头值得精修到 4K。** 已有解说稿或录音，也可以单独安装对应的 Skill。
 
-**[下载 v0.4.0 三合一技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.4.0)
+**[下载 v0.5.0 技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.5.0)
 
 **v0.4.0 · [用参考视频建立自己的调色风格库](#调色风格库)**　先比较不同强度，再把通过的参数带到精修。
 
@@ -12,11 +12,14 @@
 | --- | --- | --- |
 | 对齐参考片的运镜和卡点 | [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md) | 切点表、调色粗剪、审核后的精修版 |
 | 讲清人物选择、新番或多季剧情 | [`$anime-recap`](skills/anime-recap/SKILL.md) | 完整口播、原声留位、可回查分镜与字幕 |
+| 整理官宣并制作动漫资讯日报 | [`$anime-news-daily`](skills/anime-news-daily/SKILL.md) | 官方出处、口播与分镜、字幕、成片或日期画布 |
 | 按已有音轨剪出故事 | [`$anime-mv`](skills/anime-mv/SKILL.md) | 动作落点、歌词时间、镜头表与节奏返修 |
 
 > 用 $jianying-anime-edit 对照这段参考片，把开门、回头、奔跑三个动作接起来。保留回头前的停顿，先给我看调色后的粗剪。
 
 > 用 $anime-recap 把这两季整理成一次回顾。先讲主角为什么入学，把他改变主意的那句话留给原声，标出出处。
+
+> 用 $anime-news-daily 查证今天的新番消息，给我三条官宣出处、一版口播和官方 PV 的原声留位。
 
 > 用 $anime-mv 按我给的录音和镜头剪一支 MV。副歌保留转身的完整动作，检查第二次转身前的闪帧。
 
@@ -46,20 +49,20 @@
 
 在目标项目的 Git 仓库里运行。需要支持 `gh skill` 的 GitHub CLI。
 
-运行下列命令可安装全部三个模块。单独安装时，将 `--all` 换成 `jianying-anime-edit`、`anime-recap` 或 `anime-mv`。
+安装源码中的全部模块用 `--all`。只安装一个时，将 `--all` 换成模块名。已有同名个人 Skill 时，可在单独的 Git 项目中试装。
 
 ```sh
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-如需跨项目使用，将 `--scope project` 改为 `--scope user`。装完后新开 Codex 会话。
+例如，只安装「动漫资讯日报」可运行 `gh skill install siyuan-liu31/animeflow anime-news-daily --agent codex --scope project`。安装本身无需配音账号、编辑器或调度设置。需要跨项目使用时，可以选择 `--scope user`。装完后新开 Codex 会话。
 
-**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定本版时，首次安装命令末尾加 `--pin v0.4.0`。
+**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定此版时，首次安装命令末尾加 `--pin v0.5.0`。
 
 ### 手动安装
 
-1. [下载三合一 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/SHA256SUMS) 核对后解压。
-2. 将 `skills/` 下需要的模块文件夹完整复制到项目的 `.agents/skills/`。手动升级先备份旧目录，保留个人修改，再换入新目录。
+1. [下载技能包 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/SHA256SUMS) 核对后解压。
+2. 将 ZIP 或仓库源码 `skills/` 下需要的模块文件夹完整复制到项目的 `.agents/skills/`。动漫资讯日报对应 `skills/anime-news-daily`。手动升级先备份旧目录，保留个人修改，再换入新目录。
 3. 例如漫剪入口应为 `.agents/skills/jianying-anime-edit/SKILL.md`。在项目中新开 Codex 会话，用下面的示例试剪。
 
 ## 调色风格库

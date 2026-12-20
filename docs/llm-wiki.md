@@ -1,11 +1,12 @@
 # AnimeFlow 实现地图
 
-校准于 2026-12-20。三个模块都能从各自的目录单独安装。完整仓库另外提供跨模块验收。公开包不读取个人偏好，也不包含素材、工程或工作台数据库。
+校准于 2026-12-20。四个模块都能从各自的目录单独安装。完整仓库另外提供跨模块验收。公开包不读取个人偏好，也不包含素材、工程或工作台数据库。
 
 | 以什么决定剪辑 | 入口 | 输入和交接 |
 | --- | --- | --- |
 | 参考片的运动和切点 | [漫剪](../skills/jianying-anime-edit/SKILL.md) | inventory.py 按授权目录建索引，timeline.py 读取恒帧率边界，核对导出和适用的草稿包 |
 | 旁白和角色选择 | [解说](../skills/anime-recap/SKILL.md) | retime_subtitles.py 将源字幕区间按每段恒定速度映射到目标时间 |
+| 官宣事实、配音和 PV 原声 | [动漫资讯日报](../skills/anime-news-daily/SKILL.md) | 可从文字日报开始。写稿与制作参考随模块分发，按需求核对本地工具和授权后制作、验收及交付。 |
 | 已有歌曲和动作落点 | [MV](../skills/anime-mv/SKILL.md) | markers_to_plan.py 将已选的绝对毫秒切点转为 timeline.py 的帧表 |
 
 剪辑与剪映工程默认由 VCut 执行。工程查询只在唯一匹配或 ID 已确认时继续，旧草稿包仍可离线校验。项目查询、本地媒体探测、创作提交和导出是独立操作。
@@ -25,6 +26,10 @@
 [参考视频调色](../skills/jianying-anime-edit/references/tools.md#参考视频调色)按本机 VCut 的 color 命令能力启用。恒帧率 SDR 目标默认由 VCut 自动分镜、逐镜匹配和保护局部颜色。运行 `vcut deps vision` 确认模型就绪后优先采用 `--vision full`，v4 JSON 保存参考特征，复用时在目标上重做语义和构图分析。v3 JSON 保存代表帧统计和调色阶段，旧 v2 仍可用，应用到精修目标时重算动态参数，v1 复用固定映射。该流程需要 VCut Studio v0.6.0 或更新版本。不要把个人素材、调色预览或路径随 Skill 分发。
 
 调色前用 `vcut color style list` 检查本机默认项，未指定来源时 apply 和 preview 自动复用默认风格。命名参数独立保存，不打包。视觉参考调色按参考镜头取样，按内容变化筛选候选。相同参考、范围和视觉配置可命中本机缓存，检查 `reference.cache`。换目标后仍重新分析目标切镜。缓存不作为精修交付参数。
+
+## 动漫资讯日报
+
+[写稿与对镜](../skills/anime-news-daily/references/editorial.md)给出短日报结构、原声接话和制作表。[视频制作与交付](../skills/anime-news-daily/references/delivery.md)区分文字、制作包、本地成片和上传完成。外部配音、剪辑、发布目标与定时任务由使用者在各自环境明确指定。日报记录以日期和时区为准，续做先查已有任务和目标产物。
 
 ## 混合任务
 

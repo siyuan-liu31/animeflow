@@ -6,9 +6,10 @@
 
 - [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md) は参考映像のカットと動きに合わせます。
 - [`$anime-recap`](skills/anime-recap/SKILL.md) は新番組の紹介や複数シーズンの振り返りに、台本、原音、字幕を対応させます。
+- [`$anime-news-daily`](skills/anime-news-daily/SKILL.md) はアニメの公式発表を確認し、日報の台本、字幕、動画の納品をまとめます。
 - [`$anime-mv`](skills/anime-mv/SKILL.md) は手持ちの音源に映像の動きと歌詞の表示を合わせます。
 
-**[AnimeFlow v0.4.0 の全3スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.4.0)
+**[AnimeFlow v0.5.0 の全4スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.5.0)
 
 **v0.4.0 · [色調スタイルを保存して再利用](#色調スタイル)**
 
@@ -42,18 +43,18 @@
 
 対象プロジェクトの Git リポジトリ内で実行します。`gh skill` に対応した GitHub CLI が必要です。
 
-以下のコマンドで3つすべてを導入できます。個別に導入するには `--all` を `jianying-anime-edit`、`anime-recap`、`anime-mv` のいずれかに置き換えてください。
+以下のコマンドでリポジトリの全スキルを導入できます。個別に導入するには `--all` を `anime-news-daily` などのスキル名に置き換えてください。同名のカスタムスキルがある場合は、別の Git プロジェクトでお試しください。
 
 ```sh
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。GitHub CLI で導入したスキルは `gh skill update jianying-anime-edit` で更新できます。 旧版の固定を解除して更新するには `gh skill update jianying-anime-edit --unpin` を使います。新規導入時にこの版を固定するには `--pin v0.4.0` を追加します。
+すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。GitHub CLI で導入したスキルは `gh skill update jianying-anime-edit` で更新できます。 旧版の固定を解除して更新するには `gh skill update jianying-anime-edit --unpin` を使います。この版を固定するには `--pin v0.5.0` を追加します。
 
 ### 手動で導入する
 
-1. [スキル一式の ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/SHA256SUMS)
-2. スクリプトや参考資料を含む `skills/jianying-anime-edit` フォルダーを丸ごと、対象プロジェクトの `.agents/skills/` にコピーします。
+1. [スキル一式の ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/SHA256SUMS)
+2. ZIP またはリポジトリソースから目的のスキルフォルダーを丸ごと、対象プロジェクトの `.agents/skills/` にコピーします。アニメニュース日報は `skills/anime-news-daily` を使います。
 3. `.agents/skills/jianying-anime-edit/SKILL.md` があることを確認し、そのプロジェクトで Codex の新しいセッションを開きます。
 
 ## 色調スタイル
