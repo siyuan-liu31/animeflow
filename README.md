@@ -4,7 +4,7 @@
 
 **从一段参考片开始，先看动作和卡点，再决定哪些镜头值得精修到 4K。** 已有解说稿或录音，也可以单独安装对应的 Skill。
 
-**[下载 v0.3.0 三合一技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/animeflow-0.3.0-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.3.0)
+**[下载 v0.3.1 三合一技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/animeflow-0.3.1-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.3.1)
 
 | 想做什么 | 入口 | 交付示例 |
 | --- | --- | --- |
@@ -28,7 +28,7 @@
 
 *成片《心动定格》选段 · 三个时间段并排预览 · 静音*
 
-**放大看眼线，慢放看转身。** [对比原片、2 倍和 4K](https://github.com/siyuan-liu31/vcut-studio/tree/v0.5.0/docs/benchmarks/anime-4k)，看看 3D 发丝、低帧率转身和快速遮挡的差异。评测附三段静音视频和 18 次计时。
+**放大看眼线，慢放看转身。** [对比原片、2 倍和 4K](https://github.com/siyuan-liu31/vcut-studio/tree/v0.5.2/docs/benchmarks/anime-4k)，看看 3D 发丝、低帧率转身和快速遮挡的差异。评测附三段静音视频和 18 次计时。
 
 ## 审片流程
 
@@ -52,17 +52,17 @@ gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 
 如需跨项目使用，将 `--scope project` 改为 `--scope user`。装完后新开 Codex 会话。
 
-**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定本版时，首次安装命令末尾加 `--pin v0.3.0`。
+**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定本版时，首次安装命令末尾加 `--pin v0.3.1`。
 
 ### 手动安装
 
-1. [下载三合一 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/animeflow-0.3.0-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/SHA256SUMS) 核对后解压。
+1. [下载三合一 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/animeflow-0.3.1-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/SHA256SUMS) 核对后解压。
 2. 将 `skills/` 下需要的模块文件夹完整复制到项目的 `.agents/skills/`。手动升级先备份旧目录，保留个人修改，再换入新目录。
 3. 例如漫剪入口应为 `.agents/skills/jianying-anime-edit/SKILL.md`。在项目中新开 Codex 会话，用下面的示例试剪。
 
 ## 本地 4K 精修
 
-精修时回到审核通过的原始选段。安装 [VCut Studio v0.5.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.5.0) 并将 `vcut` 加入 PATH。已有模型先运行前两行检查，返回 `{"ready":["anime"]}` 即可复用。首次配置按[模型安装指南](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.0/docs/anime.md)准备 FFmpeg、Python 环境和两个模型。技能包不含引擎或权重。
+精修时回到审核通过的原始选段。安装 [VCut Studio v0.5.2](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.5.2) 并将 `vcut` 加入 PATH。已有模型先运行前两行检查，返回 `{"ready":["anime"]}` 即可复用。首次配置按[模型安装指南](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.2/docs/anime.md)准备 FFmpeg、Python 环境和两个模型。技能包不含引擎或权重。
 
 用自己的静音短片替换 `input.mp4`。第三行预览 3D 镜头的处理计划。
 
@@ -82,7 +82,7 @@ vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 
 70% 表示同一帧的模型输出占 70%，常规放大画面占 30%。例如加 `--strength 50`，让两路画面各占一半。横屏输出 3840 × 2160，竖屏输出 2160 × 3840，等比适配，必要时补边。
 
-**有变速曲线时先核对版本。** v0.5.0 先用 `interpolate`，在剪辑工具中按曲线选帧，再用 `upscale`。若 `vcut help interpolate` 已列出 `--curve`，可用 0.5.2 源码版先预览再复用 CSV 直出 4K。两步都指定 `--engine anime`，预合成镜头按 1 倍速回填。详见[完整命令与验收方法](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)。
+**有变速曲线时先核对版本。** v0.5.0 先用 `interpolate`，在剪辑工具中按曲线选帧，再用 `upscale`。若 `vcut help interpolate` 已列出 `--curve`，可用 v0.5.2 先预览再复用 CSV 直出 4K。两步都指定 `--engine anime`，预合成镜头按 1 倍速回填。详见[完整命令与验收方法](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)。
 
 ## 使用示例
 
@@ -98,7 +98,7 @@ vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 
 > 用 $jianying-anime-edit 对比两个版本。第二版的运镜更好，第三版的转身更连贯。只改 12 到 16 秒，保留旧稿，检查后面的卡点有没有漂移。
 
-源码版的解说模块还提供[底部字幕预检和顶部标注检查](skills/anime-recap/references/delivery.md#字幕复用与顶部安全区)。离线字幕副本不会自动写入剪映。以上新增说明尚未包含在 v0.3.0 下载包中。
+解说模块还提供[底部字幕预检和顶部标注检查](skills/anime-recap/references/delivery.md#字幕复用与顶部安全区)。离线字幕副本不会自动写入剪映。
 
 ## 包含哪些工具
 

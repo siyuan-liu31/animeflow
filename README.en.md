@@ -8,7 +8,7 @@ Choose the main timeline. Each skill works independently.
 - [`$anime-recap`](skills/anime-recap/SKILL.md) maps narration and dialogue to scenes, from trailers to multi-season recaps.
 - [`$anime-mv`](skills/anime-mv/SKILL.md) syncs footage and lyric cues to an existing recording.
 
-**[Download AnimeFlow v0.3.0 · All three skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/animeflow-0.3.0-skills.zip)** · [Release notes and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.3.0)
+**[Download AnimeFlow v0.3.1 · All three skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/animeflow-0.3.1-skills.zip)** · [Release notes and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.3.1)
 
 Extract the ZIP and copy the complete folders you want from `skills/` into your project’s `.agents/skills/`. Back up local edits before updating. Start a new Codex session.
 
@@ -24,7 +24,7 @@ Keep `shared/` and `skills/` together for [timeline and caption checks](docs/llm
 
 *Three excerpts from the finished edit 《心动定格》, shown side by side without audio.*
 
-[Compare the same shot at source resolution, 2× and 4K. The report includes slow motion, occlusion artifacts and 18 timings.](https://github.com/siyuan-liu31/vcut-studio/tree/v0.5.0/docs/benchmarks/anime-4k)
+[Compare the same shot at source resolution, 2× and 4K. The report includes slow motion, occlusion artifacts and 18 timings.](https://github.com/siyuan-liu31/vcut-studio/tree/v0.5.2/docs/benchmarks/anime-4k)
 
 ## Review workflow
 
@@ -46,17 +46,17 @@ This installs all three skills. For a single skill, replace `--all` with `jianyi
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin a fresh install, append `--pin v0.3.0`.
+To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin a fresh install, append `--pin v0.3.1`.
 
 ### Install manually
 
-1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/animeflow-0.3.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.0/SHA256SUMS)
+1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/animeflow-0.3.1-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/SHA256SUMS)
 2. Copy the entire `skills/jianying-anime-edit` folder into your project's `.agents/skills/` directory. Keep the scripts and reference files together.
 3. Check that `.agents/skills/jianying-anime-edit/SKILL.md` exists, then start a new Codex session in that project.
 
 ### Optional local 4K refinement
 
-[VCut Studio v0.5.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.5.0) · [Model setup](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.0/docs/anime.md) · [Step-by-step commands](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)
+[VCut Studio v0.5.2](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.5.2) · [Model setup](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.2/docs/anime.md) · [Step-by-step commands](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)
 
 Add VCut to PATH. Check existing models first. The ZIP includes the skills only. The last line previews a silent 3D shot. Append `--run` after review. Audio inputs require explicit `--mute`. Preserve the original audio for editing.
 
@@ -66,7 +66,7 @@ vcut deps anime
 vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 ```
 
-Use `--style 2d` for 100% model output. 3D and unspecified styles default to 70% model output and 30% conventional resizing. For speed ramps, use `interpolate`, select frames in your editor, then run `upscale`. Pass `--engine anime` to both commands. With VCut 0.5.2 source builds, check `vcut help interpolate` for `--curve`. You can reuse the preview CSV to render the same source at 4K. Place the rendered shot at 1× speed.
+Use `--style 2d` for 100% model output. 3D and unspecified styles default to 70% model output and 30% conventional resizing. For speed ramps, use `interpolate`, select frames in your editor, then run `upscale`. Pass `--engine anime` to both commands. With VCut v0.5.2, check `vcut help interpolate` for `--curve`. You can reuse the preview CSV to render the same source at 4K. Place the rendered shot at 1× speed.
 
 > $jianying-anime-edit After approval, refine the selected shots to 4K. Keep the original timing, audio and grade. Show me the comparison and render times.
 

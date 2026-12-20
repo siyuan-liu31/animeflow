@@ -12,7 +12,7 @@
 
 动漫解说的版本管理见[同工程追加版本](../skills/anime-recap/references/delivery.md#同工程追加版本)。已授权的本地追加依赖使用者环境中已验证的脚本。VCut 负责查询、暂存和媒体验证，客户端内的新时间线需要单独核验。
 
-## 漫剪精修与字幕预检
+## v0.3.1 漫剪精修与字幕预检
 
 [画面判断与混合强度](../skills/jianying-anime-edit/references/edit.md#补帧与超分)和[安装与命令](../skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)随漫剪模块单独分发。AnimeFlow 负责审核顺序、选帧与验收说明。VCut Studio v0.5.0 的 `--engine anime` 在本地执行 RIFE 4.26 补帧与 AnimeVideo V3 超分。模型和运行环境另装。VCut 0.5.2 起可按逐帧表或控制点变速、抽帧、补帧并输出映射表。分镜按 1 倍速回填，音轨另行保留。不要将直出命令用作剪映时间线回填命令。
 

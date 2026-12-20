@@ -14,7 +14,7 @@
 
 ### 用 VCut 预检底部字幕
 
-仅在 macOS 上且 `vcut help captions` 列出 `presets` 与 `apply` 时使用。先用 `vcut captions presets` 确认用户选定的本地预设标记为 `supported`。准备剪映用户目录外的明文时间线副本。复合片段使用实际包含字幕的内层时间线。
+使用 [VCut v0.5.2 的字幕预设功能](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.2/docs/integrations.md#剪映个人字幕预设)。仅在 macOS 上且 `vcut help captions` 列出 `presets` 与 `apply` 时使用。先用 `vcut captions presets` 确认用户选定的本地预设标记为 `supported`。准备剪映用户目录外的明文时间线副本。复合片段使用实际包含字幕的内层时间线。
 
 ```sh
 vcut captions apply --preset '示例底字' --track 1 --input copy.json --output styled.json
