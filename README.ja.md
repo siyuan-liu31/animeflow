@@ -9,9 +9,11 @@
 - [`$anime-news-daily`](skills/anime-news-daily/SKILL.md) はアニメの公式発表を確認し、日報の台本、字幕、動画の納品をまとめます。
 - [`$anime-mv`](skills/anime-mv/SKILL.md) は手持ちの音源に映像の動きと歌詞の表示を合わせます。
 
-**[AnimeFlow v0.5.0 の全4スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.5.0)
+**[AnimeFlow v0.6.0 の全4スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.6.0/animeflow-0.6.0-skills.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.6.0)
 
-**v0.4.0 · [色調スタイルを保存して再利用](#色調スタイル)**
+**v0.6.0 · 感情から動きを設計。** 視線を残す編集と動きの途中でつなぐ編集を比較し、参照動画の緩急を手持ちの素材に合わせます。補間前に元映像を確認できます。[編集ガイド](skills/jianying-anime-edit/references/edit.md) · [演出](skills/jianying-anime-edit/references/effects.md)
+
+**[色調スタイルを保存して再利用](#色調スタイル)**
 
 解凍後、`skills/` から必要なフォルダーを丸ごとプロジェクトの `.agents/skills/` にコピーし、Codex で新しいセッションを開きます。更新前にローカルの変更をバックアップしてください。
 
@@ -19,7 +21,7 @@
 
 ## 参考映像を使った編集例
 
-**参考動画のリズムに合わせて、手持ちの素材を編集。** Codex がカットの位置を調べ、動きのつながるショットを選びます。最初のラフカットからフィルターとカラーグレーディングを反映するので、色味とテンポを一緒に確認できます。
+**参考動画のリズムに合わせて手持ちの素材を編集。** 元の色のまま動きとタイミングを確認できます。
 
 [インストール](#インストール) · [冒頭8秒を試す](#使用例) · [確認の流れ](#確認の流れ) · [ツールの設定（中国語）](skills/jianying-anime-edit/references/tools.md) · [更新履歴（中国語）](CHANGELOG.md)
 
@@ -27,13 +29,13 @@
 
 *完成作『心动定格』から、異なる3つの場面を並べて再生しています。音声はありません。*
 
-[同じ場面の元映像・2 倍・4K を比較できます。スロー再生、遮蔽時の残像、18 回分の処理時間も掲載しています。](https://github.com/siyuan-liu31/vcut-studio/tree/v0.6.0/docs/benchmarks/anime-4k)
+[同じ場面の元映像・2 倍・4K を比較できます。スロー再生、遮蔽時の残像、18 回分の処理時間も掲載しています。](https://github.com/siyuan-liu31/vcut-studio/tree/v0.7.0/docs/benchmarks/anime-4k)
 
 ## 確認の流れ
 
-1. **ラフカットを確認。** 登場人物、カットの順番、音、ビートと映像のタイミング、緩急、フィルター、色味を確認します。修正を依頼すると、新しいラフカットが届きます。
-2. **承認後に仕上げます。** 色補正や字幕、効果を加える前の採用素材に戻ります。両方の処理が必要な場合は、元の解像度で RIFE 4.26 を使ってフレームを補間し、承認済みの速度カーブに沿ってフレームを選び、AnimeVideo V3 で 4K に拡大します。
-3. **完成版を照合。** 処理したショットをタイムラインに戻し、承認済みのフィルターと色調を再適用して、字幕やエフェクトを加えます。ラフカットと比較し、動きのタイミング、カット位置、音ずれを確認します。
+1. **ラフカットを確認。** 元の色のまま、表情、動き、音、カットの位置を確認します。
+2. **承認後に仕上げ。** 元映像に戻り、色補正を一度だけ適用します。必要に応じて元の解像度で RIFE 4.26 による補間を行い、AnimeVideo V3 で 4K に拡大します。
+3. **完成版を照合。** 字幕や効果を加え、動作や音のタイミングを承認版と比較します。
 
 ## インストール
 
@@ -49,17 +51,17 @@
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。GitHub CLI で導入したスキルは `gh skill update jianying-anime-edit` で更新できます。 旧版の固定を解除して更新するには `gh skill update jianying-anime-edit --unpin` を使います。この版を固定するには `--pin v0.5.0` を追加します。
+すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。GitHub CLI で導入したスキルは `gh skill update jianying-anime-edit` で更新できます。 旧版の固定を解除して更新するには `gh skill update jianying-anime-edit --unpin` を使います。この版を固定するには `--pin v0.6.0` を追加します。
 
 ### 手動で導入する
 
-1. [スキル一式の ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/animeflow-0.5.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.5.0/SHA256SUMS)
+1. [スキル一式の ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.6.0/animeflow-0.6.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.6.0/SHA256SUMS)
 2. ZIP またはリポジトリソースから目的のスキルフォルダーを丸ごと、対象プロジェクトの `.agents/skills/` にコピーします。アニメニュース日報は `skills/anime-news-daily` を使います。
 3. `.agents/skills/jianying-anime-edit/SKILL.md` があることを確認し、そのプロジェクトで Codex の新しいセッションを開きます。
 
 ## 色調スタイル
 
-編集用スキルに加えて [VCut Studio v0.6.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.6.0) と FFmpeg を別途インストールし、vcut に PATH を通します。ref.mp4 は参照動画、shot.mp4 は未調整の素材です。基本機能にモデルは不要です。
+編集用スキルに加えて [VCut Studio v0.7.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.7.0) と FFmpeg を別途インストールし、vcut に PATH を通します。ref.mp4 は参照動画、shot.mp4 は未調整の素材です。基本機能にモデルは不要です。
 
 ```sh
 vcut version
@@ -71,11 +73,11 @@ vcut color preview shot.mp4 --style Night --output review.html --run
 
 review.html で強度を比較し、承認した設定を JSON に保存します。初期状態のライブラリは空です。`vcut color style default Night --run` を実行すると、次回から参照元を省略したときに Night が適用されます。仕上げでは承認済みの JSON を `--grade` で指定します。
 
-[導入とインポート](https://github.com/siyuan-liu31/vcut-studio/blob/v0.6.0/docs/color.md#本机调色风格库) · [任意の CLIP と YOLOX](https://github.com/siyuan-liu31/vcut-studio/blob/v0.6.0/docs/color.md#安装可选模型)
+[導入とインポート](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.0/docs/color.md#本机调色风格库) · [任意の CLIP と YOLOX](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.0/docs/color.md#安装可选模型)
 
 ## ローカルでの 4K 仕上げ（任意）
 
-[VCut Studio v0.6.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.6.0) · [モデルの導入](https://github.com/siyuan-liu31/vcut-studio/blob/v0.6.0/docs/anime.md) · [コマンド例](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)
+[VCut Studio v0.7.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.7.0) · [モデルの導入](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.0/docs/anime.md) · [コマンド例](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)
 
 VCut を PATH に追加し、まず既存モデルを確認します。スキルの ZIP にモデルは含まれません。最後の行で無音の 3D 素材の処理内容を確認し、実行時に `--run` を追加します。音声付きの入力には明示的に `--mute` を指定し、元の音声を編集用に残してください。
 
@@ -85,7 +87,7 @@ vcut deps anime
 vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 ```
 
-2D は `--style 2d` でモデル出力を 100% 使用します。3D と未指定時はモデル出力 70% と通常の拡大 30% を合成します。速度変化がある場合は `interpolate` の後に編集ソフトでフレームを選び、`upscale` を実行します。両方に `--engine anime` を付けます。 VCut v0.6.0 で `vcut help interpolate` に `--curve` があれば、プレビューの CSV を元映像に適用して 4K で出力できます。編集時は等速で配置します。
+2D は `--style 2d` でモデル出力を 100% 使用します。3D と未指定時はモデル出力 70% と通常の拡大 30% を合成します。速度変化がある場合は `interpolate` の後に編集ソフトでフレームを選び、`upscale` を実行します。両方に `--engine anime` を付けます。 VCut v0.7.0 で `vcut help interpolate` に `--curve` があれば、プレビューの CSV を元映像に適用して 4K で出力できます。編集時は等速で配置します。
 
 > $jianying-anime-edit 承認したカットだけ 4K に仕上げてください。元のタイミング、音声、色調を維持し、比較映像と処理時間を見せてください。
 
@@ -93,7 +95,7 @@ vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 
 ファイル名やフォルダー名は手元のものに置き換えてください。まずは短い区間で試せます。
 
-> $jianying-anime-edit で参考動画を分析して、「素材」フォルダーから別々のキャラクターを選び、冒頭8秒を仮編集してください。短いカットと長いカットのリズムを保ち、人物が切り替わるときは目線と走る方向を合わせてください。フィルターと色調補正を反映した字幕なしのラフカットとカット位置の一覧を見せて、私の承認を待ってください。
+> $jianying-anime-edit で参考動画を分析して、「素材」フォルダーから別々のキャラクターを選び、冒頭8秒を仮編集してください。短いカットと長いカットのリズムを保ち、人物が切り替わるときは目線と走る方向を合わせてください。元の色のままの字幕なしのラフカットとカット位置の一覧を見せて、私の承認を待ってください。
 
 既存の編集を部分的に直す場合は、各バージョンのどこを残したいか伝えます。
 
@@ -107,7 +109,7 @@ vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 | 素材の検索 | [inventory.py](skills/jianying-anime-edit/scripts/inventory.py) はフォルダーや CSV、TSV、JSON、JSONL の一覧を読み込みます。独自の列名にも対応しています。検索対象はパスと既存のタグです。人物や動作は映像で確認します。 |
 | タイムラインの検証 | [timeline.py](skills/jianying-anime-edit/scripts/timeline.py) は確定したフレーム番号からカット表を作成し、対応する剪映の下書き ZIP と固定フレームレートの動画を検証できます。 |
 | 剪映の下書き作成 | 剪映のプロジェクトには標準で VCut を使います。編集ソフト、レンダリングエンジン、素材ライブラリは同梱していません。 |
-
+Python 3.10 以降を使用します。原画の照合には FFmpeg と ffprobe、動きの転用には VCut v0.7.0 とアニメ用 Python 環境が必要です。
 両スクリプトは Python 3.10 以降の標準ライブラリを使います。メディア情報の取得と書き出した動画のタイムスタンプ検証には `ffprobe` も必要です。以下のテストには動画素材は不要です。
 
 ## テストとフィードバック

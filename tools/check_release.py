@@ -11,14 +11,14 @@ DIGEST = "ec91071805591170a51675c589dae47b21f5f3d92959717e1331e8c9004e61b2"
 ALLOWED = {
     ".gitignore", "LICENSE", "CHANGELOG.md", "README.md", "README.en.md", "README.ja.md",
     "README.ko.md", "docs/llm-wiki.md", PREVIEW, "tools/check_release.py",
-    "shared/check_delivery.py", "tests/test_edit_skill.py", "tests/test_animeflow.py",
+    "shared/check_delivery.py", "tests/test_motion.py", "tests/test_effect_log.py", "tests/test_edit_skill.py", "tests/test_animeflow.py",
 }
 for name, files in {
     "anime-recap": ["references/delivery.md", "references/story.md", "scripts/retime_subtitles.py"],
     "anime-mv": ["references/continuity.md", "references/markers.md", "scripts/markers_to_plan.py"],
     "anime-news-daily": ["references/editorial.md", "references/delivery.md"],
     "jianying-anime-edit": ["references/edit.md", "references/tools.md", "scripts/inventory.py",
-                           "scripts/timeline.py"],
+                           "scripts/timeline.py", "scripts/check_native.py", "scripts/motion.py", "scripts/effect_log.py", "references/effects.md"],
 }.items():
     ALLOWED.update(f"skills/{name}/{f}" for f in ["SKILL.md", "agents/openai.yaml", *files])
 

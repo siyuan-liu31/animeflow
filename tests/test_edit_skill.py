@@ -63,5 +63,29 @@ class EditSkillTests(unittest.TestCase):
             self.tool("timeline",plan,"--draft","demo.zip",ok=valid)
 
 
+    def test_native_trim(self):
+        from shutil import which
+        if not which("ffmpeg") or not which("ffprobe"):
+            self.skipTest("FFmpeg required")
+        def make(name, width, offset=0):
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                            "testsrc2=size=128x72:rate=10:duration=1", "-vf",
+                            f"trim=start_frame={offset},setpts=PTS-STARTPTS,scale={width}:-2",
+                            "-c:v", "ffv1", name], cwd=self.root, check=True)
+        make("original.mkv", 128)
+        make("trim.mkv", 128, 2)
+        make("proxy.mkv", 64, 2)
+        make("wrong.mkv", 128, 1)
+        make("native-low.mkv", 64)
+        args = ["--start", "0.2", "--frames", "8"]
+        report = self.tool("check_native", "original.mkv", "trim.mkv", *args, "--graded", "trim.mkv")
+        self.assertEqual(json.loads(report)["width"], 128)
+        self.tool("check_native", "native-low.mkv", "proxy.mkv", *args)
+        self.tool("check_native", "original.mkv", "proxy.mkv", *args, ok=False)
+        self.tool("check_native", "original.mkv", "trim.mkv", *args, "--graded", "proxy.mkv", ok=False)
+        self.tool("check_native", "original.mkv", "trim.mkv", "--start", "0", "--frames", "8", ok=False)
+        self.tool("check_native", "original.mkv", "wrong.mkv", *args, ok=False)
+        self.tool("check_native", "missing.mkv", "trim.mkv", *args, ok=False)
+
 if __name__ == "__main__":
     unittest.main()

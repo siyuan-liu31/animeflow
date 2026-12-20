@@ -49,3 +49,21 @@ python3 skills/jianying-anime-edit/scripts/timeline.py plan.json --movie review.
 ## 发布范围
 
 仅公开本仓库的允许文件。提交前检查 Git 差异和所有新增内容，运行离线测试和 [发布检查](../tools/check_release.py)。默认检查工作树候选文件。发布前另用 `python3 tools/check_release.py --ref HEAD` 核对实际提交树，并人工复核即将推送的所有提交、链接和媒体许可。检查器核对清单、链接类型、预览摘要、常见凭据与本机路径，无法证明所有隐私信息均已清除。禁止从个人工作区打包或跟随软链接归档。发布单独授权。
+
+## 参考动效
+
+[运动迁移](../skills/jianying-anime-edit/scripts/motion.py) 读取 VCut motion analyze 的 v1 报告或直接运行分析。对单镜目标用累积运动量反查源帧，将相机残差、动作时钟和错峰参数写入 VCut --motion JSON。默认跟参考，可选 off 或 impact。报告内镜号从脚本参数 1 起算，帧索引从 0 起算。密集切换片段与多镜目标拒绝自动迁移。实际画面采样、跟踪和动效由 VCut 完成。用 tests/test_motion.py 和 tools/check_release.py 检验脚本与公开文件范围。
+
+## 特效设计与经验
+
+[特效路由](../skills/jianying-anime-edit/references/effects.md)用于参考片与自带音轨。VCut 的 fx list 是机器可读的能力清单，fx plan 产生起音候选、检索建议、拒用原因及逐镜 JSON。动效规划和参考运动分析要求 VCut v0.7.0 或更新版本。漫剪脚本 effect_log.py 本地记录观察、测试和用户结果，不进入仓库。MV 模块单装可以手工选点。改规则后运行 unittest、tools/check_release.py，并用一段实片核查。
+
+## 漫剪审片顺序
+
+漫剪先交原色粗剪，核对选角、表情与歌词、动作、转场、速度和音画同步。粗剪只用原素材或代理，变速按最近源帧预览。待审期间不套滤镜、不调色、不补帧、不超分、不合成最终版。返修后重新交样，等待用户明确通过对应版本。通过后按选段回取原始单镜，先调色并保存参数，再用 RIFE 4.26 按确认曲线补帧，最后用 AnimeVideo V3 超分到 4K。保留原片，在同一项目新增精修时间线，避免重复套色，再恢复字幕和特效并复核。独立的画质测试与调色工具仍可按用户指定单独使用。
+
+精修前从素材清单回取原始镜头。[原片核验](../skills/jianying-anime-edit/references/tools.md#原片核验)使用 check_native.py 比较原片选段与无损单镜的解码像素，核对调色输入输出尺寸和帧数。原尺寸抽帧、补帧后按需超分，保留原声。
+
+## v0.6.0 创意与运动复核
+
+进入 [剪法选择](../skills/jianying-anime-edit/references/edit.md#从情绪和动作找创意) 先明确情绪与视线落点，再组合动作、取景与转场。motion.py 校验镜内速度峰、反向区间和相机采样，输出不超过 16 MiB 的单镜动效 JSON。素材和实测数据留在本机，整版认可不代表单项参数适用于其他作品。

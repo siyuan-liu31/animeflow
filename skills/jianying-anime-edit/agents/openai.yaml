@@ -1,4 +1,4 @@
 interface:
   display_name: "AnimeFlow · 漫剪"
-  short_description: "对照参考片剪辑和调色，复用本机风格，粗剪通过后再补帧与 4K 超分"
-  default_prompt: "用 $jianying-anime-edit 对照这条参考片，基于我的素材剪出同节奏的新版本，保留旧稿并交付剪映草稿和同步对照。"
+  short_description: "按参考或音乐设计漫剪特效，变速回放、跨人物动作接剪与 4K 精修"
+  default_prompt: "用 $jianying-anime-edit 根据我的素材和参考片或音轨，结合情绪、动作和节奏设计变速与转场。保留旧稿，先交原色粗剪和原速对照。通过后回到原片按需补帧、超分，复核动作和卡点，交付剪映草稿。"

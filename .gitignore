@@ -49,8 +49,15 @@
 !/skills/jianying-anime-edit/scripts/
 !/skills/jianying-anime-edit/scripts/inventory.py
 !/skills/jianying-anime-edit/scripts/timeline.py
+!/skills/jianying-anime-edit/scripts/check_native.py
 !/tests/
 !/tests/test_animeflow.py
 !/tests/test_edit_skill.py
 !/tools/
 !/tools/check_release.py
+
+!/skills/jianying-anime-edit/scripts/motion.py
+!/tests/test_motion.py
+!/skills/jianying-anime-edit/scripts/effect_log.py
+!/skills/jianying-anime-edit/references/effects.md
+!/tests/test_effect_log.py
