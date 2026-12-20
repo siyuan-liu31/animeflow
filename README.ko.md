@@ -8,7 +8,9 @@
 - [`$anime-recap`](skills/anime-recap/SKILL.md)은 신작 소개와 여러 시즌의 줄거리 해설에 대본, 원음, 자막을 연결합니다.
 - [`$anime-mv`](skills/anime-mv/SKILL.md)는 보유한 음원에 동작과 가사 자막을 맞춥니다.
 
-**[AnimeFlow v0.3.1 스킬 3종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/animeflow-0.3.1-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.3.1)
+**[AnimeFlow v0.4.0 스킬 3종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.4.0)
+
+**v0.4.0 · [색상 스타일 저장 및 재사용](#색상-스타일)**
 
 압축을 푼 뒤 `skills/`에서 필요한 폴더를 통째로 프로젝트의 `.agents/skills/`에 복사하고 새 Codex 세션을 여세요. 업데이트 전에 로컬 변경 사항을 백업하세요.
 
@@ -24,7 +26,7 @@
 
 *완성작 《心动定格》의 서로 다른 세 구간을 나란히 배치했습니다. 소리는 포함하지 않았습니다.*
 
-[같은 장면의 원본, 2배, 4K 영상을 비교하세요. 슬로 모션, 가림 구간의 잔상과 18회 측정 결과도 확인할 수 있습니다.](https://github.com/siyuan-liu31/vcut-studio/tree/v0.5.2/docs/benchmarks/anime-4k)
+[같은 장면의 원본, 2배, 4K 영상을 비교하세요. 슬로 모션, 가림 구간의 잔상과 18회 측정 결과도 확인할 수 있습니다.](https://github.com/siyuan-liu31/vcut-studio/tree/v0.6.0/docs/benchmarks/anime-4k)
 
 ## 검토 과정
 
@@ -46,17 +48,33 @@
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다. 이전 버전 고정을 해제하고 업데이트하려면 `gh skill update jianying-anime-edit --unpin`을 사용하세요. 새로 설치할 때 이 버전으로 고정하려면 `--pin v0.3.1`을 추가하세요.
+모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다. 이전 버전 고정을 해제하고 업데이트하려면 `gh skill update jianying-anime-edit --unpin`을 사용하세요. 새로 설치할 때 이 버전으로 고정하려면 `--pin v0.4.0`을 추가하세요.
 
 ### 수동으로 설치하기
 
-1. [스킬 패키지 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/animeflow-0.3.1-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.3.1/SHA256SUMS)
+1. [스킬 패키지 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/animeflow-0.4.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.4.0/SHA256SUMS)
 2. 스크립트와 참고 문서를 포함한 `skills/jianying-anime-edit` 폴더 전체를 대상 프로젝트의 `.agents/skills/`에 복사합니다.
 3. `.agents/skills/jianying-anime-edit/SKILL.md` 파일이 있는지 확인하고 해당 프로젝트에서 새 Codex 세션을 엽니다.
 
-### 로컬 4K 후반 작업(선택)
+## 색상 스타일
 
-[VCut Studio v0.5.2](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.5.2) · [모델 설치](https://github.com/siyuan-liu31/vcut-studio/blob/v0.5.2/docs/anime.md) · [단계별 명령](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)
+편집 스킬과 별도로 [VCut Studio v0.6.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.6.0)과 FFmpeg를 설치하고 PATH에 vcut을 추가하세요. ref.mp4와 shot.mp4를 레퍼런스 영상과 원본 영상으로 바꾸세요. 기본 모드에는 모델이 필요 없습니다.
+
+```sh
+vcut version
+vcut deps color
+vcut color style save Night --reference ref.mp4 --run
+vcut color style list
+vcut color preview shot.mp4 --style Night --output review.html --run
+```
+
+review.html에서 강도를 비교하고 승인한 설정을 JSON으로 저장하세요. 처음에는 라이브러리가 비어 있습니다. `vcut color style default Night --run`을 실행하면 이후 소스를 생략한 색 보정에 Night가 적용됩니다. 마무리 단계에서는 승인된 JSON을 `--grade`로 지정하세요.
+
+[설치 및 가져오기](https://github.com/siyuan-liu31/vcut-studio/blob/v0.6.0/docs/color.md#本机调色风格库) · [선택적 CLIP 및 YOLOX 모델](https://github.com/siyuan-liu31/vcut-studio/blob/v0.6.0/docs/color.md#安装可选模型)
+
+## 로컬 4K 후반 작업(선택)
+
+[VCut Studio v0.6.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.6.0) · [모델 설치](https://github.com/siyuan-liu31/vcut-studio/blob/v0.6.0/docs/anime.md) · [단계별 명령](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)
 
 VCut을 PATH에 추가한 뒤 기존 모델을 먼저 확인하세요. 스킬 ZIP에는 모델이 없습니다. 마지막 줄은 무음 3D 장면의 처리 계획을 보여 줍니다. 확인 후 `--run`을 추가하세요. 오디오가 있으면 `--mute`를 명시하고 편집에 쓸 원본 오디오를 보관하세요.
 
@@ -66,7 +84,7 @@ vcut deps anime
 vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 ```
 
-2D는 `--style 2d`로 모델 출력 100%를 사용합니다. 3D와 유형 미지정 시 모델 출력 70%에 일반 확대 영상 30%를 섞습니다. 속도 변화가 있으면 `interpolate` 후 편집기에서 프레임을 선택하고 `upscale`을 실행하세요. 두 명령 모두 `--engine anime`를 지정합니다. VCut v0.5.2에서 `vcut help interpolate`에 `--curve`가 표시되면 미리보기 CSV를 같은 원본에 적용해 4K로 출력할 수 있습니다. 결과 영상은 1배속으로 배치하세요.
+2D는 `--style 2d`로 모델 출력 100%를 사용합니다. 3D와 유형 미지정 시 모델 출력 70%에 일반 확대 영상 30%를 섞습니다. 속도 변화가 있으면 `interpolate` 후 편집기에서 프레임을 선택하고 `upscale`을 실행하세요. 두 명령 모두 `--engine anime`를 지정합니다. VCut v0.6.0에서 `vcut help interpolate`에 `--curve`가 표시되면 미리보기 CSV를 같은 원본에 적용해 4K로 출력할 수 있습니다. 결과 영상은 1배속으로 배치하세요.
 
 > $jianying-anime-edit 승인한 장면만 4K로 다듬어 주세요. 기존 타이밍, 오디오, 색보정을 유지하고 비교 영상과 처리 시간을 보여 주세요.
 
