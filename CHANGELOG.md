@@ -1,5 +1,10 @@
 # 更新记录
 
+## 未发布 · Unreleased
+
+- 漫剪指南补充提前切镜、鼓点回弹和跨帧率换算，区分逐镜复刻与固定提前一帧。
+- The editing guides now cover cut timing, rebound speed on drum hits and one-frame leads across frame rates.
+
 ## v0.7.0 · 2026-12-21 · English workflows and measured speed ramps
 
 - All four skills now include English instructions, examples and tool recipes alongside the original Chinese guides. Existing skill names and script paths stay stable.

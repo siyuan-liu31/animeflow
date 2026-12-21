@@ -6,6 +6,7 @@ Start with the [beat and pose](edit.md). Listen once with no picture. Mark phras
 | --- | --- | --- |
 | Eyes meet on a drum | Quick approach and a gentle release | Visible micro-motion after the hit |
 | A single reversible turn | Forward then reverse, easing at the pivot | One direction change and no duplicated pause |
+| A new shot appears just before the drum | [Cut early and rebound on the beat](speed.md#cut-early-and-rebound-on-the-beat). Time the camera push independently of the replay pivot | For a double bounce, isolate the original motion and the added zoom |
 | A pull toward the face | `mirror-in` with a small push at reversal | Peak zoom and slowest action coincide |
 | The scene opens outward | `mirror` or a pull | No unintended second bounce |
 | Short impact | `recoil` or `freeze` | Room for recovery and readable contact |

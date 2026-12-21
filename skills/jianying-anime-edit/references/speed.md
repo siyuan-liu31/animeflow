@@ -12,6 +12,22 @@ These measurements are examples. Choose the visible event first. Keep the soundt
 | Watch one gesture across people | Plan one curve across the group | Match phase, direction and velocity at each cut |
 | Turn and wave | Release between two accents | Replace an empty second beat with a reaction |
 
+## Cut early and rebound on the beat
+
+For forward and reverse edits with a camera bounce, lock the soundtrack. Mark the cut, the drum onset and the fastest part of the rebound separately. The action may reverse later. If the intent is a footfall, touch or expression on the beat, time that event instead.
+
+| Intent | Where to cut | What to check |
+| --- | --- | --- |
+| Match a reference | Map each cut by its timestamp. Use the midpoint of a dissolve or the moment the new subject takes over in a wipe | Preserve variations in lead time. Check which movement lands on the beat before shifting any cuts |
+| Cut one frame early | State the timebase. Use the reference rate when matching the source, or the output rate when specified | Count back from the drum once. Keep the peak push speed on the hit even when moving the cut |
+| No reference and the edit feels late | Compare a cut on the hit with one a frame earlier. Keep the sound, rebound time and amplitude fixed | Play at normal speed. If the outgoing pose gets lost, reduce the lead or adjust the movement within the shot |
+
+**Convert the lead by duration.** One frame at 30 fps lasts about 33.3 ms, or two frames at 60 fps. One output frame at 60 fps lasts about 16.7 ms. For a drum at output frame 300, a one-frame lead at the 30 fps reference rate means cutting at 298 and rebounding at 300. Subtract the lead from each absolute onset time before rounding to the nearest output frame. For variable frame rates, use adjacent timestamps. Keep millisecond offsets even if two events round to the same frame.
+
+**Shape the rebound.** Allow a slight pullback when there is room. Push fastest on the drum, then ease off. Maximum zoom can come later. For a suspended beat, slow both camera and subject while keeping small movements in the eyes or hair. For a harsh stop, smooth the reversal and check for duplicate end frames. Reduce the source range or zoom excursion if the movement feels too broad.
+
+**Verify the export.** Measure the cut lead and rebound error separately. Use frame differences to locate possible cuts, then inspect them. Estimate relative zoom changes between consecutive frames within a shot and assign each change to the later frame. Exclude flashes and occlusion. Compare with the matching frames before the camera move when available. Mark failed tracks as missing. Listen at normal speed and inspect the sequence at half speed in each delivered orientation.
+
 ## Inside a shot
 
 One 60 fps edit used five-frame median speeds at the opening, midpoint and end. Frames are zero-based within each shot.
@@ -48,7 +64,7 @@ Divide the change in source time by the change in output time and assign it to t
 
 1. For a local beat spacing of 500 ms, compare 100 and 200 ms of residual motion. That is 6 and 12 frames at 60 fps or 3 and 6 at 30 fps. Leave room for the next pickup.
 2. Stretch 80 ms of useful source motion over 200 ms for a mean 0.4×. If only 40 ms is useful, try 0.2×. Shorten the slow section if drawings repeat. A source held still cannot supply new motion.
-3. If the event feels late, try advancing it by 50 ms, about three frames at 60 fps. Compare at normal speed. Revert if it feels rushed.
+3. For a late gesture within a shot, keep the soundtrack and cut fixed and try moving the gesture 50 ms earlier, about three frames at 60 fps. Compare at normal speed. Revert if rushed. For an earlier cut, [calculate the lead separately](#cut-early-and-rebound-on-the-beat).
 
 ## Example CSV
 

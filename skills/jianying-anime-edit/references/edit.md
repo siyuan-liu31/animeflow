@@ -12,6 +12,8 @@ Listen for the drum beneath vocals and cymbals. Decide what the audience should 
 
 Count useful poses before allocating beats. A turn and wave may occupy two hits. If an outstretched hand has already landed, use the next beat for a reaction. Trim extra running strides before retiming. For speed and lead-in measurements consult [speed examples](speed.md).
 
+If the cut already works, keep it and the soundtrack fixed. Adjust the source timing for a late gesture or the camera curve for a late rebound. When asked to advance a frame, [identify which event should move](speed.md#cut-early-and-rebound-on-the-beat).
+
 ## Match action across people
 
 Use one imagined movement across all shots. For an eye opening, cut from closed to partly open to fully open, matching lid phase, pupil center, eye spacing, gaze, side, tilt and shot size. Leave some brow and eyelid visible. For a turn, specify the starting back view and final nose direction in screen coordinates. Check rotation against the shoulders. For a reach, align the correct hand, contact point and relative speed. Compare the last and first frames at equal size, then play through. Choose another source when framing would require extreme crops or the gesture would restart.
