@@ -1,35 +1,27 @@
-# AnimeFlow · Anime edits, recaps and music videos
+# AnimeFlow
 
-[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Choose the main timeline. Each skill works independently.
+**Turn your footage into an anime edit, a music video or a narrated story.** Four independent Codex skills help you pick shots, plan the timing and check the result. Start with the song, a reference clip, a script or an announcement.
 
-- [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md) matches reference cuts and motion.
-- [`$anime-recap`](skills/anime-recap/SKILL.md) maps narration and dialogue to scenes, from trailers to multi-season recaps.
-- [`$anime-news-daily`](skills/anime-news-daily/SKILL.md) checks official anime announcements and prepares a daily script, captions, and a video handoff.
-- [`$anime-mv`](skills/anime-mv/SKILL.md) syncs footage and lyric cues to an existing recording.
+**[Download all four skills · v0.7.0](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)** · [Install](#installation) · [Try an edit](#examples) · [Timing reference](skills/jianying-anime-edit/references/speed.md) · [Release and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.7.0)
 
-**[Download AnimeFlow v0.6.0 · All four skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.6.0/animeflow-0.6.0-skills.zip)** · [Release notes and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.6.0)
+![Three silent excerpts from a finished edit, playing side by side](docs/showcase/showcase.webp)
 
-**v0.6.0 · From intent to motion.** Compare a held gaze with a moving cut, map a reference shot to your footage and verify native frames before interpolation. [Editing guide](skills/jianying-anime-edit/references/edit.md) · [Effects](skills/jianying-anime-edit/references/effects.md)
+## Pick a starting point
 
-**[Save and reuse a local color style](#local-color-styles)**
-
-Extract the ZIP and copy the complete folders you want from `skills/` into your project’s `.agents/skills/`. Back up local edits before updating. Start a new Codex session.
-
-Keep `shared/` and `skills/` together for [timeline and caption checks](docs/llm-wiki.md). Extracting embedded text subtitles requires `ffmpeg`.
+| Skill | Try asking |
+| --- | --- |
+| [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.md) | Make the turn rush into the drum hit, then linger on the eyes. Continue the movement across two characters. |
+| [`$anime-mv`](skills/anime-mv/SKILL.md) | Put the first reach on the pickup and the hand contact on the stressed syllable. Keep the full audio tail. |
+| [`$anime-recap`](skills/anime-recap/SKILL.md) | Explain the choice using only the first three episodes. Leave room for the original dialogue. |
+| [`$anime-news-daily`](skills/anime-news-daily/SKILL.md) | Check release dates against official sources. Give me a brief with links and a trailer shot list. |
 
 ## Reference edit example
 
-**Cut your own footage to the rhythm of a reference video.** Compare the timing and action in an ungraded rough cut.
+In a window-side turn, playback speed peaked **four frames before** the drum hit. The head moved farthest **on** the beat. In a hug, both peaks coincided. Use these [seven measured gestures and a sample CSV](skills/jianying-anime-edit/references/speed.md) to choose a curve for your own footage.
 
-[Install](#installation) · [Try an 8-second edit](#examples) · [Review workflow](#review-workflow) · [Tool options in Chinese](skills/jianying-anime-edit/references/tools.md) · [Changelog in Chinese](CHANGELOG.md)
-
-![Three excerpts from the finished edit playing side by side without sound](docs/showcase/showcase.webp)
-
-*Three excerpts from the finished edit 《心动定格》, shown side by side without audio.*
-
-[Compare the same shot at source resolution, 2× and 4K. The report includes slow motion, occlusion artifacts and 18 timings.](https://github.com/siyuan-liu31/vcut-studio/tree/v0.7.0/docs/benchmarks/anime-4k)
+[Editing guide](skills/jianying-anime-edit/references/edit.md) · [Effects by intent](skills/jianying-anime-edit/references/effects.md) · [Tool recipes](skills/jianying-anime-edit/references/tools.md) · [Source, 2× and 4K comparison](https://github.com/siyuan-liu31/vcut-studio/tree/v0.7.1/docs/benchmarks/anime-4k)
 
 ## Review workflow
 
@@ -39,7 +31,7 @@ Keep `shared/` and `skills/` together for [timeline and caption checks](docs/llm
 
 ## Installation
 
-Install only the skills you need. The instructions are in Chinese. Shot planning works without models. Install Jianying separately for editor workflows.
+Install only the skills you need. Each skill includes English instructions and detailed Chinese guides. Ask in your preferred language. Keep one installed copy per skill. Shot planning works without models. Install Jianying separately for editor workflows.
 
 ### Install with GitHub CLI
 
@@ -51,17 +43,17 @@ This installs all skills available in the repository source. For one skill, repl
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin this version, append `--pin v0.6.0`.
+To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin this version, append `--pin v0.7.0`.
 
 ### Install manually
 
-1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.6.0/animeflow-0.6.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.6.0/SHA256SUMS)
+1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/SHA256SUMS)
 2. Copy the entire skill folder from the ZIP or repository source into your project's `.agents/skills/` directory. Use `skills/anime-news-daily` for daily anime news. Keep the scripts and reference files together.
 3. Check that `.agents/skills/jianying-anime-edit/SKILL.md` exists, then start a new Codex session in that project.
 
 ## Local color styles
 
-Install the editing skill, [VCut Studio v0.7.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.7.0) and FFmpeg separately. Put vcut on PATH. Replace ref.mp4 with your reference and shot.mp4 with clean footage. Color matching works without models.
+Install the editing skill, [VCut Studio v0.7.1](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.7.1) and FFmpeg separately. Put vcut on PATH. Replace ref.mp4 with your reference and shot.mp4 with clean footage. Color matching works without models.
 
 ```sh
 vcut version
@@ -73,11 +65,11 @@ vcut color preview shot.mp4 --style Night --output review.html --run
 
 Open review.html, compare strengths and save the approved JSON. The library starts empty. Run `vcut color style default Night --run` to use Night for subsequent grading commands without an explicit source. Use the approved JSON with `--grade` during refinement.
 
-[Setup and importing styles](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.0/docs/color.md#本机调色风格库) · [Optional CLIP and YOLOX models](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.0/docs/color.md#安装可选模型)
+[Setup and importing styles](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.1/docs/color.en.md#local-styles) · [Optional CLIP and YOLOX models](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.1/docs/color.en.md#optional-vision-models)
 
 ## Optional local 4K refinement
 
-[VCut Studio v0.7.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.7.0) · [Model setup](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.0/docs/anime.md) · [Step-by-step commands](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)
+[VCut Studio v0.7.1](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.7.1) · [Model setup](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.1/docs/anime.en.md) · [Step-by-step commands](skills/jianying-anime-edit/references/tools.md#native-frames-and-finishing)
 
 Add VCut to PATH. Check existing models first. The ZIP includes the skills only. The last line previews a silent 3D shot. Append `--run` after review. Audio inputs require explicit `--mute`. Preserve the original audio for editing.
 
@@ -87,7 +79,7 @@ vcut deps anime
 vcut enhance input.mp4 output.mp4 --engine anime --style 3d
 ```
 
-Use `--style 2d` for 100% model output. 3D and unspecified styles default to 70% model output and 30% conventional resizing. For speed ramps, use `interpolate`, select frames in your editor, then run `upscale`. Pass `--engine anime` to both commands. With VCut v0.7.0, check `vcut help interpolate` for `--curve`. You can reuse the preview CSV to render the same source at 4K. Place the rendered shot at 1× speed.
+Use `--style 2d` for 100% model output. 3D and unspecified styles default to 70% model output and 30% conventional resizing. For speed ramps, preview with `interpolate --draft` and reuse the approved mapping on matching native frames with `enhance`. Pass `--engine anime` to both commands. With VCut v0.7.1, check `vcut help interpolate` for `--curve`. You can reuse the preview CSV to render the same source at 4K. Place the rendered shot at 1× speed.
 
 > $jianying-anime-edit After approval, refine the selected shots to 4K. Keep the original timing, audio and grade. Show me the comparison and render times.
 
@@ -109,8 +101,9 @@ To revise part of an existing edit, specify what you want to keep from each vers
 | Find footage | [inventory.py](skills/jianying-anime-edit/scripts/inventory.py) reads folders or CSV, TSV, JSON, and JSONL inventories with custom column mappings. It searches paths and existing tags. Check the footage to confirm characters and actions. |
 | Validate the timeline | [timeline.py](skills/jianying-anime-edit/scripts/timeline.py) turns approved frame numbers into a cut list. It can check compatible Jianying draft ZIPs and constant-frame-rate videos. |
 | Create a Jianying draft | Use VCut for Jianying projects by default. This repository includes no editor, rendering engine, or footage library. |
-The scripts use Python 3.10+. Native-frame checks need FFmpeg and ffprobe. Motion transfer requires VCut v0.7.0 and its anime Python environment.
-Both scripts use the Python 3.10+ standard library. Media probing and output timestamp checks also require `ffprobe`. The offline tests need no footage.
+
+The scripts use Python 3.10+. Native-frame checks need FFmpeg and ffprobe. Motion transfer requires VCut v0.7.1 and its anime Python environment.
+Keep `shared/` and `skills/` together in a full checkout for the optional repository-level caption checks. The offline tests use synthetic fixtures.
 
 ## Tests and feedback
 

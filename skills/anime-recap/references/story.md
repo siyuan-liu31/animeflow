@@ -1,28 +1,16 @@
-# 体裁与原声
+# Write a story the footage can support
 
-| 任务 | 观众需要先看见什么 | 中段怎样推进 | 收口核对 |
-| --- | --- | --- | --- |
-| 喜剧新番 | 身份与眼前处境冲突的一个动作 | 让角色自己报身份，马上给出身份带来的新麻烦 | 笑点兑现后回到开场的物件或差事 |
-| 关系向预告 | 同一人在两个场合的反差 | 记清谁认出了谁。揭晓后转向知情者为什么不说 | 留一个能在下次见面时被回答的问题 |
-| 游戏改编 | 角色关系和此刻必须做的选择 | 用一次受益、一次代价解释能力，再交代对手的目的 | 分开原作路线、动画已展示内容和个人期待 |
-| 多季回顾 | 主角最初要保住的东西 | 分章写目标、阻力和选择。新一季用同一人物的不同反应接上前因 | 回答最初目标发生了什么变化，另标官方预告起点 |
-| 人物与盘点 | 一个能从行为验证的判断 | 各角色在类似局面做了什么，哪处反例迫使判断改变 | 以最说明问题的选择或原声结束 |
+Make a private ledger with episode, edition, in/out, speaker, visible evidence, exact claim and confidence. Match subtitles to the actual dub. Treat recaps, title cards, alternate openings, movies, manga and promotional footage as separate editions. If a source is missing, leave the claim pending. Keep spoilers within the agreed boundary.
 
-## 支线取舍
+## Example • a character decision
 
-把支线暂时拿掉，试着直接念前后两句。若主线仍然成立，通常只需一个交代去向的镜头。删掉后让人不明白谁救了谁、为何值得冒险，或结尾为何道谢，就补回能回答问题的最短一段。
+A station clock changes. A traveler folds a ticket and steps back. The train leaves.
 
-- 分头行动时，先给共同目标和分开的原因。转场时第一次用名字点人，避免连续几个「他」换了指代。多场战斗可以不等长。
-- 规则决定选择时，先说输掉的条件。比如全队只剩一件信物，守住就还有机会。先让观众看见它，再给对手逼交、守护者拒绝的原声，最后回到队友赶到的结果。
-- 战斗中只展开一次有效的变化。第一次攻击为什么落空，第二次改了什么，用哪一个画面能看出奏效。对手先透露的条件和随后施放的攻击要分开核对。
-- 接回主角前，确认同伴做的事是否已经被主角知道。可以让观众先知道危险已解除，别让角色提前表示感谢。回忆用一句话点出旧事，回到现场时给一个当下的动作。
+- Open on a question a new viewer can answer by the end. Why did the traveler stay?
+- Establish what leaving would cost. Show the ticket and the platform before naming a destination.
+- Let a verified line from the scene supply the reason. If it has no such line, describe the visible choice and mark the motive as an interpretation.
+- Return to the empty platform. Cut repeated explanations. Read the script aloud, mark breaths and leave silence for the departure sound.
 
-## 试读与对镜
+For a season recap, organize turning points by consequence. Introduce a name with its relationship and reuse one spelling. For a preview, separate advertised events from inference. For a comparison, give each work comparable evidence. Keep production notes, pronunciation notes and source citations outside the spoken text.
 
-例如角色要隐瞒身份。若原声会说出请求，旁白在对视时停住。原声过后给听者动作，接着说明第二天两人为什么还会碰面。检查一遍静音画面，观众应能辨认刚才是谁认出了谁。再单听声音，检查「她」「他」能否唯一指向角色。
-
-第一人称只说角色当时能知道的事。情绪词紧接证据。人物的动机是推断时保留个人判断语气。用一段连续动作解释复杂因果，旁白不逐帧报动作。演员履历可交给资料卡，口播只保留会改变观众期待的关联。
-
-长篇在第一次介绍人物时留下后续可以对照的动作。每章试听前后两句，检查身份是否提前揭晓、倒叙是否有回到现在的线索。只有删除会破坏判断或后续兑现的支线才需要细讲。章节起点取自最终时间线。原声结尾时把评价移到原声前，片尾不再加第二次总结。
-
-对标时记录来源、样本状态、时间点和具体做法。将可观察的内容结构与没有数据证明的留存效果分开。核对主创、原声翻译和关键金额时回原始出处，自动转录只作定位。
+Use [delivery](delivery.md) to connect the approved script to real dialogue timing.

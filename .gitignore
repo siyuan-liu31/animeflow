@@ -61,3 +61,8 @@
 !/skills/jianying-anime-edit/scripts/effect_log.py
 !/skills/jianying-anime-edit/references/effects.md
 !/tests/test_effect_log.py
+
+!/README.zh-CN.md
+!/skills/jianying-anime-edit/references/speed.md
+!/skills/*/SKILL.zh-CN.md
+!/skills/*/references/*.zh-CN.md

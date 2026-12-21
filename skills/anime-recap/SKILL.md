@@ -1,34 +1,16 @@
 ---
 name: anime-recap
-description: 用现有动画、漫画、游戏素材做动漫剧情解说、人物分析、新番预告、跨作品盘点和多季回顾。适用于核实剧情、撰写口播、设计原声接话、配分镜、字幕迁移和剪映返修。以参考片切点为主的漫剪用 jianying-anime-edit，按现有歌曲叙事的 MV 用 anime-mv。
+description: Create anime, comic or game recaps, character essays, previews and multi-season summaries from existing material. Use for plot verification, narrative scripts, dialogue handoffs, retiming captions and editor revisions.
 ---
 
-# AnimeFlow · 动漫解说
+# AnimeFlow · Recaps
 
-先确认这次交付的阶段。只问选题就给切入点和依据。要文稿就交能从头读到尾的版本。剪辑按用户指定的工程、素材和已有音轨进行。没有旁白时交预排字幕和估时，只有明确要求朗读时才制作新配音。
+Respond in the user’s language. Use this guide in any language. For extra detail in Chinese, consult only the relevant section of `SKILL.zh-CN.md` or the matching .zh-CN.md reference.
 
-## 找对版本
+Match the requested stage. For ideas give angles with evidence. For a script deliver continuous speakable copy. For an edit identify the project and supplied audio. Estimate timing until the recording exists. Generate speech only when requested and authorized.
 
-- 续剪先查作品档案、返修记录和实际目录。目录缺项时按别名、片名和工程名查找。区分初稿、返修、审看和发布版。用时长、开场第一句、返修过的关键台词和尾镜交叉核对。手动加速或裁切过的版本重新定位。
-- 读本地项目约定、明确采纳的偏好和当前文稿。本机若有兼容入口 anime-video-production，续做旧稿时只读对应的个人参考页，避免递归切换。专用工作台管理的选题沿用其提案和审核流程。将音色、角色样本、私有画布和素材路径留在当地。一次调整不自动推广到其他作品。
-- 分清事实、改编差异、个人解读和推测。原片按集数与入出点、漫画按话与分格、游戏按版本和路线记录。预告只证明已公开的内容。涉及播期、主创或新情报时核实官方资料、日期及时区。缺证据的内容暂不写成定论。
-
-## 写出能剪的稿子
-
-按[体裁与原声](references/story.md)选结构。先还原人物知道什么、做了什么、改变了谁的处境，再安排揭晓顺序。开场画面要能看懂第一句话。转场用动作和后果，把章节编号、资料页和技术说明留给制作表。
-
-每段记录成片入出点、旁白、原声及译文、画面来源与入出点、留声方式。先读前一句旁白，再听原声，最后读下一句。删掉提前说出答案和逐字解释原声的部分。换镜看反应、动作结果和视线。复用开场悬念要让正文增加信息。返修时把改动写回整稿，同步更新镜头和字幕表。
-
-## 从第一次看的人出发
-
-转到同伴身上，先说清楚主角此刻遇到了什么麻烦。同伴的戏保留改变局面的那个选择，切回来时交代主角因此得到了什么。按[支线取舍和试读](references/story.md)检查每次换人。用户希望略讲时，删去不影响结果的招式和人名。
-
-成片从转场前一句看到下一段开头，核对谁知道内情、谁动了手、结果落在谁身上。没有对应画面时先找同场的动作和反应，再考虑改写。把实际看过的区间和自动检测结果分别记下来。
-
-## 落到时间线
-
-制作字幕前先查用户已确认的样式。用户指定了配套的本地样式指南时，只参考与本次字幕有关的设置。未提供时按本模块的交付说明执行。按[字幕复用与顶部安全区](references/delivery.md#字幕复用与顶部安全区)分别处理底部字幕与顶部标注。用最终画幅复核每一条顶部文字，移动标注后核对底部字幕位置。
-
-按[字幕与交付](references/delivery.md)处理。保留旧版本。剪辑默认用 VCut。按本机 vcut Skill 和命令帮助操作，用 `vcut project list --query 名称` 核实剪映工程类型和唯一 ID。创作提交前按 `vcut notice` 告知并核对素材发送、任务与费用授权。出错不重复提交或自动改用 cutcli。同一作品的新版默认在原工程追加一条命名时间线，保留全部旧版。按[同工程追加版本](references/delivery.md#同工程追加版本)选择原生操作或已获授权的本地追加方式。不要覆盖现有时间线、改写加密内容或创建同名首页草稿。对音频和字幕分别检查片头、最短一句原声、章节交界和片尾。报告实际验证过的状态。
-
-混合任务中由信息和对白决定主时间线。需要按音乐呈现的独立段落交给 anime-mv，参考片动作段交给 jianying-anime-edit，传递区间、锁定声音和必须看见的动作。只有一项技能时照上述约束处理本段。独立安装可直接使用本目录的脚本和参考页。
+1. Resolve the exact cut, language, dub, episode order, aliases and spoiler limit. Check earlier work and actual directories. Compare footage, audio and subtitles before attributing speech. Distinguish adaptation differences and missing scenes. Keep a source ledger. See [story](references/story.md).
+2. Choose a question or decision the audience can follow without context. Introduce necessary relationships through action. Build cause, choice and consequence. Write in the requested language and voice. Avoid unsupported motives. Keep names consistent, verify pronunciations and mark uncertainty outside the spoken copy.
+3. Reserve original dialogue where a character can answer the narration. Record episode, timecode, speaker, cue and transition. Leave space around the line. Avoid narrating it twice. Test a read-through for duration and clarity. Align visuals and pauses to the actual recording.
+4. Read [delivery and subtitles](references/delivery.md) for source mapping, caption migration, editable tracks and validation. Use approved assets and preserve previous versions. Keep dialogue, narration, music and sound effects independently adjustable. Check subtitle coverage for both speech sources, including after edits.
+5. Confirm project and timeline identity before writing. Keep transfers, costs and exports within authorization. Review the complete mix at normal speed and inspect edits frame by frame. Check opening, ending, missing media, duplicated captions and audio drift. Deliver the requested script, plan or verified file with sources and remaining limitations.

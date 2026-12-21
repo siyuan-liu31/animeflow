@@ -1,4 +1,4 @@
 interface:
-  display_name: "AnimeFlow · 漫剪"
-  short_description: "按参考或音乐设计漫剪特效，变速回放、跨人物动作接剪与 4K 精修"
-  default_prompt: "用 $jianying-anime-edit 根据我的素材和参考片或音轨，结合情绪、动作和节奏设计变速与转场。保留旧稿，先交原色粗剪和原速对照。通过后回到原片按需补帧、超分，复核动作和卡点，交付剪映草稿。"
+  display_name: "AnimeFlow · Beat editing"
+  short_description: "Plan beat cuts, match action and refine approved shots in 4K"
+  default_prompt: "Use $jianying-anime-edit to cut my footage to the track. Match the action across cuts and show an ungraded rough cut before finishing."

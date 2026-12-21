@@ -1,4 +1,4 @@
 interface:
-  display_name: "AnimeFlow · 动漫 MV"
-  short_description: "用已有歌曲和画面制作叙事 MV，按实唱校歌词、动作落点和镜头衔接"
-  default_prompt: "用 $anime-mv 按我提供的音轨和画面安排叙事与镜头，标出要保留的动作和切点。"
+  display_name: "AnimeFlow · Music videos"
+  short_description: "Cut a narrative video to an existing recording and lyric cues"
+  default_prompt: "Use $anime-mv to map my recording to a visual story and mark the gestures and cuts."

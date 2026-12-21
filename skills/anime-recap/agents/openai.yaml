@@ -1,4 +1,4 @@
 interface:
-  display_name: "AnimeFlow · 动漫解说"
-  short_description: "核实剧情、撰写人物解说和多季回顾，用原声、分镜和字幕完成剪辑"
-  default_prompt: "用 $anime-recap 核对现有素材，写出能直接试读的完整稿，标明原声留位和对应镜头。"
+  display_name: "AnimeFlow · Recaps"
+  short_description: "Verify the story and map narration to dialogue and captions"
+  default_prompt: "Use $anime-recap to verify the plot and write a read-aloud script with shot and dialogue cues."

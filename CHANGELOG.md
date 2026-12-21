@@ -1,5 +1,11 @@
 # 更新记录
 
+## v0.7.0 · 2026-12-21 · English workflows and measured speed ramps
+
+- All four skills now include English instructions, examples and tool recipes alongside the original Chinese guides. Existing skill names and script paths stay stable.
+- Added a bilingual timing reference with measured gestures, action matching and a reusable CSV. Try the companion VCut Studio v0.7.1 for pose locking and beat-aligned motion.
+- 四套 Skill 保留中文详版，新增英语入口、变速参数与跨人物动作案例，继续以原色粗剪确认后再精修。
+
 ## v0.6.0 · 2026-12-20 · 漫剪创意与动效
 
 - 根据情绪和动作设计多种剪法，加入变速、回卷、跨角色接剪和分层排查。单片参数只用于案例参考。
@@ -23,7 +29,7 @@
 ## v0.3.0 · 2026-12-20
 
 - 漫剪精修改用 VCut Studio v0.5.0 的本地动漫引擎。先在源尺寸用 RIFE 4.26 补帧，按需要选帧，再用 AnimeVideo V3 输出 4K。2D 默认混合 100%，3D 或未指定风格默认 70%。
-- 补充[模型复用、直出和分步处理](skills/jianying-anime-edit/references/tools.md#用-vcut-精修到-4k)，说明静音输出、音轨回填、有效尺寸和快速遮挡检查。
+- 补充[模型复用、直出和分步处理](skills/jianying-anime-edit/references/tools.zh-CN.md#用-vcut-精修到-4k)，说明静音输出、音轨回填、有效尺寸和快速遮挡检查。
 - 同步中、英、日、韩四种 README 的安装、升级和使用示例。三个 Skill 仍可独立安装。解说和 MV 的调用方式不变。VCut、模型与推理环境另行安装。
 
 ## v0.2.0 · 2026-12-20

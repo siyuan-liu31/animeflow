@@ -1,4 +1,4 @@
 interface:
-  display_name: "动漫资讯日报"
-  short_description: "查证动漫资讯，编排口播和官方画面，按日期完成成片与交付"
-  default_prompt: "用 $anime-news-daily 查证最新动漫资讯，整理官方来源，并给我一版日报口播和原声分镜。"
+  display_name: "AnimeFlow · Daily anime news"
+  short_description: "Verify announcements and prepare a sourced video bulletin"
+  default_prompt: "Use $anime-news-daily to verify recent announcements and draft a sourced bulletin with trailer cues."

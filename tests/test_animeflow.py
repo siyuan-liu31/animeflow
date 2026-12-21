@@ -90,7 +90,49 @@ class Workflow(unittest.TestCase):
                 self.assertTrue(destination.is_relative_to(install), target)
                 self.assertTrue(destination.is_file(), target)
                 references.add(destination.relative_to(install).as_posix())
-        self.assertEqual(references, {"references/editorial.md", "references/delivery.md"})
+        self.assertEqual(references, {f"references/{doc}{lang}.md"
+                                     for doc in ("editorial", "delivery")
+                                     for lang in ("", ".zh-CN")})
+
+    def test_bilingual_skill_installations(self):
+        for skill in (ROOT / "skills").iterdir():
+            if not skill.is_dir():
+                continue
+            with self.subTest(skill=skill.name):
+                entry = skill / "SKILL.md"
+                self.assertIn("name: " + skill.name, entry.read_text(encoding="utf-8"))
+                self.assertEqual(list(skill.rglob("SKILL.md")), [entry])
+                for path in (entry, *(skill / "references").glob("*.md")):
+                    if ".zh-CN." in path.name:
+                        continue
+                    for doc in (path, path.with_suffix(".zh-CN.md")):
+                        text = doc.read_text(encoding="utf-8")
+                        self.assertTrue(text.strip())
+                        for link in re.findall(r"\]\(([^)]+)\)", text):
+                            local = link.partition("#")[0]
+                            if not local or "://" in local:
+                                continue
+                            target = (doc.parent / local).resolve()
+                            self.assertTrue(target.is_relative_to(skill.resolve()), link)
+                            self.assertTrue(target.is_file(), link)
+
+    def test_localized_examples_agree(self):
+        def example(name, language, fence):
+            doc = ROOT / "skills" / (name + language + ".md")
+            return doc.read_text(encoding="utf-8").split("```" + fence + "\n", 1)[1].split("```", 1)[0]
+
+        versions = []
+        for lang in ("", ".zh-CN"):
+            marker = example("anime-mv/references/markers", lang, "json")
+            self.write("example.json", marker)
+            output = "example" + lang + ".json.out"
+            self.invoke(MARKERS, "example.json", output)
+            cuts = json.loads((self.work / output).read_text())["cuts"]
+            self.assertEqual(cuts, [0, 18, 51, 63])
+            csv = example("jianying-anime-edit/references/speed", lang, "csv")
+            self.assertIn("10,44.236218", csv.splitlines())
+            versions.append(csv)
+        self.assertEqual(*versions)
 
     def test_release_filters(self):
         release = runpy.run_path(str(ROOT/"tools/check_release.py"))

@@ -1,23 +1,16 @@
 ---
 name: anime-mv
-description: 将用户提供的现有音轨与动画、漫画或自有视频剪成叙事 MV，按实唱校歌词和镜头、匹配动作落点、处理连续性、闪帧及局部返修。按参考视频复刻运镜节奏时选 jianying-anime-edit，旁白主导的剧情解说选 anime-recap。
+description: Make a narrative music video using an existing recording and supplied animation, comics or footage. Use for sung lyric timing, visual continuity, flash frames and local revisions.
 ---
 
-# AnimeFlow · 动漫 MV
+# AnimeFlow · Music videos
 
-先区分拆解、分镜、试剪、整片和局部修复。只做分析时保留原件。若有旧版 anime-video-production 的本地项目笔记，先核对用户认可的节奏与返修范围。确认指定的音轨版本、画面范围、画幅、已通过版本和交付方式。音频缺失时先给无时码的叙事与选镜方案，精确同步等待对应音轨。保留静音要求。未指定的合成、上传和发布不能从剪辑需求推断。
+Respond in the user’s language. Use this guide in any language. For extra detail in Chinese, consult only the relevant section of `SKILL.zh-CN.md` or the matching .zh-CN.md reference.
 
-## 音轨驱动的视觉动效
+Keep the supplied recording as the master. Verify the exact mix, time origin, duration, frame rate, aspect ratio and requested deliverable. Preserve pauses, pickups, breaths and the tail. For reference-driven editing use jianying-anime-edit. For spoken narration use anime-recap.
 
-需要按已有音乐选特效时先查 `vcut help fx` 或本机独立开发版 `vcut-fx help fx`。有此能力时用 fx list 查适用与禁用条件，fx plan 分析实际音轨，结合故事、动作相位和镜头质量选择。起音不直接当切点。已装 jianying-anime-edit 时按其 references/effects.md 复用特效池与本机复盘，保留提案和试剪结果。单独安装时可手工标记转身、视线或触碰落点，区分同人变速、换人续动作和镜头回拉。对白或有效姿态不足时优先留白。
-
-## 先定动作，再定切点
-
-**鼓点先快后悬停。** 节奏型漫剪踩主鼓点时，默认让同一动作在拍前起势，拍点附近最快，拍后迅速缓出，停留在看得清的关键姿态。人物动作和推拉、旋转一起收速，保留眼神、发丝、衣摆或背景的微动。悬停期不硬冻帧，不让相机继续匀速冲，也不在尾部自动加速。下一次起势跟随下一拍。原速听拍，再慢放核对动作峰与低速段。
-
-1. 用实际音轨复核起唱、尾音、换段、口白、间奏和停顿。歌词的开始、镜头切换和动作落点分开记。对白版、现场版和加速版须重新定位。曲名和平均 BPM 不能确定切点。
-2. 用一条可见行动串起起因、阻碍、反应和结果。在每个段落记下时间范围、情绪变化、需要看清的动作、景别、方向、原片位置及备选。重复段落换一个能改变理解的视角。长动作允许跨拍，落拍可以是同镜内的接触、转身或停步。
-3. 按[镜头与返修](references/continuity.md)检查前后动作。明确按参考片接剪时用 jianying-anime-edit 对应流程。需要对白叙事时，先标定保留的原声区间，避免和关键唱句争抢。未要求改动音轨时维持原音与同步。
-4. 将已确认的画面边界按[切点表](references/markers.md)转为帧号。把每镜的源片时间、成片帧区间和变速曲线一起留存。歌词按实唱校对，单独保存字幕，检查亮暗背景、短句和片尾。仅按用户提供的版本处理。
-5. 剪辑默认用 VCut。按本机 vcut Skill 和命令帮助操作，用 `vcut project list --query 名称` 核实剪映工程类型和唯一 ID。创作提交前按 `vcut notice` 告知并核对素材发送、任务与费用授权。出错不重复提交或自动改用 cutcli。优先在原工程另存时间线，保留可编辑画面、文字与音轨。工具不能读取时保留原工程，明确预合成部分与待核项。核对实际导出帧率、时长、音画起点、素材可访问性和最后一个动作。返修交代版本、变化区间、验证方式和剩余差异。
-6. 镜头精修须先通过原色粗剪。粗剪代理只用于预览。精修按素材编号和源入出点重新读取原始镜头，保留原文件和原声。逐镜核对原片、无损选段和调色输出的实际尺寸、帧序与选段范围，记录源尺寸和补帧输入尺寸。原片缺失、来源不明或尺寸不符时停下查明原因，禁止用代理、回放录屏或粗剪导出片代替，也禁止先降分辨率再放大。原片本身低清时保留它的实际尺寸。调色后在原尺寸按动作抽帧去重，用 RIFE 4.26 逐镜补帧，再用 AnimeVideo V3 超分至目标 4K。已达目标的镜头跳过超分。恢复运镜、转场和字幕，复核卡点。原声音轨单独保留，按已确认的音频方案回填。
+1. Listen through before cutting. Mark actual vocal entries, stresses, instrumental changes and silence separately. Verify repeated lines against the recording. Keep uncertainties explicit. Ask for missing source material if the requested sync depends on it.
+2. Give each phrase an emotional change, subject and visible result. Pair the gesture with the important syllable or percussion hit. Allow lead-in and follow-through. A reaction can span a bar. Avoid automatic cuts on every word. Preserve screen direction and distinguish memory from present action.
+3. Check [continuity](references/continuity.md) at each join. Compare the shot at original speed, with the time map, then with camera movement. Keep readable poses and intentional rests. Inspect single-frame flashes and repeated drawings. Use the supplied assets and authorized tools only.
+4. Convert only confirmed picture boundaries with [markers](references/markers.md). Keep the exact lyric timestamps and the master audio independent of the rounded frame plan. Provide a cue sheet, source in/out, visible action and proposed cuts before expensive processing.
+5. Review the rough cut at playback speed. After approval refine from original clips. Keep lyric text editable where possible, check font coverage, line breaks and safe margins, and avoid a second caption layer. Verify the final file against the master from opening pickup to last audible decay. For fixes preserve surrounding cuts, previous versions and approved audio. State whether you delivered a plan, a draft or a verified export.

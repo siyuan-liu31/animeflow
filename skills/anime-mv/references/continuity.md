@@ -1,13 +1,11 @@
-# 镜头与返修
+# Keeping a gesture readable
 
-## 动作连续性
+Compare the outgoing and incoming frames side by side. Check screen side, movement, gaze, prop hand, planted foot, background entrance and light. Continue an outstretched hand at contact or reaction. Establish a new axis with an in-shot turn or a wide shot.
 
-把相邻两镜的末帧和首帧并排看，再连放。比较主体在画面的哪一侧、移动方向、视线、手里道具、支撑脚、背景入口和光线。上一镜已经伸出的手，下一镜从接触或反应继续。需要跨轴时让人物在镜内转向或先给环境全景。
+**Example** • A hand reaches on the pickup. Let the fingertips meet on the stressed syllable. Hold the listener's reaction over the vowel. If the same face jumps in scale, postpone the push until the expression changes. Show a prop being picked up before it appears in the other hand.
 
-同角度的正脸连续硬切成放大的正脸，容易产生跳动。可以留住表情，等动作发生后再小幅推进，也可以换成被注视者的反应。离场时留全景交代方向和脚下空间。道具突然出现时回原素材找拿取动作，再决定是否需要补镜。
+## Revisions
 
-## 返修顺序
-
-- 从认可版完整播放问题附近。根据导出帧率定位可疑切口，逐帧看切口两侧，再与原片和变速表对照。区分素材自带黑场、转场、误留一帧、速度曲线回跳和裁幅变化。修一帧时先考虑相邻干净动作帧，保持锁定段长度。
-- 确认改的是哪个版本。锁定前后未改段的起止、已通过的镜头、歌词与声音。保留未叠字和未调色的画面，避免反复套滤镜。需要生成时按当前项目授权、模型、计费和分辨率约定逐项执行。使用视频作为模型输入须单独获准。
-- 先实时复看动作，再逐帧检查接缝。复验片头、首句、重复段落和尾音。要求保留原音时比较音频流或解码后的样本与起点。文件封装和编码变化要单独说明。复盘记录能复现的现象与适用条件，单片的推近幅度和帧率只留在作品里。
+1. Play the approved cut with context. Step through both sides of the join at the export frame rate. Compare the raw frames and time map. Separate a source blackout from a stray frame, reversal, transition or aspect change.
+2. Lock the surrounding cuts, words and sound. For a one-frame flaw try a clean adjacent pose while preserving the section length. Keep an ungraded copy without text. New generation follows the project's model, cost and resolution permissions. Video as model input needs explicit authorization.
+3. Review at speed, then frame by frame. Check the first phrase, repeated passages and last decay. For unchanged sound compare start offsets and decoded samples or stream hashes as appropriate. Report remuxing or re-encoding separately.

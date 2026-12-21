@@ -1,45 +1,9 @@
-# 视频制作与交付
+# Produce and check a dated edition
 
-## 先明确本期配置
+1. Keep a dated folder and identify the last completed stage. Record cutoff, sources, corrections, script version, trailer rights, in/out points and intended platform. Check the existing project, timeline and tasks before generating anything.
+2. Use only approved footage, audio, voice and services. Keep downloads, scheduling, external transfers, fees and upload permissions separate. Retain a text package if production is blocked.
+3. Record the narration or use the supplied recording. Time a sentence to each visible fact. Let narration end before a trailer line. Keep original dialogue, voice, music, effects, captions and title tracks editable. Check intelligibility at normal playback.
+4. Time bottom captions against the final mix. Include trailer dialogue. Check the chosen preset, longest upper title, outlines, safe margins, font fallback, region labels and date changes. Keep title and caption styling independent. Inspect first frame, every handoff, end card and audio tail.
+5. Verify project name, type, ID, active timeline, export resolution, frame rate, bitrate, duration and sound. Open the actual file and compare against the approved cut. Preserve prior versions. For an authorized upload reuse the specified project and dated canvas. Read back the destination, parent and final node before reporting success.
 
-确认报道日期、时区、目标语言、交付范围和用户提供的素材。沿用用户已确认的工作目录、剪辑工程、配音来源、字幕预设、画幅和发布目标。将私有的目录、工程与画布标识、账号信息留在现场。需要调度时由用户指定频率和时区，安装 skill 本身不会开启调度。
-
-有正式出口要求时记录分辨率、帧率、码率档位和片长。例如一套可选规格是保音高 1.2× 旁白、3840 × 2160、60 fps、高码率 MP4、成片超过 60 秒。以本次约定的规格验收。
-
-## 工具按需使用
-
-- **配音。** 已有录音按实际句界使用。已授权使用在线配音时，用该服务的官方入口，先核对模型、音色与费用。只用用户有权提供并明确许可用于参考的音频。外部服务不可用时，可交口播稿、原声留位和字幕计划。
-- **剪辑。** 可用现有编辑器制作。采用剪映与 VCut 时，核实已安装版本和实际命令能力，再核对当前项目与活动时间线。已有同日期时间线时先核对版本，缺少时才新增。项目或时间线匹配不唯一时，先核对目标再写入。分轨保留旁白、PV 原声、配乐、字幕和片名。优先使用编辑器或连接器的受支持操作；离线检查只作用于独立副本。
-- **字幕。** 有用户预设先核对能否应用。兼容性不足时按可用参数还原样式并交代差异。顶部片名可比底字稍突出，用清楚的文字颜色和反差明确的描边，居中或避开画内信息。默认用离画幅边缘至少 5% 做安全边距，以字形、描边、阴影及底板的总外框验收。必要时分行或调整位置。按播放尺寸复看最长字串。
-- **导出。** 对制作后的工程调用正式导出入口。编码或码率字段取决于编辑器版本。需要高码率但接口无法设置时，核对客户端实际档位与导出结果，无法落实则如实标注。超分和补帧是独立操作，按需核对授权、工具与输入镜头。
-
-已配置 VCut 时，可以先读取工程和字幕预设。工程名换成使用者指定的值。
-
-```sh
-vcut project list --query "$editor_project_name"
-vcut captions presets
-vcut help export
-```
-
-## 验收
-
-用实际文件核对编码、分辨率、平均帧率、视频码率、总时长和音轨。例如 FFmpeg 工具链中可以读取：
-
-```sh
-ffprobe -v error -show_entries 'stream=codec_type,codec_name,width,height,avg_frame_rate,bit_rate,channels:format=duration,bit_rate' -of json "$final_mp4"
-```
-
-同时抽帧验证交付文件里的字幕可见、时码正确、文字未裁切，复听 PV 原声及旁白与配乐的音量。仅有预览、软字幕或脚本计划时注明实际交付类型。需要剪映可编辑版本时，另核对活动时间线上的文字和音轨。
-
-## 按日期交付
-
-本地成片按所选时区的 `YYYY-MM-DD` 记录。本期已有成片时先验收并复用。上传在授权范围内执行，核对视频、项目、可见范围和当日画布。LibTV 为可选路径，使用官方 CLI，先列出用户指定工作区的日期画布，精确匹配日期，缺少时再创建。随后查询已有视频节点，避免重复上传。对正在处理或结果未知的请求，用原任务或节点标识查验。已回读到正确画布的成片，才报告完成。
-
-已配置 LibTV 时，可以先查日期画布和现有节点。使用者须提供目标工作区，画布标识用确切匹配的查询结果。
-
-```sh
-libtv project list --workspace "$delivery_workspace" --name "$edition_date"
-libtv node list -p "$edition_canvas"
-```
-
-交付成片、官方原始出处、当前进度和已核实的画布链接。设备离线、素材缺失或需要授权时交已完成的部分，注明阻塞环节与可继续使用的本地文件。
+Example handoff for a text-only issue includes edition date and time zone, summary, official links, read-aloud copy, shot cues and a list of unavailable media. Report production as pending until a verified export exists.
