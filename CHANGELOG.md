@@ -2,6 +2,9 @@
 
 ## 未发布 · Unreleased
 
+- 动漫资讯日报可以按授权在验收后直接交给抖音发布。按北京时间查重，当天即发，普通作品保留原排期规则。
+- Daily anime news can now pass verified exports to Douyin for authorized same-day posting on completion. Ordinary schedules remain independent.
+
 - 新增独立的抖音发布技能，支持离线排期、双封面、话题、章节与全文总结，按授权提交后核对合集顺序和日期。
 - Added a standalone Douyin skill for offline planning, covers, hashtags, chapters, summaries and verification of authorized scheduled posts.
 

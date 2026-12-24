@@ -21,9 +21,19 @@ Use computer use on the signed-in [Creator Center](https://creator.douyin.com/cr
 - Time chapters to the final subtitles or playback. Start at 00:00, advance at meaningful changes and stay within runtime. Give each a title and a specific one-sentence description. Write a short overall summary separating evidence from speculation in trailers. Use 视频章节 → 添加全文总结 and 手动添加 at each cue. Show the external progress bar. Check rounded times, text and count before saving, then read back the saved count. Deliver local chapter text if unsupported.
 - Match actual collections by content and description. Prefer 动漫解读 for recaps, the matching month's 动漫新番 for previews, 动漫资讯日报 for news and the relevant edit or MV collection for music cuts. Leave unmatched posts unassigned and flag them. Do not create collections or move unrelated posts without authorization. Separate episode numbers in titles from collection positions.
 
-## Plan offline
+## Daily anime news on completion
 
-Check [work management](https://creator.douyin.com/creator-micro/content/manage) across the target dates, including published, pending review and scheduled items. Reconcile existing episodes by title, runtime and content before counting remaining posts. Reserve whole occupied dates. Keep episode order, splitting the plan around existing bookings if necessary.
+Use only for an explicitly authorized publish-when-ready bulletin. Accept the Beijing edition date, verified final export, measured runtime, final captions, topic changes and sources from `$anime-news-daily`. Use a dated title, the 动漫资讯日报 collection and chapters at actual topic changes. Keep normal cover, summary, tag and permission checks. Each account has one bulletin per Beijing date including weekends, independent of ordinary bookings. Leave other posts untouched.
+
+Check [work management](https://creator.douyin.com/creator-micro/content/manage), local receipts, drafts and in-progress operations by account, edition date, title variants and content. Resume a draft. Pending, scheduled, manually rescheduled or published issues count as existing. Never retry an ambiguous submission without reconciling it first.
+
+Run `python3 scripts/plan.py --daily-news YYYY-MM-DD --issue-state absent` with the actual date and verified state. This is an offline check. Use `exists` for an existing issue and `unknown` for uncertainty. Only use `absent` after confirming no existing or concurrent submission. Never submit on `skip`, `verify` or `wrong_date`. The latter two exit 1.
+
+For `immediate`, once the verified post is ready, recheck the date, account, form and duplicate status, select 立即发布 and submit once. Do not wait for a clock time, apply ordinary slots or backfill a previous date. Verify and record actual status below. Distinguish pending review from public.
+
+## Plan ordinary posts offline
+
+Check [work management](https://creator.douyin.com/creator-micro/content/manage) across the target dates, including published, pending review and scheduled items. Reconcile existing episodes by title, runtime and content before counting remaining posts. For the independent morning-news profile, exclude dates occupied solely by that bulletin. Reserve other occupied dates. Keep episode order, splitting the plan around existing bookings if necessary.
 
 Run [plan.py](scripts/plan.py) from this skill folder. It reads no live data. Repeat `--busy` for each occupied date. This synthetic example fixes the clock. Omit `--now` and replace example dates for real proposals.
 

@@ -8,6 +8,19 @@ CST = timezone(timedelta(hours=8))
 REQUIRED = {"#二次元", "#动漫推荐", "#充能计划"}
 
 
+def news_plan(edition, now, state):
+    """Check one Beijing edition. Only the caller can verify the live account."""
+    if edition != now.date():
+        action = "wrong_date"
+    elif state == "exists":
+        action = "skip"
+    elif state == "absent":
+        action = "immediate"
+    else:
+        action = "verify"
+    return {"timezone": "UTC+08:00", "edition": edition.isoformat(), "action": action}
+
+
 def slots(count, now, busy, start, weekdays, weekends, hours, days):
     if count < 1 or hours < 0 or days < 1:
         raise ValueError("Need a positive count and window, and a nonnegative lead time")
@@ -69,14 +82,18 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--count", type=int, help="number of unscheduled videos")
     source.add_argument("--check", type=Path, help="validate default-profile JSON posts and plan in list order")
+    source.add_argument("--daily-news", type=date.fromisoformat,
+                        help="check a ready bulletin for YYYY-MM-DD (Beijing time)")
+    parser.add_argument("--issue-state", choices=("absent", "exists", "unknown"),
+                        help="result of your account and edition check, defaults to unknown")
     parser.add_argument("--busy", type=date.fromisoformat, action="append", default=[],
                         help="occupied YYYY-MM-DD, repeat for every occupied day")
     parser.add_argument("--start", type=date.fromisoformat, help="first allowed date, inclusive")
     parser.add_argument("--now", help="offline simulation, YYYY-MM-DD HH:MM in UTC+8")
     parser.add_argument("--weekday", type=clock, action="append", help="HH:MM, repeat in preference order")
     parser.add_argument("--weekend", type=clock, action="append", help="HH:MM, repeat in preference order")
-    parser.add_argument("--hours", type=int, default=2, help="minimum lead time")
-    parser.add_argument("--days", type=int, default=14, help="maximum scheduling window")
+    parser.add_argument("--hours", type=int, help="minimum lead time (default 2 hours)")
+    parser.add_argument("--days", type=int, help="maximum scheduling window (default 14)")
     args = parser.parse_args()
     try:
         count = args.count
@@ -92,9 +109,19 @@ def main():
             count = len(posts)
         now = (datetime.strptime(args.now, "%Y-%m-%d %H:%M").replace(tzinfo=CST)
                if args.now else datetime.now(CST))
+        if args.daily_news:
+            if (args.busy or args.start or args.weekday or args.weekend
+                    or args.days is not None or args.hours is not None):
+                parser.error("Use --issue-state for the daily edition instead of ordinary booking options")
+            plan = news_plan(args.daily_news, now, args.issue_state)
+            print(json.dumps(plan))
+            return 1 if plan["action"] in {"wrong_date", "verify"} else 0
+        if args.issue_state is not None:
+            parser.error("--issue-state requires --daily-news")
         result = slots(count, now, set(args.busy), args.start or now.date(),
                        args.weekday or [time(12, 50), time(17, 50)],
-                       args.weekend or [time(10, 50)], args.hours, args.days)
+                       args.weekend or [time(10, 50)], 2 if args.hours is None else args.hours,
+                       14 if args.days is None else args.days)
     except (OSError, ValueError, OverflowError) as exc:
         parser.error(str(exc))
     print(json.dumps({"timezone": "UTC+08:00", "proposed": result, "unscheduled": count - len(result)}))

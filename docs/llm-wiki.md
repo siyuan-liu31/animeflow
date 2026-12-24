@@ -30,7 +30,7 @@
 
 ## 动漫资讯日报
 
-[写稿与对镜](../skills/anime-news-daily/references/editorial.zh-CN.md)给出短日报结构、原声接话和制作表。[视频制作与交付](../skills/anime-news-daily/references/delivery.zh-CN.md)区分文字、制作包、本地成片和上传完成。外部配音、剪辑、发布目标与定时任务由使用者在各自环境明确指定。日报记录以日期和时区为准，续做先查已有任务和目标产物。
+[写稿与对镜](../skills/anime-news-daily/references/editorial.zh-CN.md)给出短日报结构、原声接话和制作表。[视频制作与交付](../skills/anime-news-daily/references/delivery.zh-CN.md)区分文字、制作包、本地成片和上传完成。外部配音、剪辑、发布目标与定时任务由使用者在各自环境明确指定。日报记录以日期和时区为准，续做先查已有任务和目标产物。已授权即发的日报按[日报交接](../skills/anime-news-daily/SKILL.zh-CN.md#按需交给抖音发布)进入[日报即发](../skills/douyin-publish/SKILL.zh-CN.md#动漫资讯日报即发)，独立于普通作品排期。
 
 ## 混合任务
 

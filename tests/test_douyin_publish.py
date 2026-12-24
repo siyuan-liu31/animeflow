@@ -25,6 +25,32 @@ class Publishing(unittest.TestCase):
             return
         return json.loads(proc.stdout)
 
+    def test_news_ready_any_time_including_weekends(self):
+        for day, clock in (("2030-06-07", "06:37"), ("2030-06-08", "07:59"),
+                           ("2030-06-09", "08:00"), ("2030-06-10", "10:15")):
+            with self.subTest(day=day, clock=clock):
+                plan = self.invoke("--daily-news", day, "--now", f"{day} {clock}",
+                                   "--issue-state", "absent")
+                self.assertEqual(plan["action"], "immediate")
+                self.assertEqual(plan["edition"], day)
+                self.assertNotIn("proposed", plan)
+
+    def test_news_duplicate_unknown_and_wrong_day(self):
+        args = ("--daily-news", "2030-06-07", "--now", "2030-06-07 06:50")
+        self.assertEqual(self.invoke(*args, "--issue-state", "exists")["action"], "skip")
+        self.assertEqual(self.invoke(*args, status=1)["action"], "verify")
+        self.assertEqual(self.invoke(*args, "--issue-state", "unknown", status=1)["action"], "verify")
+        for clock in ("2030-06-08 00:00", "2030-06-06 23:59"):
+            plan = self.invoke("--daily-news", "2030-06-07", "--now", clock,
+                               "--issue-state", "absent", status=1)
+            self.assertEqual(plan["action"], "wrong_date")
+
+    def test_news_does_not_mix_with_ordinary_scheduling(self):
+        self.invoke("--count", "1", "--issue-state", "absent", status=2)
+        for option in (("--count", "1"), ("--busy", "2030-06-07"), ("--weekday", "12:50"),
+                       ("--hours", "2"), ("--days", "14"), ("--start", "2030-06-07")):
+            self.invoke("--daily-news", "2030-06-07", "--issue-state", "absent", *option, status=2)
+
     def test_busy_dates_and_weekday_fallback(self):
         plan = self.invoke("--now", "2030-06-07 11:00", "--count", "3", "--busy", "2030-06-08")
         self.assertEqual(plan["proposed"], ["2030-06-07 17:50", "2030-06-09 10:50", "2030-06-10 12:50"])
