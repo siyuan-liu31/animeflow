@@ -75,3 +75,8 @@
 !/skills/douyin-publish/scripts/
 !/skills/douyin-publish/scripts/plan.py
 !/tests/test_douyin_publish.py
+!/skills/jianying-anime-edit/references/beauty.md
+!/skills/jianying-anime-edit/references/impact.md
+!/skills/jianying-anime-edit/references/story.md
+!/skills/jianying-anime-edit/references/manga.md
+!/skills/jianying-anime-edit/scripts/impact_curve.py

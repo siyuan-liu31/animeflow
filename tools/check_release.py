@@ -20,7 +20,9 @@ for name, files in {
     "anime-mv": ["references/continuity.md", "references/markers.md", "scripts/markers_to_plan.py"],
     "anime-news-daily": ["references/editorial.md", "references/delivery.md"],
     "jianying-anime-edit": ["references/speed.md", "references/edit.md", "references/tools.md", "scripts/inventory.py",
-                           "scripts/timeline.py", "scripts/check_native.py", "scripts/motion.py", "scripts/effect_log.py", "references/effects.md"],
+                           "scripts/timeline.py", "scripts/check_native.py", "scripts/motion.py", "scripts/effect_log.py", "references/effects.md",
+                           "scripts/impact_curve.py", "references/impact.md", "references/beauty.md",
+                           "references/story.md", "references/manga.md"],
 }.items():
     ALLOWED.update(f"skills/{name}/{f}" for f in ["SKILL.md", "agents/openai.yaml", *files])
 

@@ -1,6 +1,10 @@
 # 更新记录
 
-## 未发布 · Unreleased
+## v0.8.0 · 2026-12-25 · 漫剪风格与打击卡点
+
+- 漫剪按指定类型选用唯美卡点流、立体冲击流、情绪剧情流或动态漫画流。立体冲击流涵盖接触帧、文字闪色、前后遮挡和景深运镜。
+- 新增单镜曲线工具，校验接触姿态和拍点，导出 VCut 逐帧 CSV。统一末帧精度，报告半帧取样的两种可能落点。
+- Choose one of four bilingual editing guides. The new impact curve tool checks contact poses against beats, exports a per-frame VCut CSV and flags half-frame ambiguity.
 
 - 日报定稿和发布资料按期日保存在指定本地目录，配音不触发成片云端归档。
 - Save daily exports and publishing materials locally by edition date. Voice generation no longer implies a cloud delivery step.

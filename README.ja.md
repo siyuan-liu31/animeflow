@@ -7,12 +7,12 @@
 - [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.zh-CN.md) は参考映像のカットと動きに合わせます。
 - [`$anime-recap`](skills/anime-recap/SKILL.zh-CN.md) は新番組の紹介や複数シーズンの振り返りに、台本、原音、字幕を対応させます。
 - [`$anime-news-daily`](skills/anime-news-daily/SKILL.zh-CN.md) はアニメの公式発表を確認し、日報の台本、字幕、動画の納品をまとめます。
-- [`$douyin-publish`](skills/douyin-publish/SKILL.zh-CN.md) は抖音（Douyin）向けの縦横のカバー、チャプター、予約投稿とシリーズの順序を確認します。v0.7.0 の ZIP には未収録です。リポジトリのソースから導入してください。
+- [`$douyin-publish`](skills/douyin-publish/SKILL.zh-CN.md) は抖音（Douyin）向けの縦横のカバー、チャプター、予約投稿とシリーズの順序を確認します。v0.8.0 の ZIP に含まれています。
 - [`$anime-mv`](skills/anime-mv/SKILL.zh-CN.md) は手持ちの音源に映像の動きと歌詞の表示を合わせます。
 
-**[AnimeFlow v0.7.0 の全4スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.7.0)
+**[AnimeFlow v0.8.0 の全5スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/animeflow-0.8.0-skills.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.8.0)
 
-**v0.7.0 · 感情から動きを設計。** 視線を残す編集と動きの途中でつなぐ編集を比較し、参照動画の緩急を手持ちの素材に合わせます。補間前に元映像を確認できます。[編集ガイド](skills/jianying-anime-edit/references/edit.zh-CN.md) · [演出](skills/jianying-anime-edit/references/effects.zh-CN.md)
+**v0.8.0 · 4つの編集スタイル。** [立体的なインパクト演出](skills/jianying-anime-edit/references/impact.md)では、打撃の瞬間を拍に合わせます。 視線を残す編集と動きの途中でつなぐ編集を比較し、参照動画の緩急を手持ちの素材に合わせます。補間前に元映像を確認できます。[編集ガイド](skills/jianying-anime-edit/references/edit.zh-CN.md) · [演出](skills/jianying-anime-edit/references/effects.zh-CN.md)
 
 **[色調スタイルを保存して再利用](#色調スタイル)**
 
@@ -52,11 +52,11 @@
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。GitHub CLI で導入したスキルは `gh skill update jianying-anime-edit` で更新できます。 旧版の固定を解除して更新するには `gh skill update jianying-anime-edit --unpin` を使います。この版を固定するには `--pin v0.7.0` を追加します。
+すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。GitHub CLI で導入したスキルは `gh skill update jianying-anime-edit` で更新できます。 旧版の固定を解除して更新するには `gh skill update jianying-anime-edit --unpin` を使います。この版を固定するには `--pin v0.8.0` を追加します。
 
 ### 手動で導入する
 
-1. [スキル一式の ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/SHA256SUMS)
+1. [スキル一式の ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/animeflow-0.8.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/SHA256SUMS)
 2. ZIP またはリポジトリソースから目的のスキルフォルダーを丸ごと、対象プロジェクトの `.agents/skills/` にコピーします。アニメニュース日報は `skills/anime-news-daily` を使います。
 3. `.agents/skills/jianying-anime-edit/SKILL.md` があることを確認し、そのプロジェクトで Codex の新しいセッションを開きます。
 

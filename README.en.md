@@ -4,7 +4,7 @@
 
 **Turn your footage into an anime edit, a music video or a narrated story.** Five independent Codex skills help you pick shots, plan the timing, check the result and schedule finished work on Douyin. Start with the song, a reference clip, a script or an announcement.
 
-**[Download v0.7.0 · four skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)** · [Install](#installation) · [Try an edit](#examples) · [Timing reference](skills/jianying-anime-edit/references/speed.md) · [Release and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.7.0)
+**[Download v0.8.0 · five skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/animeflow-0.8.0-skills.zip)** · [Install](#installation) · [Try an edit](#examples) · [Timing reference](skills/jianying-anime-edit/references/speed.md) · [Release and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.8.0)
 
 ![Three silent excerpts from a finished edit, playing side by side](docs/showcase/showcase.webp)
 
@@ -17,6 +17,10 @@
 | [`$anime-recap`](skills/anime-recap/SKILL.md) | Explain the choice using only the first three episodes. Leave room for the original dialogue. |
 | [`$anime-news-daily`](skills/anime-news-daily/SKILL.md) | Check release dates against official sources. Give me a brief with links and a trailer shot list. |
 | [`$douyin-publish`](skills/douyin-publish/SKILL.md) | Prepare two covers, five hashtags and timed chapters. Check existing bookings and show me the plan before uploading. |
+
+## Choose an editing style
+
+Ask `$jianying-anime-edit` for [beauty and beats](skills/jianying-anime-edit/references/beauty.md), [layered impact](skills/jianying-anime-edit/references/impact.md), [emotional narrative](skills/jianying-anime-edit/references/story.md) or [motion manga](skills/jianying-anime-edit/references/manga.md). The skill follows the selected guide through revisions. For a hit, pin the contact pose to a beat, then check the camera recoil separately.
 
 ## Reference edit example
 
@@ -32,7 +36,7 @@ In a window-side turn, playback speed peaked **four frames before** the drum hit
 
 ## Installation
 
-**Douyin publishing** is available in the repository source. Copy `skills/douyin-publish` into your project’s `.agents/skills/` directory and start a new session. The v0.7.0 ZIP predates this skill. Planning works offline. Uploads require computer use and a signed-in Douyin Creator Center.
+**Douyin publishing** is included in the ZIP. Copy `skills/douyin-publish` into your project’s `.agents/skills/` directory and start a new session. Planning works offline. Uploads require computer use and a signed-in Douyin Creator Center.
 
 Install only the skills you need. Each skill includes English instructions and detailed Chinese guides. Ask in your preferred language. Keep one installed copy per skill. Shot planning works without models. Install Jianying separately for editor workflows.
 
@@ -46,11 +50,11 @@ This installs all skills available in the repository source. For one skill, repl
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin this version, append `--pin v0.7.0`.
+To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin this version, append `--pin v0.8.0`.
 
 ### Install manually
 
-1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/SHA256SUMS)
+1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/animeflow-0.8.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/SHA256SUMS)
 2. Copy the entire skill folder from the ZIP or repository source into your project's `.agents/skills/` directory. Use `skills/anime-news-daily` for daily anime news. Keep the scripts and reference files together.
 3. Check that `.agents/skills/jianying-anime-edit/SKILL.md` exists, then start a new Codex session in that project.
 

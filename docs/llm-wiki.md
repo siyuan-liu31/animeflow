@@ -2,6 +2,8 @@
 
 五个模块都能从各自的目录单独安装。完整仓库另外提供跨模块验收。公开包不读取个人偏好，也不包含素材、工程或工作台数据库。
 
+[漫剪按类型路由](../skills/jianying-anime-edit/SKILL.zh-CN.md)在 2026-12-25 核对。唯美卡点流、立体冲击流、情绪剧情流、动态漫画流各有独立方法页。指定单一类型只加载该页。立体冲击流的 [impact_curve.py](../skills/jianying-anime-edit/scripts/impact_curve.py) 将全片帧与单镜姿态映射为从零开始的 VCut 曲线 CSV，使用 hits 复核指定起音和接触帧。脚本不分析媒体。对半帧歧义分别报告 `first_nearest` 和 `first_strict`，最后用实际解码复核。
+
 | 任务依据 | 入口 | 输入和交接 |
 | --- | --- | --- |
 | 参考片的运动和切点 | [漫剪](../skills/jianying-anime-edit/SKILL.zh-CN.md) | inventory.py 按授权目录建索引，timeline.py 读取恒帧率边界，核对导出和适用的草稿包 |

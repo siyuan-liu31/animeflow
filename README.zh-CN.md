@@ -4,9 +4,11 @@
 
 **从一段参考片开始，先看动作和卡点，再决定哪些镜头值得精修到 4K。** 已有解说稿或录音，也可以单独安装对应的 Skill。
 
-**[下载 v0.7.0 技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.7.0)
+**[下载 v0.8.0 技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/animeflow-0.8.0-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.8.0)
 
-**v0.7.0 · 中英文双语工作流。** 默认入口使用英文，可以直接用中文提问。中文详版保留在每个 Skill 的 `SKILL.zh-CN.md`，按需查阅[变速参数与实测案例](skills/jianying-anime-edit/references/speed.zh-CN.md)。 同一个回头，想表现认出对方，可以让眼神在重音落稳。想表现追不上，可以在视线将到未到时切向远去的背影。[创意与变速方法](skills/jianying-anime-edit/references/edit.zh-CN.md#从情绪和动作找创意) · [特效池](skills/jianying-anime-edit/references/effects.zh-CN.md)
+**v0.8.0 · 按风格选择漫剪方法。** 指定[唯美卡点流](skills/jianying-anime-edit/references/beauty.zh-CN.md)、[立体冲击流](skills/jianying-anime-edit/references/impact.zh-CN.md)、[情绪剧情流](skills/jianying-anime-edit/references/story.zh-CN.md)或[动态漫画流](skills/jianying-anime-edit/references/manga.zh-CN.md)，返修时沿用已选类型。可以直接用中文提问。
+
+> 用 $jianying-anime-edit 做一条立体冲击流漫剪。让踢中的那帧落在重拍上，镜头随后回弹。后半段保留连续动作。
 
 **[用参考视频建立自己的调色风格库](#调色风格库)**　先比较不同强度，再把通过的参数带到精修。
 
@@ -57,7 +59,7 @@
 
 ## 安装
 
-**抖音发布**可从仓库源码安装。把 `skills/douyin-publish` 整个目录复制到项目的 `.agents/skills/` 下，再新开会话。v0.7.0 压缩包尚未包含此技能。离线可做排期预检，实际上传需要电脑操作工具和已登录的抖音创作者中心。
+**抖音发布**已收录在技能包中。把 `skills/douyin-publish` 整个目录复制到项目的 `.agents/skills/` 下，再新开会话。离线可做排期预检，实际上传需要电脑操作工具和已登录的抖音创作者中心。
 
 选下面任一种方式安装。只做拆片和剪辑规划时可以跳过模型安装。剪映工程操作需要另备剪映及对应连接器。[联合检查](docs/llm-wiki.md)需保留解压目录中 `shared/` 和 `skills/` 的相对位置。提取内封文本字幕还需 FFmpeg。
 
@@ -73,11 +75,11 @@ gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 
 例如，只安装「动漫资讯日报」可运行 `gh skill install siyuan-liu31/animeflow anime-news-daily --agent codex --scope project`。安装本身无需配音账号、编辑器或调度设置。需要跨项目使用时，可以选择 `--scope user`。装完后新开 Codex 会话。
 
-**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定此版时，首次安装命令末尾加 `--pin v0.7.0`。
+**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定此版时，首次安装命令末尾加 `--pin v0.8.0`。
 
 ### 手动安装
 
-1. [下载技能包 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/SHA256SUMS) 核对后解压。
+1. [下载技能包 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/animeflow-0.8.0-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.8.0/SHA256SUMS) 核对后解压。
 2. 将 ZIP 或仓库源码 `skills/` 下需要的模块文件夹完整复制到项目的 `.agents/skills/`。动漫资讯日报对应 `skills/anime-news-daily`。手动升级先备份旧目录，保留个人修改，再换入新目录。
 3. 例如漫剪入口应为 `.agents/skills/jianying-anime-edit/SKILL.md`。在项目中新开 Codex 会话，用下面的示例试剪。
 

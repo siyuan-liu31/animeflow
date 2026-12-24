@@ -87,5 +87,78 @@ class EditSkillTests(unittest.TestCase):
         self.tool("check_native", "original.mkv", "wrong.mkv", *args, ok=False)
         self.tool("check_native", "missing.mkv", "trim.mkv", *args, ok=False)
 
+    def test_impact_example_and_distinct_guides(self):
+        import csv
+        import re
+        skill = SCRIPTS.parent
+        for entry in skill.glob("SKILL*.md"):
+            text = entry.read_text()
+            paths = set()
+            for style in ("唯美卡点流", "立体冲击流", "情绪剧情流", "动态漫画流"):
+                row, = [line for line in text.splitlines() if line.startswith("| " + style)]
+                links = re.findall(r"\]\((references/[^)]+)\)", row)
+                self.assertTrue(links)
+                self.assertEqual({link.split(".")[0] for link in links},
+                                 {"references/" + {"唯美卡点流": "beauty", "立体冲击流": "impact",
+                                                   "情绪剧情流": "story", "动态漫画流": "manga"}[style]})
+                paths.add(links[0].split(".")[0])
+                for link in links:
+                    doc = (skill/link).read_text()
+                    self.assertNotRegex(doc, r"\]\((?:references/)?(?:impact|beauty|manga|story)\.")
+                    if style == "立体冲击流":
+                        example = doc.split("```json\n")[1].split("```")[0]
+                        (self.root/"plan.json").write_text(example)
+                        out = entry.stem + "-" + Path(link).stem + ".csv"
+                        result = json.loads(self.tool("impact_curve", "plan.json", out))
+                        self.assertEqual(result["hits"][0]["local"], 6)
+                        with (self.root/out).open() as f:
+                            rows = list(csv.DictReader(f))
+                        self.assertEqual([int(r["output_frame"]) for r in rows], list(range(15)))
+                        y = [float(r["source_frame"]) for r in rows]
+                        self.assertEqual(y, sorted(y))
+                        self.assertEqual(y[6:8], [15,15])
+                        self.tool("impact_curve", "plan.json", out, ok=False)
+            self.assertEqual(len(paths), 4)
+
+    def test_impact_fractional_rate_and_invalid_keys(self):
+        plan = dict(fps="30000/1001", source_frames=40,
+                    keys=[[29,4.6],[30,5],[31,5],[36,18]], hits=[[1.001,5],[1.2012,18]])
+        file = self.root/"shot.json"
+        file.write_text(json.dumps(plan))
+        hits = json.loads(self.tool("impact_curve", file, "curve.csv"))["hits"]
+        self.assertEqual([h["frame"] for h in hits], [30,36])
+        self.assertEqual(hits[0]["first_nearest"],29)
+        for change in [dict(hits=[[1.001,4]]), dict(keys=[[29,6],[30,5]]),
+                       dict(keys=[[29,0],[30,5],[30,8]]), dict(source_frames=18),
+                       dict(hits=[[1.5,5]]), dict(fps=0)]:
+            file.write_text(json.dumps({**plan, **change}))
+            self.tool("impact_curve", file, "bad.csv", ok=False)
+            self.assertFalse((self.root/"bad.csv").exists())
+
+    def test_impact_ties_and_decimal_tail(self):
+        import csv
+        plan = dict(fps=30, source_frames=4, keys=[[0,0],[2,1],[4,2],[5,2.0000000006],
+                                                  [6,2.0000000007]], hits=[[0,0],["1/15",1]])
+        file = self.root/"shot.json"
+        file.write_text(json.dumps(plan))
+        report = json.loads(self.tool("impact_curve", file, "out.csv"))
+        with (self.root/"out.csv").open() as f:
+            y = [float(row["source_frame"]) for row in csv.DictReader(f)]
+        self.assertEqual(y, sorted(y))
+        self.assertEqual(y[1], 0.5)
+        self.assertEqual(report["hits"][1]["first_nearest"], 1)
+        self.assertEqual(report["hits"][1]["first_strict"], 2)
+        self.assertEqual(report["hits"][0]["first_strict"], 0)
+
+    def test_impact_rejects_malformed_pairs(self):
+        file = self.root/"shot.json"
+        for bad in [{"hits": [{"0": 0, "1": 1}]}, {"hits": [[0]]},
+                    {"keys": [[0,0], [4,1], [8,True]]}, {"hits": [[0,False]]},
+                    {"keys": [[0,0], [1000000,1]]}]:
+            plan = dict(fps=30, source_frames=10, keys=[[0,0],[4,1]], hits=[[0,0]])
+            file.write_text(json.dumps({**plan, **bad}))
+            self.tool("impact_curve", file, "bad.csv", ok=False)
+            self.assertFalse((self.root/"bad.csv").exists())
+
 if __name__ == "__main__":
     unittest.main()
