@@ -2,6 +2,9 @@
 
 ## 未发布 · Unreleased
 
+- 日报定稿和发布资料按期日保存在指定本地目录，配音不触发成片云端归档。
+- Save daily exports and publishing materials locally by edition date. Voice generation no longer implies a cloud delivery step.
+
 - 动漫资讯日报可以按授权在验收后直接交给抖音发布。按北京时间查重，当天即发，普通作品保留原排期规则。
 - Daily anime news can now pass verified exports to Douyin for authorized same-day posting on completion. Ordinary schedules remain independent.
 

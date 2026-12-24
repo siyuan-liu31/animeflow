@@ -15,7 +15,7 @@
 | 给一段音乐设计特效 | [特效池和使用方法](skills/jianying-anime-edit/references/effects.zh-CN.md) | 按起音选镜、跨人物接动作、正倒放和个人复盘 |
 | 对齐参考片的运镜和卡点 | [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.zh-CN.md) | 切点表、原色粗剪、审核后的精修版 |
 | 讲清人物选择、新番或多季剧情 | [`$anime-recap`](skills/anime-recap/SKILL.zh-CN.md) | 完整口播、原声留位、可回查分镜与字幕 |
-| 整理官宣并制作动漫资讯日报 | [`$anime-news-daily`](skills/anime-news-daily/SKILL.zh-CN.md) | 官方出处、口播与分镜、字幕、成片或日期画布 |
+| 整理官宣并制作动漫资讯日报 | [`$anime-news-daily`](skills/anime-news-daily/SKILL.zh-CN.md) | 官方出处、口播与分镜、字幕、按日期保存的成片 |
 | 在抖音发布成片或规划排期 | [`$douyin-publish`](skills/douyin-publish/SKILL.zh-CN.md) | 横竖封面、五个话题、章节与全文总结、合集和定时核验 |
 | 按已有音轨剪出故事 | [`$anime-mv`](skills/anime-mv/SKILL.zh-CN.md) | 动作落点、歌词时间、镜头表与节奏返修 |
 
