@@ -12,8 +12,10 @@ ALLOWED = {
     ".gitignore", "LICENSE", "CHANGELOG.md", "README.md", "README.en.md", "README.ja.md",
     "README.ko.md", "README.zh-CN.md", "docs/llm-wiki.md", PREVIEW, "tools/check_release.py",
     "shared/check_delivery.py", "tests/test_motion.py", "tests/test_effect_log.py", "tests/test_edit_skill.py", "tests/test_animeflow.py",
+    "tests/test_douyin_publish.py",
 }
 for name, files in {
+    "douyin-publish": ["scripts/plan.py"],
     "anime-recap": ["references/delivery.md", "references/story.md", "scripts/retime_subtitles.py"],
     "anime-mv": ["references/continuity.md", "references/markers.md", "scripts/markers_to_plan.py"],
     "anime-news-daily": ["references/editorial.md", "references/delivery.md"],

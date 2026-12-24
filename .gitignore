@@ -66,3 +66,12 @@
 !/skills/jianying-anime-edit/references/speed.md
 !/skills/*/SKILL.zh-CN.md
 !/skills/*/references/*.zh-CN.md
+
+!/skills/douyin-publish/
+!/skills/douyin-publish/SKILL.md
+!/skills/douyin-publish/SKILL.zh-CN.md
+!/skills/douyin-publish/agents/
+!/skills/douyin-publish/agents/openai.yaml
+!/skills/douyin-publish/scripts/
+!/skills/douyin-publish/scripts/plan.py
+!/tests/test_douyin_publish.py

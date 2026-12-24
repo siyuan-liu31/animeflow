@@ -1,0 +1,48 @@
+---
+name: douyin-publish
+description: Prepare, upload, schedule or verify finished anime videos in Douyin Creator Center using computer use. Supports 抖音定时发布、发布草稿、双封面、五个话题、视频章节、全文总结、合集和排期查重 for recaps, previews, news, edits and MVs.
+---
+
+# AnimeFlow · Douyin publishing
+
+Reply in the user's language. See [中文详版](SKILL.zh-CN.md) for Chinese UI steps. Apply the user's latest instructions over the editable anime profile below.
+
+## Scope
+
+Keep planning and preview requests local. Use supplied bookings or an authorized read-only calendar check. Mark unverified availability. Draft-only requests may upload to the intended account when authorized, but must stop before submission. Verify draft persistence. A clear request to schedule the specified videos includes scheduling and verification. Use immediate publication only on explicit request. The profile grants no publishing authority.
+
+Use computer use on the signed-in [Creator Center](https://creator.douyin.com/creator-micro/content/upload). Check the account and live interface. Resolve material uncertainty about the account, final cut or scope before acting. Preserve the page for user login or verification when needed. Keep credentials, private media, screenshots and real manifests outside public repositories.
+
+## Prepare each post
+
+- Match each final export with its order, runtime, opening and ending, matching subtitles, covers, metadata and slot. Exclude superseded cuts and previews.
+- Write a short title with series number and hook, then one or two sentences for the description. Use exactly five distinct hashtags including `#二次元 #动漫推荐 #充能计划` and two relevant specific topics. Check autocomplete and the rendered preview for substitutions, merged tags and duplicates.
+- Use matching supplied covers or prepare separate 4:3 landscape and 3:4 portrait compositions from authorized material. Keep faces clear and short high-contrast text and numbering inside safe margins. Use 上传封面 in both orientation tabs. Wait for both saved thumbnails and inspect for cropping, swaps or overwrite.
+- Time chapters to the final subtitles or playback. Start at 00:00, advance at meaningful changes and stay within runtime. Give each a title and a specific one-sentence description. Write a short overall summary separating evidence from speculation in trailers. Use 视频章节 → 添加全文总结 and 手动添加 at each cue. Show the external progress bar. Check rounded times, text and count before saving, then read back the saved count. Deliver local chapter text if unsupported.
+- Match actual collections by content and description. Prefer 动漫解读 for recaps, the matching month's 动漫新番 for previews, 动漫资讯日报 for news and the relevant edit or MV collection for music cuts. Leave unmatched posts unassigned and flag them. Do not create collections or move unrelated posts without authorization. Separate episode numbers in titles from collection positions.
+
+## Plan offline
+
+Check [work management](https://creator.douyin.com/creator-micro/content/manage) across the target dates, including published, pending review and scheduled items. Reconcile existing episodes by title, runtime and content before counting remaining posts. Reserve whole occupied dates. Keep episode order, splitting the plan around existing bookings if necessary.
+
+Run [plan.py](scripts/plan.py) from this skill folder. It reads no live data. Repeat `--busy` for each occupied date. This synthetic example fixes the clock. Omit `--now` and replace example dates for real proposals.
+
+```sh
+python3 scripts/plan.py --count 3 --now "2030-06-07 11:00" --busy 2030-06-08
+```
+
+For optional default-profile checks, replace `--count 3` with `--check posts.json` using a local list in publication order. Round duration up to whole seconds. Chapters are [start second, title, description].
+
+```json
+[{"title":"乐队解说①｜她为什么没赴约？","tags":["#二次元","#动漫推荐","#充能计划","#乐队","#动漫解说"],"duration_seconds":85,"summary":"排练室里少了一个人。直到收到那封信，队友才知道她为什么没来。","chapters":[[0,"空着的位置","排练开始了，主唱却一直没到。"],[38,"迟来的信","一封信让队友重新理解了那次缺席。"]]}]
+```
+
+Defaults are one post per Beijing date, weekdays 12:50 then 17:50, weekends 10:50. Override with `--start YYYY-MM-DD`, repeated `--weekday HH:MM` or `--weekend HH:MM` in preference order. Adapt `--hours 2 --days 14` to the live window. The offline title, chapter title, chapter description and summary limits are 30, 12, 100 and 200 characters. Check live counters and handle custom policies separately. Exit 1 reports unscheduled items. Exit 2 indicates invalid input. Leave overflow pending.
+
+## Submit and verify
+
+1. Process one post at a time. Reopen the current collection list after each submission. Stale tabs can reuse a position and displace another episode. Reconcile conflicts before continuing.
+2. After upload and collection selection, recheck the title, five hashtags, covers, chapters and collection position. Collection changes can reset permissions. Check 公开 and 不允许保存 last. Use 无需添加自主声明 only when appropriate and permitted. If a required disclosure is unresolved, preserve a draft and report it.
+3. For scheduled posts, verify 定时发布, the minute and date after closing the picker and the live availability immediately before submitting. Resolve blocking notices. Submit the authorized post once. Never fall back to immediate posting.
+4. Verify title, date, time, tags and status in work management. Reconcile ambiguous results or timeouts there before any retry. Pending review is an existing submission. Verify actual membership and order in 作品合集 → 编辑合集, including earlier posts. If locked until publication, keep the schedule intact and report the gap. Only schedule follow-up work when authorized. Never delete and repost to repair membership.
+5. Return the management link, cover location and each post's Beijing time, status, verified collection, chapter count and exceptions. Distinguish plans, drafts, pending review, scheduled and public posts.

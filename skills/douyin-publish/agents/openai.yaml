@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnimeFlow · 抖音发布"
+  short_description: "为动漫成片准备双封面、话题和章节，按授权逐条排期并核对合集"
+  default_prompt: "用 $douyin-publish 给这批成片准备抖音发布计划，先预览，不上传。"

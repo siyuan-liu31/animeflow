@@ -16,6 +16,7 @@
 | 对齐参考片的运镜和卡点 | [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.zh-CN.md) | 切点表、原色粗剪、审核后的精修版 |
 | 讲清人物选择、新番或多季剧情 | [`$anime-recap`](skills/anime-recap/SKILL.zh-CN.md) | 完整口播、原声留位、可回查分镜与字幕 |
 | 整理官宣并制作动漫资讯日报 | [`$anime-news-daily`](skills/anime-news-daily/SKILL.zh-CN.md) | 官方出处、口播与分镜、字幕、成片或日期画布 |
+| 在抖音发布成片或规划排期 | [`$douyin-publish`](skills/douyin-publish/SKILL.zh-CN.md) | 横竖封面、五个话题、章节与全文总结、合集和定时核验 |
 | 按已有音轨剪出故事 | [`$anime-mv`](skills/anime-mv/SKILL.zh-CN.md) | 动作落点、歌词时间、镜头表与节奏返修 |
 
 > 用 $jianying-anime-edit 对照这段参考片，把开门、回头、奔跑三个动作接起来。保留回头前的停顿，先给我看原色粗剪。
@@ -23,6 +24,8 @@
 > 用 $anime-recap 把这两季整理成一次回顾。先讲主角为什么入学，把他改变主意的那句话留给原声，标出出处。
 
 > 用 $anime-news-daily 查证今天的新番消息，给我三条官宣出处、一版口播和官方 PV 的原声留位。
+
+> 用 $douyin-publish 把这三期成片按顺序定时发布到抖音。每天一条，跳过已有作品的日期，提交后核对合集和排期。
 
 > 用 $anime-mv 按我给的录音和镜头剪一支 MV。副歌保留转身的完整动作，检查第二次转身前的闪帧。
 
@@ -53,6 +56,8 @@
 3. **核对成片。** 回填时间线，复核色彩未重复套用，添加字幕及特效。对照粗剪核对动作、切点和音画同步。
 
 ## 安装
+
+**抖音发布**可从仓库源码安装。把 `skills/douyin-publish` 整个目录复制到项目的 `.agents/skills/` 下，再新开会话。v0.7.0 压缩包尚未包含此技能。离线可做排期预检，实际上传需要电脑操作工具和已登录的抖音创作者中心。
 
 选下面任一种方式安装。只做拆片和剪辑规划时可以跳过模型安装。剪映工程操作需要另备剪映及对应连接器。[联合检查](docs/llm-wiki.md)需保留解压目录中 `shared/` 和 `skills/` 的相对位置。提取内封文本字幕还需 FFmpeg。
 

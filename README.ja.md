@@ -7,6 +7,7 @@
 - [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.zh-CN.md) は参考映像のカットと動きに合わせます。
 - [`$anime-recap`](skills/anime-recap/SKILL.zh-CN.md) は新番組の紹介や複数シーズンの振り返りに、台本、原音、字幕を対応させます。
 - [`$anime-news-daily`](skills/anime-news-daily/SKILL.zh-CN.md) はアニメの公式発表を確認し、日報の台本、字幕、動画の納品をまとめます。
+- [`$douyin-publish`](skills/douyin-publish/SKILL.zh-CN.md) は抖音（Douyin）向けの縦横のカバー、チャプター、予約投稿とシリーズの順序を確認します。v0.7.0 の ZIP には未収録です。リポジトリのソースから導入してください。
 - [`$anime-mv`](skills/anime-mv/SKILL.zh-CN.md) は手持ちの音源に映像の動きと歌詞の表示を合わせます。
 
 **[AnimeFlow v0.7.0 の全4スキルをダウンロード](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)** · [リリースノートとチェックサム](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.7.0)

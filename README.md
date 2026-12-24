@@ -2,9 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**Turn your footage into an anime edit, a music video or a narrated story.** Four independent Codex skills help you pick shots, plan the timing and check the result. Start with the song, a reference clip, a script or an announcement.
+**Turn your footage into an anime edit, a music video or a narrated story.** Five independent Codex skills help you pick shots, plan the timing, check the result and schedule finished work on Douyin. Start with the song, a reference clip, a script or an announcement.
 
-**[Download all four skills · v0.7.0](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)** · [Install](#installation) · [Try an edit](#examples) · [Timing reference](skills/jianying-anime-edit/references/speed.md) · [Release and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.7.0)
+**[Download v0.7.0 · four skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)** · [Install](#installation) · [Try an edit](#examples) · [Timing reference](skills/jianying-anime-edit/references/speed.md) · [Release and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.7.0)
 
 ![Three silent excerpts from a finished edit, playing side by side](docs/showcase/showcase.webp)
 
@@ -16,6 +16,7 @@
 | [`$anime-mv`](skills/anime-mv/SKILL.md) | Put the first reach on the pickup and the hand contact on the stressed syllable. Keep the full audio tail. |
 | [`$anime-recap`](skills/anime-recap/SKILL.md) | Explain the choice using only the first three episodes. Leave room for the original dialogue. |
 | [`$anime-news-daily`](skills/anime-news-daily/SKILL.md) | Check release dates against official sources. Give me a brief with links and a trailer shot list. |
+| [`$douyin-publish`](skills/douyin-publish/SKILL.md) | Prepare two covers, five hashtags and timed chapters. Check existing bookings and show me the plan before uploading. |
 
 ## Reference edit example
 
@@ -30,6 +31,8 @@ In a window-side turn, playback speed peaked **four frames before** the drum hit
 3. **Check the result.** Restore subtitles and effects. Compare motion, cuts and audio sync with the approved edit.
 
 ## Installation
+
+**Douyin publishing** is available in the repository source. Copy `skills/douyin-publish` into your project’s `.agents/skills/` directory and start a new session. The v0.7.0 ZIP predates this skill. Planning works offline. Uploads require computer use and a signed-in Douyin Creator Center.
 
 Install only the skills you need. Each skill includes English instructions and detailed Chinese guides. Ask in your preferred language. Keep one installed copy per skill. Shot planning works without models. Install Jianying separately for editor workflows.
 

@@ -7,6 +7,7 @@
 - [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.zh-CN.md)는 레퍼런스의 컷과 동작에 맞춰 편집합니다.
 - [`$anime-recap`](skills/anime-recap/SKILL.zh-CN.md)은 신작 소개와 여러 시즌의 줄거리 해설에 대본, 원음, 자막을 연결합니다.
 - [`$anime-news-daily`](skills/anime-news-daily/SKILL.zh-CN.md)는 애니메이션 공식 발표를 확인하고 일일 소식의 대본, 자막과 영상 전달을 준비합니다.
+- [`$douyin-publish`](skills/douyin-publish/SKILL.zh-CN.md)는 더우인용 가로·세로 표지, 챕터, 예약 게시와 시리즈 순서를 확인합니다. v0.7.0 ZIP에는 포함되지 않아 저장소 소스에서 설치해야 합니다.
 - [`$anime-mv`](skills/anime-mv/SKILL.zh-CN.md)는 보유한 음원에 동작과 가사 자막을 맞춥니다.
 
 **[AnimeFlow v0.7.0 스킬 4종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.7.0/animeflow-0.7.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.7.0)

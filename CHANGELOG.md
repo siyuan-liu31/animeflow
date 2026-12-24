@@ -2,6 +2,9 @@
 
 ## 未发布 · Unreleased
 
+- 新增独立的抖音发布技能，支持离线排期、双封面、话题、章节与全文总结，按授权提交后核对合集顺序和日期。
+- Added a standalone Douyin skill for offline planning, covers, hashtags, chapters, summaries and verification of authorized scheduled posts.
+
 - 漫剪指南补充提前切镜、鼓点回弹和跨帧率换算，区分逐镜复刻与固定提前一帧。
 - The editing guides now cover cut timing, rebound speed on drum hits and one-frame leads across frame rates.
 
