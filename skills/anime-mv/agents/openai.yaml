@@ -1,4 +1,4 @@
 interface:
   display_name: "AnimeFlow · Music videos"
-  short_description: "Cut a narrative video to an existing recording and lyric cues"
-  default_prompt: "Use $anime-mv to map my recording to a visual story and mark the gestures and cuts."
+  short_description: "Plan original scenes or edit a story to an existing song"
+  default_prompt: "Use $anime-mv to turn my song into a visual story, time the actions to the vocals and plan any shots we need to generate."

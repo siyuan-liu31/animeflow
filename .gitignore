@@ -22,9 +22,13 @@
 !/skills/anime-mv/agents/openai.yaml
 !/skills/anime-mv/references/
 !/skills/anime-mv/references/continuity.md
+!/skills/anime-mv/references/finishing.md
+!/skills/anime-mv/references/generated-story.md
 !/skills/anime-mv/references/markers.md
 !/skills/anime-mv/scripts/
 !/skills/anime-mv/scripts/markers_to_plan.py
+!/skills/anime-mv/scripts/shot_curve.py
+!/skills/anime-mv/scripts/mv_text.py
 !/skills/anime-news-daily/
 !/skills/anime-news-daily/SKILL.md
 !/skills/anime-news-daily/agents/

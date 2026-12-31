@@ -9,7 +9,7 @@ Reply in the user's language. See [中文详版](SKILL.zh-CN.md) for Chinese UI 
 
 ## Scope
 
-Keep planning and preview requests local. Use supplied bookings or an authorized read-only calendar check. Mark unverified availability. Draft-only requests may upload to the intended account when authorized, but must stop before submission. Verify draft persistence. A clear request to schedule the specified videos includes scheduling and verification. Use immediate publication only on explicit request. The profile grants no publishing authority.
+Keep planning and preview requests local. Use supplied bookings or an authorized read-only calendar check. Mark unverified availability. Draft-only requests may upload to the intended account when authorized, but must stop before submission. Verify draft persistence. A clear request to schedule the specified videos includes preflight checks and submission. Use immediate publication only on explicit request. The profile grants no publishing authority.
 
 Use computer use on the signed-in [Creator Center](https://creator.douyin.com/creator-micro/content/upload). Check the account and live interface. Resolve material uncertainty about the account, final cut or scope before acting. Preserve the page for user login or verification when needed. Keep credentials, private media, screenshots and real manifests outside public repositories.
 
@@ -25,11 +25,11 @@ Use computer use on the signed-in [Creator Center](https://creator.douyin.com/cr
 
 Use only for an explicitly authorized publish-when-ready bulletin. Accept the Beijing edition date, verified final export, measured runtime, final captions, topic changes and sources from `$anime-news-daily`. Use a dated title, the 动漫资讯日报 collection and chapters at actual topic changes. Keep normal cover, summary, tag and permission checks. Each account has one bulletin per Beijing date including weekends, independent of ordinary bookings. Leave other posts untouched.
 
-Check [work management](https://creator.douyin.com/creator-micro/content/manage), local receipts, drafts and in-progress operations by account, edition date, title variants and content. Resume a draft. Pending, scheduled, manually rescheduled or published issues count as existing. Never retry an ambiguous submission without reconciling it first.
+If this account and issue already have a local success receipt, stop. Otherwise check [work management](https://creator.douyin.com/creator-micro/content/manage), local receipts, drafts and in-progress operations by account, edition date, title variants and content. Resume a draft. Pending, scheduled, manually rescheduled or published issues count as existing. Never retry an ambiguous submission without reconciling it first.
 
 Run `python3 scripts/plan.py --daily-news YYYY-MM-DD --issue-state absent` with the actual date and verified state. This is an offline check. Use `exists` for an existing issue and `unknown` for uncertainty. Only use `absent` after confirming no existing or concurrent submission. Never submit on `skip`, `verify` or `wrong_date`. The latter two exit 1.
 
-For `immediate`, once the verified post is ready, recheck the date, account, form and duplicate status, select 立即发布 and submit once. Do not wait for a clock time, apply ordinary slots or backfill a previous date. Verify and record actual status below. Distinguish pending review from public.
+For `immediate`, once the verified post is ready, recheck the date, account, form and duplicate status, select 立即发布 and submit once. Do not wait for a clock time, apply ordinary slots or backfill a previous date. Record the submission response as described below.
 
 ## Plan ordinary posts offline
 
@@ -49,10 +49,10 @@ For optional default-profile checks, replace `--count 3` with `--check posts.jso
 
 Defaults are one post per Beijing date, weekdays 12:50 then 17:50, weekends 10:50. Override with `--start YYYY-MM-DD`, repeated `--weekday HH:MM` or `--weekend HH:MM` in preference order. Adapt `--hours 2 --days 14` to the live window. The offline title, chapter title, chapter description and summary limits are 30, 12, 100 and 200 characters. Check live counters and handle custom policies separately. Exit 1 reports unscheduled items. Exit 2 indicates invalid input. Leave overflow pending.
 
-## Submit and verify
+## Submit and record the receipt
 
-1. Process one post at a time. Reopen the current collection list after each submission. Stale tabs can reuse a position and displace another episode. Reconcile conflicts before continuing.
-2. After upload and collection selection, recheck the title, five hashtags, covers, chapters and collection position. Collection changes can reset permissions. Check 公开 and 不允许保存 last. Use 无需添加自主声明 only when appropriate and permitted. If a required disclosure is unresolved, preserve a draft and report it.
+1. Process one post at a time. Before assigning a position to a new post, use the latest collection picker to prevent collisions.
+2. After upload and collection selection, recheck the title, five hashtags, covers, chapters and collection position. Collection changes can reset permissions. Check 公开 and 不允许保存 last. Use 无需添加自主声明 only when appropriate and permitted. If a required disclosure is unresolved, preserve a draft and report it. Recheck disclosure and saving permissions after reopening a draft or changing collections.
 3. For scheduled posts, verify 定时发布, the minute and date after closing the picker and the live availability immediately before submitting. Resolve blocking notices. Submit the authorized post once. Never fall back to immediate posting.
-4. Verify title, date, time, tags and status in work management. Reconcile ambiguous results or timeouts there before any retry. Pending review is an existing submission. Verify actual membership and order in 作品合集 → 编辑合集, including earlier posts. If locked until publication, keep the schedule intact and report the gap. Only schedule follow-up work when authorized. Never delete and repost to repair membership.
-5. Return the management link, cover location and each post's Beijing time, status, verified collection, chapter count and exceptions. Distinguish plans, drafts, pending review, scheduled and public posts.
+4. An explicit 「发布成功」 completes submission. Record the Beijing time and exact receipt, then end platform work for that post. Unless separately requested, do not reopen work management or collections, poll review or visibility, or schedule follow-up checks. Reuse existing success receipts without resubmitting. Only if the result is ambiguous or timed out without a receipt, check work management to determine whether submission went through. Never retry an uncertain submission. Pending review counts as submitted.
+5. Report the title, Beijing time, exact receipt, selected collection, chapter count, cover location and exceptions. Do not infer approval, public visibility or confirmed collection membership from the success message.

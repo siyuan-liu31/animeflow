@@ -1,4 +1,5 @@
 """Synthetic local fixtures for module hand-off and release checks."""
+import csv
 import json
 from pathlib import Path
 import re
@@ -12,6 +13,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 RETIME = ROOT / "skills/anime-recap/scripts/retime_subtitles.py"
 MARKERS = ROOT / "skills/anime-mv/scripts/markers_to_plan.py"
+MV_TEXT = ROOT / "skills/anime-mv/scripts/mv_text.py"
+SHOT_CURVE = ROOT / "skills/anime-mv/scripts/shot_curve.py"
 FRAMES = ROOT / "skills/jianying-anime-edit/scripts/timeline.py"
 CHECK = ROOT / "shared/check_delivery.py"
 
@@ -75,6 +78,132 @@ class Workflow(unittest.TestCase):
             self.write("m.json",{"fps":30,"cuts_ms":marks})
             self.invoke(MARKERS,"m.json","out.json",ok=False)
             self.assertFalse((self.work / "out.json").exists())
+
+    def test_compact_before_interpolating_without_crossing_cuts(self):
+        shots = [
+            {"source": "甲", "in": 20, "out": 25, "drop": [21], "end": 7,
+             "anchors": [[2, 22], [4, 22]]},
+            {"source": "乙", "in": 8, "out": 10, "end": 10},
+            {"source": "丙", "in": 2, "out": 3, "end": 11},
+        ]
+        self.write("shots.json", {"fps": 60, "shots": shots})
+        info = json.loads(self.invoke(SHOT_CURVE, "shots.json", "mapped"))
+        self.assertEqual((info["frames"], info["kept"], info["excluded"]), (11, 7, 1))
+
+        def rows(name):
+            with (self.work / "mapped" / (name + ".csv")).open(encoding="utf-8") as f:
+                return list(csv.DictReader(f))
+
+        kept = rows("keep")
+        self.assertEqual([int(k["original"]) for k in kept], [20, 22, 23, 24, 8, 9, 2])
+        positions = [float(c["source_frame"]) for c in rows("curve")]
+        self.assertEqual(positions, [0, .5, 1, 1, 1, 2, 3, 4, 4.5, 5, 6])
+        trace = rows("trace")
+        self.assertEqual([int(t["output_frame"]) for t in trace], list(range(11)))
+        self.assertEqual((trace[1]["original_left"], trace[1]["original_right"]), ("20", "22"))
+        self.assertEqual((trace[6]["original_right"], trace[7]["original_left"]), ("24", "8"))
+        self.invoke(SHOT_CURVE, "shots.json", "mapped", ok=False)
+        self.assertEqual(rows("keep"), kept)
+
+    def test_invalid_compaction_fails_before_output(self):
+        for change in [{"drop": [0, 0]}, {"drop": [0, 1, 2]}, {"drop": [3]},
+                       {"drop": [1], "anchors": [[2, 1]]}, {"anchors": [[3, 2], [4, 1]]},
+                       {"anchors": [[5, 2]]}, {"end": 1}, {"end": True}]:
+            shot = {"source": "x", "in": 0, "out": 3, "end": 6, **change}
+            self.write("shots.json", {"fps": "60000/1001", "shots": [shot]})
+            self.invoke(SHOT_CURVE, "shots.json", "mapped", ok=False)
+            self.assertFalse((self.work / "mapped").exists())
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+    def test_packing_matches_native_frames_and_rejects_wrong_input_length(self):
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
+                        "testsrc2=size=128x72:rate=25", "-frames:v", "9", "-color_range", "tv",
+                        "-colorspace", "bt709", "-c:v", "ffv1", "graded.mkv"],
+                       cwd=self.work, check=True)
+        config = {"fps": 60, "shots": [
+            {"source": "a", "in": 20, "out": 25, "end": 12, "drop": [21]},
+            {"source": "b", "in": 7, "out": 11, "end": 21, "drop": [9]}]}
+        self.write("m.json", config)
+        info = json.loads(self.invoke(SHOT_CURVE, "m.json", "out", "--graded", "graded.mkv"))
+        self.assertTrue(info["packed_verified"])
+        self.assertEqual(info["kept"], 7)
+
+        def decode(path):
+            data = subprocess.check_output(["ffmpeg", "-v", "error", "-i", path,
+                                            "-f", "rawvideo", "-"], cwd=self.work)
+            size = 128 * 72 * 3 // 2
+            return [data[i:i + size] for i in range(0, len(data), size)]
+
+        original = decode("graded.mkv")
+        self.assertEqual(decode("out/packed.mp4"), [original[i] for i in (0, 2, 3, 4, 5, 6, 8)])
+        config["shots"][1]["out"] = 12
+        self.write("m.json", config)
+        self.invoke(SHOT_CURVE, "m.json", "bad", "--graded", "graded.mkv", ok=False)
+        self.assertFalse((self.work / "bad").exists())
+        self.invoke(SHOT_CURVE, "m.json", "bad")
+        self.assertTrue((self.work / "bad/curve.csv").is_file())
+
+    def test_invalid_text_rates_report_usage_errors(self):
+        for fps in ("1/0", "0", "-1"):
+            self.invoke(MV_TEXT, "bad.mov", "--fps", fps, "--title", "Test",
+                        "--seconds", "1", "--font", "stub.ttf", ok=False)
+        self.assertFalse((self.work / "bad.mov").exists())
+
+    def test_music_cues_use_frame_starts_and_phrase_times(self):
+        from fractions import Fraction
+        load = runpy.run_path(str(MV_TEXT))["read_cues"]
+        self.write("line.srt", "\ufeff1\n00:00:00,000 --> 00:00:00,100\nA B\n\n"
+                               "2\n00:00:00,101 --> 00:00:01,001\nC\n")
+        cues = load(self.work/"line.srt", Fraction(30000, 1001), 30, {"1": 45})
+        self.assertEqual(cues, [(0, 3, "A B", 0, 100, 45), (4, 30, "C", 101, 1001, None)])
+        for pins in ({"1": 100}, {"1": False}, {"3": 40}, {"2": 330}):
+            with self.assertRaises(ValueError):
+                load(self.work/"line.srt", Fraction(30000, 1001), 30, pins)
+
+    def test_music_rejects_bad_cues_before_encoding(self):
+        for tail in ("00:00:00,400 --> 00:00:00,510", "00:00:00,501 --> 00:00:00,502",
+                     "00:00:00,510 --> 00:00:01,001", "00:00:00,510 --> 00:00:00,800\nextra"):
+            self.write("bad.srt", "1\n00:00:00,000 --> 00:00:00,500\nA\n\n2\n" + tail + "\nB\n")
+            self.invoke(MV_TEXT, "bad.mov", "--fps", "60", "--frames", "60", "--srt", "bad.srt",
+                        "--font", "stub.ttf", ok=False)
+            self.assertFalse((self.work/"bad.mov").exists())
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+    def test_transparent_layers_and_zero_pickup(self):
+        try:
+            from PIL import ImageFont
+            font = ImageFont.load_default(size=20).font_bytes
+        except (ImportError, TypeError, AttributeError):
+            self.skipTest("Needs Pillow with bundled scalable font")
+        (self.work/"font.ttf").write_bytes(font)
+        opts = ["--fps", "30000/1001", "--font", "font.ttf"]
+        self.write("lyric.srt", "1\n00:00:00,000 --> 00:00:00,300\nA B\n")
+        self.write("pins.json", {"1": 140})
+        self.invoke(MV_TEXT, "line.mov", "--srt", "lyric.srt", "--frames", "12",
+                    "--pins", "pins.json", *opts)
+        self.invoke(MV_TEXT, "title.mov", "--title", "Title", "--credit", "Artist",
+                    "--seconds", "1", *opts)
+        for file, count in (("line.mov", 12), ("title.mov", 30)):
+            stream = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-show_streams", "-of", "json", file],
+                cwd=self.work))["streams"]
+            self.assertEqual(len(stream), 1)
+            self.assertEqual(stream[0]["avg_frame_rate"], "30000/1001")
+            self.assertEqual(int(stream[0]["nb_frames"]), count)
+            raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", file, "-vf",
+                                           "alphaextract,scale=180:32", "-pix_fmt", "gray",
+                                           "-f", "rawvideo", "-"], cwd=self.work)
+            stride = 180*32
+            levels = [max(raw[i:i+stride]) for i in range(0, len(raw), stride)]
+            self.assertEqual(len(levels), count)
+            self.assertGreater(levels[0], 150)
+            self.assertEqual(levels[:3], [levels[0]] * 3)
+            self.assertLess(levels[-1], levels[0])
+            if file == "line.mov":
+                self.assertEqual(levels[-3:], [0]*3)
+        original = (self.work/"title.mov").read_bytes()
+        self.invoke(MV_TEXT, "title.mov", "--title", "Other", "--seconds", "1", *opts, ok=False)
+        self.assertEqual((self.work/"title.mov").read_bytes(), original)
 
     def test_daily_news_skill_installs_without_other_skills(self):
         source = ROOT / "skills/anime-news-daily"

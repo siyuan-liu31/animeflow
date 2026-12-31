@@ -18,7 +18,7 @@ ALLOWED = {
 for name, files in {
     "douyin-publish": ["scripts/plan.py"],
     "anime-recap": ["references/delivery.md", "references/story.md", "scripts/retime_subtitles.py"],
-    "anime-mv": ["references/continuity.md", "references/markers.md", "scripts/markers_to_plan.py"],
+    "anime-mv": ["references/continuity.md", "references/finishing.md", "scripts/mv_text.py", "references/generated-story.md", "references/markers.md", "scripts/markers_to_plan.py", "scripts/shot_curve.py"],
     "anime-news-daily": ["references/editorial.md", "references/delivery.md"],
     "jianying-anime-edit": ["references/speed.md", "references/edit.md", "references/tools.md", "scripts/inventory.py",
                            "scripts/timeline.py", "scripts/check_native.py", "scripts/motion.py", "scripts/effect_log.py", "references/effects.md",

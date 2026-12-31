@@ -1,4 +1,4 @@
 interface:
   display_name: "AnimeFlow · Recaps"
-  short_description: "Verify the story and map narration to dialogue and captions"
+  short_description: "核实剧情、撰写人物解说和多季回顾，安排原声、分镜、配乐混音和字幕"
   default_prompt: "Use $anime-recap to verify the plot and write a read-aloud script with shot and dialogue cues."

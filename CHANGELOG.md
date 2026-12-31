@@ -1,5 +1,12 @@
 # 更新记录
 
+## 未发布 · Unreleased
+
+- MV 支持按原片帧号排除冗余帧、固定动作落点并校验无损选段。新增透明歌名和歌词图层工具、剧情镜头与返修指南。
+- 补充解说混音、片名标注、日报配音补救和字幕复核。抖音发布按账号与期日核对回执，避免重复投稿。
+- Map approved source frames to VCut curves, verify optional lossless packing and render transparent title or lyric layers. Added guidance for narrative shots and repairs.
+- Updated recap mixing, bulletin narration and caption checks. Reuse verified Douyin receipts to prevent duplicate submissions.
+
 ## v0.8.0 · 2026-12-25 · 漫剪风格与打击卡点
 
 - 漫剪按指定类型选用唯美卡点流、立体冲击流、情绪剧情流或动态漫画流。立体冲击流涵盖接触帧、文字闪色、前后遮挡和景深运镜。

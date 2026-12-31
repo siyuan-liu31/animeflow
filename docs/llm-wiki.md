@@ -1,6 +1,6 @@
 # AnimeFlow 实现地图
 
-五个模块都能从各自的目录单独安装。完整仓库另外提供跨模块验收。公开包不读取个人偏好，也不包含素材、工程或工作台数据库。
+2027-01-01 已核对 MV 脚本、发布回执与分发清单。五个模块都能从各自的目录单独安装。完整仓库另外提供跨模块验收。公开包不读取个人偏好，也不包含素材、工程或工作台数据库。
 
 [漫剪按类型路由](../skills/jianying-anime-edit/SKILL.zh-CN.md)在 2026-12-25 核对。唯美卡点流、立体冲击流、情绪剧情流、动态漫画流各有独立方法页。指定单一类型只加载该页。立体冲击流的 [impact_curve.py](../skills/jianying-anime-edit/scripts/impact_curve.py) 将全片帧与单镜姿态映射为从零开始的 VCut 曲线 CSV，使用 hits 复核指定起音和接触帧。脚本不分析媒体。对半帧歧义分别报告 `first_nearest` 和 `first_strict`，最后用实际解码复核。
 
@@ -10,7 +10,10 @@
 | 旁白和角色选择 | [解说](../skills/anime-recap/SKILL.zh-CN.md) | retime_subtitles.py 将源字幕区间按每段恒定速度映射到目标时间 |
 | 官宣事实、配音和 PV 原声 | [动漫资讯日报](../skills/anime-news-daily/SKILL.zh-CN.md) | 可从文字日报开始。写稿与制作参考随模块分发，按需求核对本地工具和授权后制作、验收及交付。 |
 | 已有歌曲和动作落点 | [MV](../skills/anime-mv/SKILL.zh-CN.md) | markers_to_plan.py 将已选的绝对毫秒切点转为 timeline.py 的帧表 |
-| 最终成片、字幕和已占日期 | [抖音发布](../skills/douyin-publish/SKILL.zh-CN.md) | plan.py 在本地校验文案和候选时段。授权后通过创作者中心逐条提交，并回查定时和合集位置。 |
+| 已通过的 MV 修手、叠字或改片尾 | [接触修复](../skills/anime-mv/references/continuity.zh-CN.md#接触动作穿帮)与[成片处理](../skills/anime-mv/references/finishing.zh-CN.md) | 保留局部修复。mv_text.py 从歌名与署名或单行 SRT 和可选的词组时码生成独立透明 MOV。画面与声音在最终时间线上分别处理淡出。 |
+| MV 精修与改帧率 | [原片选帧和补帧](../skills/anime-mv/references/markers.zh-CN.md#逐镜抽帧和补帧) | shot_curve.py 读取已核实的原片区间、抽除帧、成片排他终点和动作锚点，输出保留帧表、VCut 曲线和逐帧来源。可加 `--graded` 从未变速的调色选段无损抽帧并核验像素。补帧和超分由 VCut 执行。 |
+| 有歌曲，需要生成剧情或补拍 | [剧情镜头生成](../skills/anime-mv/references/generated-story.zh-CN.md) | 先区分现实与回忆，再把实唱时码映射到动作和同场景生成批次。用实得镜头复核动作、接触、接缝与尾音。 |
+| 最终成片、字幕和已占日期 | [抖音发布](../skills/douyin-publish/SKILL.zh-CN.md) | plan.py 在本地校验文案和候选时段。授权后先核对定时和合集位置，再逐条提交并保存回执。复用同账号同一期的成功回执。结果不明时先查记录，不重复提交。 |
 
 剪辑与剪映工程默认由 VCut 执行。工程查询只在唯一匹配或 ID 已确认时继续，旧草稿包仍可离线校验。项目查询、本地媒体探测、创作提交和导出是独立操作。
 
