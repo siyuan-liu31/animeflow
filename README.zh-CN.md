@@ -1,6 +1,14 @@
-# AnimeFlow · 动漫剪辑、剧情解说、资讯与 MV
+<p align="center">
+  <img src="docs/brand/animeflow.svg" width="184" height="184" alt="AnimeFlow 标志，胶片和四角星组成字母 A">
+</p>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+<h1 align="center">AnimeFlow</h1>
+
+<p align="center"><strong>动漫剪辑、剧情解说、资讯与 MV</strong></p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>
+</p>
 
 **从一段参考片开始，先看动作和卡点，再决定哪些镜头值得精修到 4K。** 已有解说稿或录音，也可以单独安装对应的 Skill。
 

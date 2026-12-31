@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREVIEW = "docs/showcase/showcase.webp"
 DIGEST = "ec91071805591170a51675c589dae47b21f5f3d92959717e1331e8c9004e61b2"
 ALLOWED = {
+    "docs/brand/animeflow.svg",
     ".gitignore", "LICENSE", "CHANGELOG.md", "README.md", "README.en.md", "README.ja.md",
     "README.ko.md", "README.zh-CN.md", "docs/llm-wiki.md", PREVIEW, "tools/check_release.py",
     "shared/check_delivery.py", "tests/test_motion.py", "tests/test_effect_log.py", "tests/test_edit_skill.py", "tests/test_animeflow.py",

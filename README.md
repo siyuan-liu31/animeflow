@@ -1,6 +1,12 @@
-# AnimeFlow
+<p align="center">
+  <img src="docs/brand/animeflow.svg" width="184" height="184" alt="AnimeFlow filmstrip A with a four-pointed star">
+</p>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+<h1 align="center">AnimeFlow</h1>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>
+</p>
 
 **Turn your footage into an anime edit, a music video or a narrated story.** Five independent Codex skills help you pick shots, plan the timing, check the result and schedule finished work on Douyin. Start with the song, a reference clip, a script or an announcement.
 

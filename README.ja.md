@@ -1,6 +1,14 @@
-# AnimeFlow · アニメ編集、あらすじ解説、MV 制作
+<p align="center">
+  <img src="docs/brand/animeflow.svg" width="184" height="184" alt="AnimeFlow のロゴ。フィルムと四芒星を組み合わせた A">
+</p>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+<h1 align="center">AnimeFlow</h1>
+
+<p align="center"><strong>アニメ編集、あらすじ解説、MV 制作</strong></p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>
+</p>
 
 目的に応じて各スキルを個別に導入できます。
 

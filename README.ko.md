@@ -1,6 +1,14 @@
-# AnimeFlow · 애니메이션 편집, 줄거리 해설과 MV 제작
+<p align="center">
+  <img src="docs/brand/animeflow.svg" width="184" height="184" alt="필름과 네 갈래 별로 A를 표현한 AnimeFlow 로고">
+</p>
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+<h1 align="center">AnimeFlow</h1>
+
+<p align="center"><strong>애니메이션 편집, 줄거리 해설과 MV 제작</strong></p>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a>
+</p>
 
 작업에 맞는 스킬을 개별 설치할 수 있습니다.
 
