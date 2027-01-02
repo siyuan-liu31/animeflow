@@ -1,5 +1,12 @@
 # 更新记录
 
+## v0.10.0 · 2027-01-02 · 编辑器选择、MV 字幕与日报授权
+
+- Choose a VCut timeline target for new edits. MV captions default to white and support optional styling. Fixed a fractional frame rate issue in lyric sweeps.
+- Check the scheduled job and account against a private local grant before unattended daily publishing.
+
+- 对接 VCut 时间线交付，保留原工程。MV 默认白字，可选雪花样式与扫色，修复 24000/1001 fps 下扫色起帧的除零问题。无人值守日报按本机授权匹配任务与账号，查重后保存回执。分发检查拦截内嵌的私人发布约定。
+
 ## v0.9.0 · 2027-01-01 · MV 精修与透明字幕
 
 - 新增 A 字胶片图标，随五个独立技能一起分发。

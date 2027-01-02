@@ -92,9 +92,12 @@ def painted(mask, top, bottom):
 def title_layer(args):
     from PIL import Image, ImageDraw
     mask = Image.new("L", TITLE)
-    lettering(mask, args.title, args.title_font or args.font, 219, 209, 1520)
+    center = 209 if args.credit or args.style == "snow" else TITLE[1] // 2
+    lettering(mask, args.title, args.title_font or args.font, 219, center, 1520)
     if args.credit:
         lettering(mask, args.credit, args.font, 83, 480, 1460, 1)
+    if args.style == "plain":
+        return painted(mask, (255, 255, 255), (255, 255, 255))
     draw = ImageDraw.Draw(mask)
     for side in (1, -1):
         draw.polygon([(860 + 60*side, 351), (860 + 590*side, 353), (860 + 60*side, 355)], fill=220)
@@ -111,16 +114,31 @@ def title_layer(args):
     return painted(mask, (255, 253, 245), (255, 222, 173))
 
 
-def lyric_layer(text, font):
+def lyric_layer(text, font, style):
     from PIL import Image, ImageDraw
     mask = Image.new("L", LYRICS)
     left, right, split = lettering(mask, text, font, 124, 128, 1540, 2)
+    if style == "plain":
+        return mask, left, right, split
     draw = ImageDraw.Draw(mask)
     for x, sign in ((left, -1), (right, 1)):
         star(draw, x + sign*61, 128, 16)
         star(draw, x + sign*94, 128, 6)
-    return (painted(mask, (255, 255, 255), (231, 245, 255)),
-            painted(mask, (255, 245, 209), (255, 212, 147)), left-96, right+96, split)
+    return mask, left-96, right+96, split
+
+
+def sweep(white, gold, left, right, split, a, b, pin, t):
+    from PIL import Image
+    start = pin if pin else a
+    finish = b - min(230, (b-start)*.18)
+    if pin is not None and t < start:
+        x = left + (split-left)*(t-a)/(start-a)
+    else:
+        x0 = split if pin else left
+        x = x0 + (right-x0)*min(1., (t-start)/(finish-start))
+    ramp = Image.new("L", (LYRICS[0], 1))
+    ramp.putdata([round(255 * ease(.5 + (x-u)/192)) for u in range(LYRICS[0])])
+    return Image.composite(gold, white, ramp.resize(LYRICS, Image.Resampling.NEAREST))
 
 
 def opacity(image, value):
@@ -132,7 +150,6 @@ def opacity(image, value):
 
 
 def render(args, total, cues):
-    from PIL import Image
     rate = float(args.fps)
     if args.title is not None:
         static = title_layer(args)
@@ -144,21 +161,19 @@ def render(args, total, cues):
     for i, (first, stop, text, a, b, pin) in enumerate(cues):
         for _ in range(tick, first):
             yield blank
-        white, gold, left, right, split = lyric_layer(text, args.font)
+        mask, left, right, split = lyric_layer(text, args.font, args.style)
+        animated = args.style == "snow" or args.pins is not None
+        if animated:
+            white = painted(mask, (255, 255, 255), (231, 245, 255))
+            gold = painted(mask, (255, 245, 209), (255, 212, 147))
+        else:
+            white = painted(mask, (255, 255, 255), (255, 255, 255))
         gap = i == len(cues)-1 or cues[i+1][0] > stop + rate * .16
         fade = min((b-a)*.3, 360 if gap else 85)
-        start = pin if pin else a
-        finish = b - min(230, (b-start)*.18)
         for n in range(first, stop):
-            t = n * 1000 / rate
-            if t < start:
-                x = left + (split-left)*(t-a)/(start-a)
-            else:
-                x0 = split if pin else left
-                x = x0 + (right-x0)*min(1., (t-start)/(finish-start))
-            ramp = Image.new("L", (LYRICS[0], 1))
-            ramp.putdata([round(255 * ease(.5 + (x-u)/192)) for u in range(LYRICS[0])])
-            frame = Image.composite(gold, white, ramp.resize(LYRICS, Image.Resampling.NEAREST))
+            # Exact cue boundaries (e.g. frame 24 at 24000/1001) must not round down.
+            t = float(n * 1000 / args.fps)
+            frame = sweep(white, gold, left, right, split, a, b, pin, t) if animated else white
             attack = 1 if first == 0 else .32 + .68*ease((t-a)/min(115, (b-a)*.25))
             yield opacity(frame, attack * ease((b-t)/fade))
         tick = stop
@@ -208,11 +223,13 @@ def main():
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--title")
     mode.add_argument("--srt", type=Path)
+    p.add_argument("--style", choices=("plain", "snow"), default="plain",
+                   help="Plain white by default. Snow adds ornaments, warm title and lyric sweep.")
     p.add_argument("--title-font", type=Path)
     p.add_argument("--credit", help="Complete credit line as displayed")
     p.add_argument("--seconds", type=positive_fraction)
     p.add_argument("--frames", type=int)
-    p.add_argument("--pins", type=Path, help="JSON mapping cue numbers to first phrase break in ms")
+    p.add_argument("--pins", type=Path, help="Enable lyric sweep. Map cue numbers to first phrase break in ms (JSON).")
     args = p.parse_args()
     try:
         if args.srt:

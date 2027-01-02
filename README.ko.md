@@ -15,12 +15,12 @@
 - [`$jianying-anime-edit`](skills/jianying-anime-edit/SKILL.zh-CN.md)는 레퍼런스의 컷과 동작에 맞춰 편집합니다.
 - [`$anime-recap`](skills/anime-recap/SKILL.zh-CN.md)은 신작 소개와 여러 시즌의 줄거리 해설에 대본, 원음, 자막을 연결합니다.
 - [`$anime-news-daily`](skills/anime-news-daily/SKILL.zh-CN.md)는 애니메이션 공식 발표를 확인하고 일일 소식의 대본, 자막과 영상 전달을 준비합니다.
-- [`$douyin-publish`](skills/douyin-publish/SKILL.zh-CN.md)는 더우인용 가로·세로 표지, 챕터, 예약 게시와 시리즈 순서를 확인합니다. v0.9.0 ZIP에 포함되어 있습니다.
+- [`$douyin-publish`](skills/douyin-publish/SKILL.zh-CN.md)는 더우인용 가로·세로 표지, 챕터, 예약 게시와 시리즈 순서를 확인합니다. v0.10.0 ZIP에 포함되어 있습니다.
 - [`$anime-mv`](skills/anime-mv/SKILL.zh-CN.md)는 보유한 음원에 동작과 가사 자막을 맞춥니다.
 
-**[AnimeFlow v0.9.0 스킬 5종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/animeflow-0.9.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.9.0)
+**[AnimeFlow v0.10.0 스킬 5종 다운로드](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/animeflow-0.10.0-skills.zip)** · [릴리스 노트 및 체크섬](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.10.0)
 
-**v0.9.0 · MV 마무리.** [컷별로 프레임을 선택하고 동작을 박자에 맞춘 뒤](skills/anime-mv/references/markers.md#native-frame-selection-and-interpolation) [투명 제목과 가사 레이어](skills/anime-mv/references/finishing.md)를 추가할 수 있습니다.
+**v0.10.0** · VCut에서 剪映, CapCut 또는 로컬 미리보기를 선택하세요. MV 자막은 기본 흰색이며 자동 게시 전에 로컬 권한을 확인합니다.
 
 **네 가지 편집 스타일.** [입체적인 타격 연출](skills/jianying-anime-edit/references/impact.md)에서는 타격 순간을 비트에 맞춥니다. 시선이 머무는 컷과 동작을 이어 붙이는 컷을 비교하고, 레퍼런스의 속도 변화를 원본에 맞춰 보세요. 보간 전 원본 프레임을 확인할 수 있습니다. [편집 안내](skills/jianying-anime-edit/references/edit.zh-CN.md) · [효과](skills/jianying-anime-edit/references/effects.zh-CN.md)
 
@@ -62,17 +62,17 @@
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다. 이전 버전 고정을 해제하고 업데이트하려면 `gh skill update jianying-anime-edit --unpin`을 사용하세요. 이 버전으로 고정하려면 `--pin v0.9.0`을 추가하세요.
+모든 프로젝트에서 사용하려면 `--scope project`를 `--scope user`로 바꾸세요. GitHub CLI로 설치한 스킬은 `gh skill update jianying-anime-edit`로 업데이트할 수 있습니다. 이전 버전 고정을 해제하고 업데이트하려면 `gh skill update jianying-anime-edit --unpin`을 사용하세요. 이 버전으로 고정하려면 `--pin v0.10.0`을 추가하세요.
 
 ### 수동으로 설치하기
 
-1. [스킬 패키지 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/animeflow-0.9.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/SHA256SUMS)
+1. [스킬 패키지 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/animeflow-0.10.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/SHA256SUMS)
 2. ZIP 또는 저장소 소스에서 필요한 스킬 폴더 전체를 대상 프로젝트의 `.agents/skills/`에 복사합니다. 일일 애니메이션 소식에는 `skills/anime-news-daily`를 사용합니다.
 3. `.agents/skills/jianying-anime-edit/SKILL.md` 파일이 있는지 확인하고 해당 프로젝트에서 새 Codex 세션을 엽니다.
 
 ## 색상 스타일
 
-편집 스킬과 별도로 [VCut Studio v0.9.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.9.0)과 FFmpeg를 설치하고 PATH에 vcut을 추가하세요. ref.mp4와 shot.mp4를 레퍼런스 영상과 원본 영상으로 바꾸세요. 기본 모드에는 모델이 필요 없습니다.
+편집 스킬과 별도로 [VCut Studio v0.10.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.10.0)과 FFmpeg를 설치하고 PATH에 vcut을 추가하세요. ref.mp4와 shot.mp4를 레퍼런스 영상과 원본 영상으로 바꾸세요. 기본 모드에는 모델이 필요 없습니다.
 
 ```sh
 vcut version
@@ -84,11 +84,11 @@ vcut color preview shot.mp4 --style Night --output review.html --run
 
 review.html에서 강도를 비교하고 승인한 설정을 JSON으로 저장하세요. 처음에는 라이브러리가 비어 있습니다. `vcut color style default Night --run`을 실행하면 이후 소스를 생략한 색 보정에 Night가 적용됩니다. 마무리 단계에서는 승인된 JSON을 `--grade`로 지정하세요.
 
-[설치 및 가져오기](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/color.md#本机调色风格库) · [선택적 CLIP 및 YOLOX 모델](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/color.md#安装可选模型)
+[설치 및 가져오기](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/color.md#本机调色风格库) · [선택적 CLIP 및 YOLOX 모델](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/color.md#安装可选模型)
 
 ## 로컬 4K 후반 작업(선택)
 
-[VCut Studio v0.9.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.9.0) · [모델 설치](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/anime.md) · [단계별 명령](skills/jianying-anime-edit/references/tools.zh-CN.md#用-vcut-精修到-4k)
+[VCut Studio v0.10.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.10.0) · [모델 설치](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/anime.md) · [단계별 명령](skills/jianying-anime-edit/references/tools.zh-CN.md#用-vcut-精修到-4k)
 
 VCut을 PATH에 추가한 뒤 기존 모델을 먼저 확인하세요. 스킬 ZIP에는 모델이 없습니다. 마지막 줄은 무음 3D 장면의 처리 계획을 보여 줍니다. 확인 후 `--run`을 추가하세요. 오디오가 있으면 `--mute`를 명시하고 편집에 쓸 원본 오디오를 보관하세요.
 

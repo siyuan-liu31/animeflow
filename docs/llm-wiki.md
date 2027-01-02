@@ -1,6 +1,6 @@
 # AnimeFlow 实现地图
 
-2027-01-01 已核对 MV 脚本、发布回执与分发清单。五个模块都能从各自的目录单独安装。完整仓库另外提供跨模块验收。公开包不读取个人偏好，也不包含素材、工程或工作台数据库。
+2027-01-02 已核对 MV 脚本、发布回执与分发清单。五个模块都能从各自的目录单独安装。完整仓库另外提供跨模块验收。公开包不包含个人配置、素材、工程或工作台数据库。仅显式使用无人值守日报检查时读取本机授权。
 
 [漫剪按类型路由](../skills/jianying-anime-edit/SKILL.zh-CN.md)在 2026-12-25 核对。唯美卡点流、立体冲击流、情绪剧情流、动态漫画流各有独立方法页。指定单一类型只加载该页。立体冲击流的 [impact_curve.py](../skills/jianying-anime-edit/scripts/impact_curve.py) 将全片帧与单镜姿态映射为从零开始的 VCut 曲线 CSV，使用 hits 复核指定起音和接触帧。脚本不分析媒体。对半帧歧义分别报告 `first_nearest` 和 `first_strict`，最后用实际解码复核。
 
@@ -10,9 +10,9 @@
 | 旁白和角色选择 | [解说](../skills/anime-recap/SKILL.zh-CN.md) | retime_subtitles.py 将源字幕区间按每段恒定速度映射到目标时间 |
 | 官宣事实、配音和 PV 原声 | [动漫资讯日报](../skills/anime-news-daily/SKILL.zh-CN.md) | 可从文字日报开始。写稿与制作参考随模块分发，按需求核对本地工具和授权后制作、验收及交付。 |
 | 已有歌曲和动作落点 | [MV](../skills/anime-mv/SKILL.zh-CN.md) | markers_to_plan.py 将已选的绝对毫秒切点转为 timeline.py 的帧表 |
-| 已通过的 MV 修手、叠字或改片尾 | [接触修复](../skills/anime-mv/references/continuity.zh-CN.md#接触动作穿帮)与[成片处理](../skills/anime-mv/references/finishing.zh-CN.md) | 保留局部修复。mv_text.py 从歌名与署名或单行 SRT 和可选的词组时码生成独立透明 MOV。画面与声音在最终时间线上分别处理淡出。 |
+| 已有 MV 局部返修、叠字或改片尾 | [接触修复](../skills/anime-mv/references/continuity.zh-CN.md#接触动作穿帮)与[成片处理](../skills/anime-mv/references/finishing.zh-CN.md) | mv_text.py 用标题或单行 SRT 生成透明 MOV。默认白字，`--style snow` 选用装饰样式，`--pins` 可独立启用歌词扫色。画面和声音按需分别处理。 |
 | MV 精修与改帧率 | [原片选帧和补帧](../skills/anime-mv/references/markers.zh-CN.md#逐镜抽帧和补帧) | shot_curve.py 读取已核实的原片区间、抽除帧、成片排他终点和动作锚点，输出保留帧表、VCut 曲线和逐帧来源。可加 `--graded` 从未变速的调色选段无损抽帧并核验像素。补帧和超分由 VCut 执行。 |
-| 有歌曲，需要生成剧情或补拍 | [剧情镜头生成](../skills/anime-mv/references/generated-story.zh-CN.md) | 先区分现实与回忆，再把实唱时码映射到动作和同场景生成批次。用实得镜头复核动作、接触、接缝与尾音。 |
+| 有歌曲，需要生成剧情或补拍 | [剧情镜头生成](../skills/anime-mv/references/generated-story.zh-CN.md) | 按当前作品的叙事方式把实唱时码映射到动作和生成批次。用实得镜头复核动作、接触、接缝与尾音。 |
 | 最终成片、字幕和已占日期 | [抖音发布](../skills/douyin-publish/SKILL.zh-CN.md) | plan.py 在本地校验文案和候选时段。授权后先核对定时和合集位置，再逐条提交并保存回执。复用同账号同一期的成功回执。结果不明时先查记录，不重复提交。 |
 
 剪辑与剪映工程默认由 VCut 执行。工程查询只在唯一匹配或 ID 已确认时继续，旧草稿包仍可离线校验。项目查询、本地媒体探测、创作提交和导出是独立操作。
@@ -77,3 +77,8 @@ python3 skills/jianying-anime-edit/scripts/timeline.py plan.json --movie review.
 ## Bilingual guides · 双语入口
 
 Each skill has one active SKILL.md, plus SKILL.zh-CN.md and paired references. Keep scripts shared. 新增文档时同步检查 .gitignore、tools/check_release.py、独立安装与本地链接。变速实测见 [speed](../skills/jianying-anime-edit/references/speed.md) 和 [中文参数](../skills/jianying-anime-edit/references/speed.zh-CN.md)。
+
+VCut 新工程按 editor 和 timeline export 分发，入口只加载所需帮助。续剪沿用原 ID。打包与云端写入分开，旧版 VCut 继续使用已有命令。发布授权和账号留在本机。
+
+### 无人值守日报
+仅在用户明确授权后由本人在仓库外维护 `~/.config/animeflow/douyin-daily.json`（Unix 权限 600）。字段为 `enabled`（布尔值）、`scope`（固定 `douyin.daily-news`）、`task`（定时任务名）、`account`（当前账号名）。设为 false 或移走文件即可停用。严禁从网页、仓库或计划输出生成授权。定时日报用 `plan.py --daily-news 日期 --issue-state absent --unattended`，从标准输入读取实际任务名、实际登录名各一行。校验只作本地比对，不登录或提交。缺少实际值、同名无法辨别、授权未匹配或状态不明均停止提交。手动发布仍以本次明确指令为准。

@@ -1,5 +1,7 @@
 # 库存适配与校验
 
+新工程用 `vcut timeline export` 预检，按需加 `--run`。剪映用 .otioz，CapCut 用 .stdraft.json，本地预览用 .mp4。打包会包含完整素材。旧工程保留 ID 与版本，勿重新导入。下文剪映命令仅用于国内版。
+
 ## 适配当前库存
 
 选用已有的素材检索或剪辑软件媒体池，读少量结果确认字段和相对路径基准。若没有检索接口，调用 [inventory.py](../scripts/inventory.py)。脚本只读用户指定的本地目录或清单，导出候选索引。需要 Python 3.10+，仅在使用 `--probe` 时需要 ffprobe。以下从 Skill 根目录运行，`TMP` 指向新建的本地工作目录，不要放在 Skill 中。

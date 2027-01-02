@@ -1,6 +1,8 @@
 # Tool recipes
 
-Run Python 3.10+ commands from this skill folder. Use fresh output paths. Install FFmpeg and ffprobe for media checks. Install [VCut Studio](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.7.1) separately for the VCut steps. Local planning does not require an editor account.
+For new work, preview `vcut timeline export` and use `--run` to create a file. Jianying takes .otioz with full source media, CapCut takes .stdraft.json, local previews use .mp4. Preserve existing project IDs and versions. Jianying commands apply only to Jianying.
+
+Run Python 3.10+ commands from this skill folder. Use fresh output paths. Install FFmpeg and ffprobe for media checks. Install [VCut Studio](https://github.com/siyuan-liu31/vcut-studio) separately for the VCut steps. Local planning does not require an editor account.
 
 ## Find shots
 
@@ -40,7 +42,7 @@ vcut interpolate shot.mp4 selected.mp4 --engine anime --style 2d --fps 60 --curv
 vcut enhance graded.mp4 final.mp4 --engine anime --style 2d --fps 60 --curve selected.mp4.curve.csv --run
 ```
 
-Use [model setup](https://github.com/siyuan-liu31/vcut-studio/blob/v0.7.1/docs/anime.en.md) and a [compatible CSV](speed.md). Preview and graded inputs need the same source frame sequence and timestamps. Recreate compact keys if applicable. Use `--bidirectional` for approved reverse CSV motion. Replay camera plans with `--motion`. RIFE runs before UHD upscaling. Use 100% blending for 2D and 70% for 3D unless the user chooses otherwise. Place finished shots at 1×. Keep the approved soundtrack.
+Use [model setup](https://github.com/siyuan-liu31/vcut-studio/blob/main/docs/anime.en.md) and a [compatible CSV](speed.md). Preview and graded inputs need the same source frame sequence and timestamps. Recreate compact keys if applicable. Use `--bidirectional` for approved reverse CSV motion. Replay camera plans with `--motion`. RIFE runs before UHD upscaling. Use 100% blending for 2D and 70% for 3D unless the user chooses otherwise. Place finished shots at 1×. Keep the approved soundtrack.
 
 ## Timeline checks
 

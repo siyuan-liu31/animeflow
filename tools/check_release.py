@@ -53,7 +53,12 @@ def inspect(name, data):
         content = data.decode("utf-8")
     except UnicodeError:
         return ["invalid UTF-8"]
-    return [label for label, pattern in PATTERNS.items() if re.search(pattern, content)]
+    issues = [label for label, pattern in PATTERNS.items() if re.search(pattern, content)]
+    if name.startswith("skills/") and name.endswith((".md", ".yaml")) and re.search(
+            r"已获(?:得)?长期授权|has standing authorization|用(?:已登录的)?「[^」]+」账号|"
+            r"unattended publishing to \S+|signed-in account [`“][^`”]+[`”]", content, re.I):
+        issues.append("embedded publishing grant or account")
+    return issues
 
 
 def audit(ref=None):

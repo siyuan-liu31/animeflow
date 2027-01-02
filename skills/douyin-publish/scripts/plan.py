@@ -1,11 +1,31 @@
 """Offline Douyin slot planner and optional metadata checks. No browser or uploads."""
 import argparse
 import json
+import os
+import stat
+import sys
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
 CST = timezone(timedelta(hours=8))
 REQUIRED = {"#二次元", "#动漫推荐", "#充能计划"}
+
+
+def matches_daily_grant(task, account):
+    """Compare observed values locally. Never print or infer the expected account."""
+    path = Path.home() / ".config/animeflow/douyin-daily.json"
+    try:
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_size > 4096:
+            return False
+        if os.name == "posix" and (info.st_uid != os.getuid() or info.st_mode & 0o077):
+            return False
+        grant = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return (bool(task.strip() and account.strip()) and isinstance(grant, dict)
+            and grant.get("enabled") is True and grant.get("scope") == "douyin.daily-news"
+            and grant.get("task") == task and grant.get("account") == account)
 
 
 def news_plan(edition, now, state):
@@ -86,6 +106,8 @@ def main():
                         help="check a ready bulletin for YYYY-MM-DD (Beijing time)")
     parser.add_argument("--issue-state", choices=("absent", "exists", "unknown"),
                         help="result of your account and edition check, defaults to unknown")
+    parser.add_argument("--unattended", action="store_true",
+                        help="daily news only, read actual task name and signed-in account on separate stdin lines")
     parser.add_argument("--busy", type=date.fromisoformat, action="append", default=[],
                         help="occupied YYYY-MM-DD, repeat for every occupied day")
     parser.add_argument("--start", type=date.fromisoformat, help="first allowed date, inclusive")
@@ -96,6 +118,8 @@ def main():
     parser.add_argument("--days", type=int, help="maximum scheduling window (default 14)")
     args = parser.parse_args()
     try:
+        if args.unattended and (not args.daily_news or args.now is not None):
+            parser.error("--unattended requires --daily-news and the real clock")
         count = args.count
         if args.check:
             posts = json.loads(args.check.read_text(encoding="utf-8-sig"))
@@ -114,6 +138,10 @@ def main():
                     or args.days is not None or args.hours is not None):
                 parser.error("Use --issue-state for the daily edition instead of ordinary booking options")
             plan = news_plan(args.daily_news, now, args.issue_state)
+            if args.unattended and plan["action"] == "immediate":
+                task, account = (sys.stdin.readline().rstrip("\r\n") for _ in range(2))
+                if not matches_daily_grant(task, account):
+                    plan["action"] = "verify"
             print(json.dumps(plan))
             return 1 if plan["action"] in {"wrong_date", "verify"} else 0
         if args.issue_state is not None:

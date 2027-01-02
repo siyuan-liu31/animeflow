@@ -12,9 +12,9 @@
 
 **从一段参考片开始，先看动作和卡点，再决定哪些镜头值得精修到 4K。** 已有解说稿或录音，也可以单独安装对应的 Skill。
 
-**[下载 v0.9.0 技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/animeflow-0.9.0-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.9.0)
+**[下载 v0.10.0 技能包](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/animeflow-0.10.0-skills.zip)** · [安装与升级](#安装) · [4K 精修](#本地-4k-精修) · [版本与校验值](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.10.0)
 
-**v0.9.0 · MV 精修。** [逐镜选帧并固定动作落点](skills/anime-mv/references/markers.zh-CN.md#逐镜抽帧和补帧)，再给定稿叠加[透明歌名和随唱歌词](skills/anime-mv/references/finishing.zh-CN.md)。
+**v0.10.0** · 用 VCut 选择剪映、CapCut 或本地预览。MV 字幕默认白字，定时日报发布前核对本机授权。
 
 **按风格选择漫剪方法。** 指定[唯美卡点流](skills/jianying-anime-edit/references/beauty.zh-CN.md)、[立体冲击流](skills/jianying-anime-edit/references/impact.zh-CN.md)、[情绪剧情流](skills/jianying-anime-edit/references/story.zh-CN.md)或[动态漫画流](skills/jianying-anime-edit/references/manga.zh-CN.md)，返修时沿用已选类型。可以直接用中文提问。
 
@@ -57,7 +57,7 @@
 
 > 用 $jianying-anime-edit 根据现有音轨和素材，先给我两种剪法。一种靠动作接剪，另一种尝试变速或回放。说明各自的情绪、选镜依据和风险，先不渲染。
 
-执行参考分析或音轨特效规划需要 [VCut v0.9.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.9.0)、FFmpeg 和动漫引擎 Python 环境。用 `vcut fx list` 看可用效果。仅做创意规划无需模型，自动建议需人工复核。个人复盘保存在本机，不随 Skill 分发。
+执行参考分析或音轨特效规划需要 [VCut v0.10.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.10.0)、FFmpeg 和动漫引擎 Python 环境。用 `vcut fx list` 看可用效果。仅做创意规划无需模型，自动建议需人工复核。个人复盘保存在本机，不随 Skill 分发。
 
 [漫剪动效脚本](skills/jianying-anime-edit/scripts/motion.py) 读取参考运动，估算速度、回放和镜头变换，再扣除目标镜头已有的运动。可对比仅变速、跟参考运镜、冲击特写三版。需要支持 `vcut help motion` 的 VCut 构建。见[逐镜操作](skills/jianying-anime-edit/references/tools.zh-CN.md#参考运动与变速运镜)。
 
@@ -85,17 +85,17 @@ gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 
 例如，只安装「动漫资讯日报」可运行 `gh skill install siyuan-liu31/animeflow anime-news-daily --agent codex --scope project`。安装本身无需配音账号、编辑器或调度设置。需要跨项目使用时，可以选择 `--scope user`。装完后新开 Codex 会话。
 
-**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定此版时，首次安装命令末尾加 `--pin v0.9.0`。
+**已有安装**　先备份个人修改。通过 GitHub CLI 安装的漫剪 Skill 可用 `gh skill update jianying-anime-edit` 更新。曾用 `--pin` 固定旧版且希望跟随最新版时，用 `gh skill update jianying-anime-edit --unpin`。需要固定此版时，首次安装命令末尾加 `--pin v0.10.0`。
 
 ### 手动安装
 
-1. [下载技能包 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/animeflow-0.9.0-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/SHA256SUMS) 核对后解压。
+1. [下载技能包 ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/animeflow-0.10.0-skills.zip)，按 [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/SHA256SUMS) 核对后解压。
 2. 将 ZIP 或仓库源码 `skills/` 下需要的模块文件夹完整复制到项目的 `.agents/skills/`。动漫资讯日报对应 `skills/anime-news-daily`。手动升级先备份旧目录，保留个人修改，再换入新目录。
 3. 例如漫剪入口应为 `.agents/skills/jianying-anime-edit/SKILL.md`。在项目中新开 Codex 会话，用下面的示例试剪。
 
 ## 调色风格库
 
-先安装漫剪 Skill，再单独安装 [VCut Studio v0.9.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.9.0) 和 FFmpeg。将 vcut 加入 PATH，打开终端，把 ref.mp4 换成参考片、shot.mp4 换成干净的目标片。基础调色无需模型。
+先安装漫剪 Skill，再单独安装 [VCut Studio v0.10.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.10.0) 和 FFmpeg。将 vcut 加入 PATH，打开终端，把 ref.mp4 换成参考片、shot.mp4 换成干净的目标片。基础调色无需模型。
 
 ```sh
 vcut version
@@ -107,13 +107,13 @@ vcut color preview shot.mp4 --style Night --output review.html --run
 
 打开 review.html 并排比较强度，选择合适的版本并保存参数。新装风格库为空。想在后续调色时复用 Night，可执行 `vcut color style default Night --run`，下次省略来源即可。只对当前片使用时保留 `--style Night`。普通剪辑、补帧和超分不自动套色。
 
-[风格库安装、导入与切换](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/color.md#本机调色风格库) · [CLIP 与 YOLOX 可选模型](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/color.md#安装可选模型) · [粗剪与精修复用](skills/jianying-anime-edit/references/tools.zh-CN.md#参考视频调色)
+[风格库安装、导入与切换](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/color.md#本机调色风格库) · [CLIP 与 YOLOX 可选模型](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/color.md#安装可选模型) · [粗剪与精修复用](skills/jianying-anime-edit/references/tools.zh-CN.md#参考视频调色)
 
 > 用 $jianying-anime-edit 给这段素材套用 Night 风格，先交一版可比较强度的预览。保留原片，等我确认后再精修。
 
 ## 本地 4K 精修
 
-精修时回到审核通过的原始选段。安装 [VCut Studio v0.9.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.9.0) 并将 `vcut` 加入 PATH。已有模型先运行前两行检查，返回 `{"ready":["anime"]}` 即可复用。首次配置按[模型安装指南](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/anime.md)准备 FFmpeg、Python 环境和两个模型。技能包不含引擎或权重。
+精修时回到审核通过的原始选段。安装 [VCut Studio v0.10.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.10.0) 并将 `vcut` 加入 PATH。已有模型先运行前两行检查，返回 `{"ready":["anime"]}` 即可复用。首次配置按[模型安装指南](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/anime.md)准备 FFmpeg、Python 环境和两个模型。技能包不含引擎或权重。
 
 用自己的静音短片替换 `input.mp4`。第三行预览 3D 镜头的处理计划。
 

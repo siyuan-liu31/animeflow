@@ -1,5 +1,7 @@
 # Produce and check a dated edition
 
+For new work, preview `vcut timeline export` and use `--run` to create a file. Jianying takes .otioz with full source media, CapCut takes .stdraft.json, local previews use .mp4. Preserve existing project IDs and versions. Jianying commands apply only to Jianying.
+
 1. Keep a dated folder and identify the last completed stage. Record cutoff, sources, corrections, script version, trailer rights, in/out points and intended platform. Check the existing project, timeline and tasks before generating anything.
 2. Use only approved footage, audio, voice and services. Keep downloads, scheduling, external transfers, fees and upload permissions separate. Retain a text package if production is blocked.
 3. Record the narration or use the supplied recording. Time a sentence to each visible fact. Let narration end before a trailer line. Keep original dialogue, voice, music, effects, captions and title tracks editable. Check intelligibility at normal playback.

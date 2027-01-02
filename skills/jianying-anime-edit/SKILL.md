@@ -5,7 +5,7 @@ description: Route 唯美卡点流, 立体冲击流, 情绪剧情流 and 动态�
 
 # AnimeFlow · Beat editing
 
-Respond in the user’s language. Use this guide in any language. For extra detail in Chinese, consult only the relevant section of `SKILL.zh-CN.md` or the matching .zh-CN.md reference.
+Reply in the user’s language. For Chinese, read only the relevant section of `SKILL.zh-CN.md` or its linked guide.
 
 ## Choose the editing style first
 
@@ -21,7 +21,7 @@ For an explicit style, read only its linked guide. In Chinese use the Chinese co
 Once selected, skip generic style discovery, unrelated examples and full effect catalogs. Supplement only with current project instructions and records, required tool details and review steps. Keep explicitly styled edits here even with music, narrative or panels. For file lookup, opening projects or discussing labels, skip production guides. Otherwise reuse the current project's explicit choice. For new edits ask once only if the choice matters and has not been delegated.
 
 ## Start with the edit
-1. Identify the approved media, master audio, aspect ratio, frame rate, target length, requested stage and current timeline. Preserve previous versions. For advice, stay at the planning stage. Where a project exists, confirm its name, type, ID and timeline. Use VCut for local work and supported editor actions. Check permissions before sending media, spending credits or exporting.
+1. Identify the approved media, master audio, aspect ratio, frame rate, target length, requested stage and current timeline. Preserve previous versions. For advice, stay at the planning stage. Where a project exists, confirm its name, type, ID and timeline. For a new edit, use `vcut editor` and `vcut help timeline` when available. Keep revisions in the original editor. Prefer CLI and load only the selected command. Check permissions before sending media, spending credits or exporting.
 2. For unclassified edits read [editing and review](references/edit.md). Map the reference by frame, separating hard cuts from holds, flashes, camera changes and replay. For a tutorial, isolate the actual demonstration. Keep the structure the user requested while choosing distinct footage. For music alone, mark actual accents and phrases before choosing subjects.
 3. Work backward from the pose the viewer should see. For a suspended beat, move quickly into it and ease down to visible micro-motion. Check subject and camera independently. For a moving match cut, carry direction, scale, angle, eye position and action phase across people. Verify screen left and right. Let a small action end early if it cannot carry another beat.
 4. For unclassified ramps or revisions open [speed examples](references/speed.md). For unclassified one-frame leads or late bounces, [check the cut, drum and rebound separately](references/speed.md#cut-early-and-rebound-on-the-beat). For unclassified effects read the [effect library](references/effects.md) and check `python3 scripts/effect_log.py show` locally. Test retiming alone before adding camera moves and transitions. Use the [tool recipes](references/tools.md) for inventory, reference motion, project checks and refinement.

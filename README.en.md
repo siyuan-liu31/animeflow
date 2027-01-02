@@ -10,9 +10,9 @@
 
 **Turn your footage into an anime edit, a music video or a narrated story.** Five independent Codex skills help you pick shots, plan the timing, check the result and schedule finished work on Douyin. Start with the song, a reference clip, a script or an announcement.
 
-**[Download v0.9.0 · five skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/animeflow-0.9.0-skills.zip)** · [Install](#installation) · [Try an edit](#examples) · [Timing reference](skills/jianying-anime-edit/references/speed.md) · [Release and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.9.0)
+**[Download v0.10.0 · five skills](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/animeflow-0.10.0-skills.zip)** · [Install](#installation) · [Try an edit](#examples) · [Timing reference](skills/jianying-anime-edit/references/speed.md) · [Release and checksum](https://github.com/siyuan-liu31/animeflow/releases/tag/v0.10.0)
 
-**New in v0.9.0** · [Pin a gesture to a beat](skills/anime-mv/references/markers.md#native-frame-selection-and-interpolation) while removing redundant frames. [Render transparent titles and timed lyrics](skills/anime-mv/references/finishing.md) over the approved master.
+**New in v0.10.0** · Choose Jianying, CapCut or local previews in VCut. MV captions default to white. Unattended daily posts check a local grant.
 
 ![Three silent excerpts from a finished edit, playing side by side](docs/showcase/showcase.webp)
 
@@ -58,17 +58,17 @@ This installs all skills available in the repository source. For one skill, repl
 gh skill install siyuan-liu31/animeflow --all --agent codex --scope project
 ```
 
-To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin this version, append `--pin v0.9.0`.
+To use the skill across projects, change `--scope project` to `--scope user`. If you installed it with GitHub CLI, run `gh skill update jianying-anime-edit` to update it. For installs pinned to an older release, use `gh skill update jianying-anime-edit --unpin` to resume tracking releases. To pin this version, append `--pin v0.10.0`.
 
 ### Install manually
 
-1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/animeflow-0.9.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.9.0/SHA256SUMS)
+1. [Download the skills ZIP](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/animeflow-0.10.0-skills.zip) · [SHA256SUMS](https://github.com/siyuan-liu31/animeflow/releases/download/v0.10.0/SHA256SUMS)
 2. Copy the entire skill folder from the ZIP or repository source into your project's `.agents/skills/` directory. Use `skills/anime-news-daily` for daily anime news. Keep the scripts and reference files together.
 3. Check that `.agents/skills/jianying-anime-edit/SKILL.md` exists, then start a new Codex session in that project.
 
 ## Local color styles
 
-Install the editing skill, [VCut Studio v0.9.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.9.0) and FFmpeg separately. Put vcut on PATH. Replace ref.mp4 with your reference and shot.mp4 with clean footage. Color matching works without models.
+Install the editing skill, [VCut Studio v0.10.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.10.0) and FFmpeg separately. Put vcut on PATH. Replace ref.mp4 with your reference and shot.mp4 with clean footage. Color matching works without models.
 
 ```sh
 vcut version
@@ -80,11 +80,11 @@ vcut color preview shot.mp4 --style Night --output review.html --run
 
 Open review.html, compare strengths and save the approved JSON. The library starts empty. Run `vcut color style default Night --run` to use Night for subsequent grading commands without an explicit source. Use the approved JSON with `--grade` during refinement.
 
-[Setup and importing styles](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/color.en.md#local-styles) · [Optional CLIP and YOLOX models](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/color.en.md#optional-vision-models)
+[Setup and importing styles](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/color.en.md#local-styles) · [Optional CLIP and YOLOX models](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/color.en.md#optional-vision-models)
 
 ## Optional local 4K refinement
 
-[VCut Studio v0.9.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.9.0) · [Model setup](https://github.com/siyuan-liu31/vcut-studio/blob/v0.9.0/docs/anime.en.md) · [Step-by-step commands](skills/jianying-anime-edit/references/tools.md#native-frames-and-finishing)
+[VCut Studio v0.10.0](https://github.com/siyuan-liu31/vcut-studio/releases/tag/v0.10.0) · [Model setup](https://github.com/siyuan-liu31/vcut-studio/blob/v0.10.0/docs/anime.en.md) · [Step-by-step commands](skills/jianying-anime-edit/references/tools.md#native-frames-and-finishing)
 
 Add VCut to PATH. Check existing models first. The ZIP includes the skills only. The last line previews a silent 3D shot. Append `--run` after review. Audio inputs require explicit `--mute`. Preserve the original audio for editing.
 

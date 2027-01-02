@@ -205,6 +205,54 @@ class Workflow(unittest.TestCase):
         self.invoke(MV_TEXT, "title.mov", "--title", "Other", "--seconds", "1", *opts, ok=False)
         self.assertEqual((self.work/"title.mov").read_bytes(), original)
 
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+    def test_music_default_text_is_neutral_and_snow_is_optional(self):
+        try:
+            from PIL import ImageFont
+            font = ImageFont.load_default(size=20).font_bytes
+        except (ImportError, TypeError, AttributeError):
+            self.skipTest("Needs Pillow with bundled scalable font")
+        (self.work/"font.ttf").write_bytes(font)
+        self.write("line.srt", "1\n00:00:00,000 --> 00:00:01,000\nTwo words\n")
+        self.write("pins.json", {"1": 350})
+
+        def preview(name, *args):
+            self.invoke(MV_TEXT, name, "--fps", "8", "--font", "font.ttf", *args)
+            return subprocess.check_output([
+                "ffmpeg", "-v", "error", "-i", name, "-vf",
+                "select=eq(n\\,0)+eq(n\\,4),scale=240:-1",
+                "-fps_mode", "passthrough", "-pix_fmt", "rgba", "-f", "rawvideo", "-"], cwd=self.work)
+
+        title = ("--title", "Title", "--credit", "Artist", "--seconds", "1")
+        lyrics = ("--srt", "line.srt", "--frames", "8")
+        plain = preview("plain.mov", *lyrics)
+        self.assertEqual(plain[:len(plain)//2], plain[len(plain)//2:])
+        pinned = preview("pinned.mov", *lyrics, "--pins", "pins.json")
+        self.assertNotEqual(pinned[:len(pinned)//2], pinned[len(pinned)//2:])
+        for case, opts in (("title", title), ("lyrics", lyrics)):
+            with self.subTest(layer=case):
+                regular = preview("default-" + case + ".mov", *opts)
+                snow = preview("snow-" + case + ".mov", *opts, "--style", "snow")
+                self.assertGreater(sum(snow[3::4]), sum(regular[3::4]))
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs FFmpeg")
+    def test_sweep_on_fractional_fps_boundary(self):
+        try:
+            from PIL import ImageFont
+            font = ImageFont.load_default(size=20).font_bytes
+        except (ImportError, TypeError, AttributeError):
+            self.skipTest("Needs Pillow with bundled scalable font")
+        (self.work / "font.ttf").write_bytes(font)
+        self.write("edge.srt", "1\n00:00:01,001 --> 00:00:01,080\nTwo words\n")
+        self.invoke(MV_TEXT, "edge.mov", "--fps", "24000/1001", "--font", "font.ttf",
+                    "--srt", "edge.srt", "--frames", "26", "--style", "snow")
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", "edge.mov",
+            "-vf", "select=between(n\\,23\\,24),alphaextract,scale=90:16",
+            "-fps_mode", "passthrough", "-pix_fmt", "gray", "-f", "rawvideo", "-"], cwd=self.work)
+        self.assertEqual(len(raw), 2*90*16)
+        self.assertEqual(sum(raw[:90*16]), 0)
+        self.assertGreater(sum(raw[90*16:]), 0)
+
     def test_daily_news_skill_installs_without_other_skills(self):
         source = ROOT / "skills/anime-news-daily"
         install = (self.work / ".agents/skills/anime-news-daily").resolve()
@@ -263,6 +311,49 @@ class Workflow(unittest.TestCase):
             versions.append(csv)
         self.assertEqual(*versions)
 
+    def test_editor_routing(self):
+        for name in ("anime-mv", "anime-recap", "anime-news-daily", "jianying-anime-edit"):
+            for lang in ("", ".zh-CN"):
+                s = (ROOT / "skills" / name / ("SKILL" + lang + ".md")).read_text()
+                self.assertIn("vcut editor", s)
+                self.assertIn("vcut help timeline", s)
+                self.assertNotIn("vcut help all", s)
+        for lang in ("", ".zh-CN"):
+            s = (ROOT / "skills" / "douyin-publish" / ("SKILL" + lang + ".md")).read_text()
+            self.assertNotIn("has standing authorization", s)
+            self.assertNotIn("已获长期授权", s)
+
+    def test_daily_grant(self):
+        from datetime import datetime, timedelta, timezone
+        import os
+        path = self.work / ".config/animeflow/douyin-daily.json"
+        path.parent.mkdir(parents=True)
+        today = str(datetime.now(timezone(timedelta(hours=8))).date())
+        def run(action, observed="task-x\naccount-y\n", state="absent"):
+            cmd = [sys.executable, "-B", str(ROOT/"skills/douyin-publish/scripts/plan.py"),
+                   "--daily-news", today, "--issue-state", state, "--unattended"]
+            result = subprocess.run(cmd, text=True, input=observed, capture_output=True,
+                                    env=dict(os.environ, HOME=str(self.work), USERPROFILE=str(self.work)))
+            self.assertEqual(result.returncode, int(action == "verify"), result.stderr)
+            self.assertEqual(json.loads(result.stdout)["action"], action)
+            self.assertNotIn("account-y", result.stdout + result.stderr)
+        run("verify")
+        grant = dict(enabled=True, scope="douyin.daily-news", task="task-x", account="account-y")
+        path.write_text(json.dumps(grant))
+        path.chmod(0o600)
+        run("immediate")
+        run("skip", state="exists")
+        run("verify", state="unknown")
+        for observed in ("", "task-x\n", "task-x\nwrong\n", "other\naccount-y\n"):
+            run("verify", observed)
+        if os.name == "posix":
+            path.chmod(0o644)
+            run("verify")
+            path.chmod(0o600)
+        for content in ("{", "[]", json.dumps(dict(grant, enabled=False)), json.dumps(dict(grant, scope="other"))):
+            path.write_text(content)
+            run("verify")
+
     def test_release_filters(self):
         release = runpy.run_path(str(ROOT/"tools/check_release.py"))
         check = release["inspect"]
@@ -270,6 +361,9 @@ class Workflow(unittest.TestCase):
                        "?"+"projectId="+"demo", "https://www.libtv."+"com/canvas",
                        "x\x00y", "Authorization"+": Bearer "+"x"*24]:
             self.assertTrue(check("README.md",sample.encode()),sample)
+        for bad in ("已获长期授权", "has standing authorization", "用已登录的「demo」账号",
+                    "unattended publishing to sample"):
+            self.assertTrue(check("skills/douyin-publish/SKILL.md", bad.encode()))
         self.assertTrue(check(release["PREVIEW"],b"changed"))
         self.assertFalse(check("README.md",b"Portable guide"))
 

@@ -1,5 +1,7 @@
 # Captions and delivery
 
+For new work, preview `vcut timeline export` and use `--run` to create a file. Jianying takes .otioz with full source media, CapCut takes .stdraft.json, local previews use .mp4. Preserve existing project IDs and versions. Jianying commands apply only to Jianying.
+
 Lock the recorded voice first. Maintain a row per line with timeline time, episode, source in/out, speaker, required dialogue, subtitle file and picture. Confirm language and edition. Extract embedded text streams where permitted. Image subtitles need separate transcription and review. Preserve entrances, music and dialogue tails.
 
 ## Constant-speed example
