@@ -86,3 +86,8 @@
 !/skills/jianying-anime-edit/references/story.md
 !/skills/jianying-anime-edit/references/manga.md
 !/skills/jianying-anime-edit/scripts/impact_curve.py
+
+!/skills/jianying-anime-edit/scripts/native_jy.py
+!/skills/jianying-anime-edit/scripts/speed_planner.py
+!/skills/jianying-anime-edit/references/native-windows.md
+!/tests/test_speed_planner.py

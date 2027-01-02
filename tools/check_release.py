@@ -13,7 +13,7 @@ ALLOWED = {
     ".gitignore", "LICENSE", "CHANGELOG.md", "README.md", "README.en.md", "README.ja.md",
     "README.ko.md", "README.zh-CN.md", "docs/llm-wiki.md", PREVIEW, "tools/check_release.py",
     "shared/check_delivery.py", "tests/test_motion.py", "tests/test_effect_log.py", "tests/test_edit_skill.py", "tests/test_animeflow.py",
-    "tests/test_douyin_publish.py",
+    "tests/test_douyin_publish.py", "tests/test_speed_planner.py",
 }
 for name, files in {
     "douyin-publish": ["scripts/plan.py"],
@@ -23,7 +23,8 @@ for name, files in {
     "jianying-anime-edit": ["references/speed.md", "references/edit.md", "references/tools.md", "scripts/inventory.py",
                            "scripts/timeline.py", "scripts/check_native.py", "scripts/motion.py", "scripts/effect_log.py", "references/effects.md",
                            "scripts/impact_curve.py", "references/impact.md", "references/beauty.md",
-                           "references/story.md", "references/manga.md"],
+                           "references/story.md", "references/manga.md", "references/native-windows.md",
+                           "scripts/native_jy.py", "scripts/speed_planner.py"],
 }.items():
     ALLOWED.update(f"skills/{name}/{f}" for f in ["SKILL.md", "agents/openai.yaml", *files])
 

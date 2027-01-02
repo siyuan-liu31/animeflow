@@ -20,6 +20,10 @@ For an explicit style, read only its linked guide. In Chinese use the Chinese co
 
 Once selected, skip generic style discovery, unrelated examples and full effect catalogs. Supplement only with current project instructions and records, required tool details and review steps. Keep explicitly styled edits here even with music, narrative or panels. For file lookup, opening projects or discussing labels, skip production guides. Otherwise reuse the current project's explicit choice. For new edits ask once only if the choice matters and has not been delegated.
 
+## Optional native Jianying editing on Windows
+
+When the user explicitly requires editable native speed ramps or effects in JianyingPro on Windows, use the optional [native Windows workflow](references/native-windows.md) instead of pre-rendering those effects. Preserve the selected style and original editor; keep source finishing and editable retiming separate.
+
 ## Start with the edit
 1. Identify the approved media, master audio, aspect ratio, frame rate, target length, requested stage and current timeline. Preserve previous versions. For advice, stay at the planning stage. Where a project exists, confirm its name, type, ID and timeline. For a new edit, use `vcut editor` and `vcut help timeline` when available. Keep revisions in the original editor. Prefer CLI and load only the selected command. Check permissions before sending media, spending credits or exporting.
 2. For unclassified edits read [editing and review](references/edit.md). Map the reference by frame, separating hard cuts from holds, flashes, camera changes and replay. For a tutorial, isolate the actual demonstration. Keep the structure the user requested while choosing distinct footage. For music alone, mark actual accents and phrases before choosing subjects.
